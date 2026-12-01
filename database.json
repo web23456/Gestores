@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796129565929,
+  "timestamp": 1796129664057,
   "gestores": [
     {
       "id": "G-1",
@@ -1685,9 +1685,15 @@
         }
       ],
       "totalVenta": 53,
-      "granComisionCUP": 3000,
+      "granComisionCUP": 0,
       "estadoComision": "PENDIENTE",
-      "createdAt": 1796039791175
+      "createdAt": 1796039791175,
+      "descuentoGestor": {
+        "monto": 3000,
+        "motivo": "Descuento por una mensajeria que era para ella",
+        "moneda": "CUP",
+        "fecha": "2026-12-01T12:54:24.052Z"
+      }
     },
     {
       "id": "V-1795843707928-avxn7k",
