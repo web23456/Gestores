@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796137683086,
+  "timestamp": 1796137686856,
   "gestores": [
     {
       "id": "G-1",
@@ -16513,7 +16513,7 @@
       "createdAt": 1792294625637
     }
   ],
-  "semanaActiva": "2026-W48",
+  "semanaActiva": "2026-W47",
   "config": {
     "comisionPequeno": 1500,
     "comisionGrande": 2500,
