@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796242266810,
+  "timestamp": 1796242296627,
   "gestores": [
     {
       "id": "G-1",
@@ -2744,7 +2744,7 @@
       ],
       "totalVenta": 35,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1795496128069,
       "updatedAt": 1795496257521
     },
@@ -3144,7 +3144,7 @@
       ],
       "totalVenta": 16,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1795496128066
     },
     {
@@ -16837,6 +16837,13 @@
       "montoPagado": 13500,
       "estado": "PAGADA",
       "fechaPago": "2026-12-02T19:47:39.619Z"
+    },
+    "leydys santos__2026-W46": {
+      "gestorNombre": "Leydys Santos",
+      "semana": "2026-W46",
+      "montoPagado": 3000,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-02T20:11:36.627Z"
     }
   }
 }
