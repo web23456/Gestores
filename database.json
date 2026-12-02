@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796239509305,
+  "timestamp": 1796239525904,
   "gestores": [
     {
       "id": "G-1",
@@ -2021,7 +2021,7 @@
       ],
       "totalVenta": 98,
       "granComisionCUP": 4500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1795843707926
     },
     {
@@ -16823,6 +16823,13 @@
       "montoPagado": 3000,
       "estado": "PAGADA",
       "fechaPago": "2026-12-02T19:07:03.036Z"
+    },
+    "aliuska frías__2026-W47": {
+      "gestorNombre": "Aliuska Frías",
+      "semana": "2026-W47",
+      "montoPagado": 4500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-02T19:25:25.903Z"
     }
   }
 }
