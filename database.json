@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796274120802,
+  "timestamp": 1796274576684,
   "gestores": [
     {
       "id": "G-1",
@@ -697,7 +697,8 @@
       "descuentoGestor": {
         "monto": 500,
         "motivo": "500 MN",
-        "moneda": "CUP"
+        "moneda": "CUP",
+        "fecha": "2026-12-03T05:09:36.683Z"
       },
       "estadoComision": "PENDIENTE",
       "createdAt": 1796272906262
