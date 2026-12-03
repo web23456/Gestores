@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796273077733,
+  "timestamp": 1796274120802,
   "gestores": [
     {
       "id": "G-1",
@@ -1025,7 +1025,7 @@
         {
           "id": "it-x7tgfohh",
           "producto": "freidora de aire",
-          "cantidad": 2,
+          "cantidad": 1,
           "tipoEquipo": "Pequeño",
           "precioVenta": 40,
           "comisionUnitCUP": 1500,
@@ -1041,10 +1041,11 @@
           "comisionTotalCUP": 1500
         }
       ],
-      "totalVenta": 120,
-      "granComisionCUP": 4500,
+      "totalVenta": 80,
+      "granComisionCUP": 3000,
       "estadoComision": "PENDIENTE",
-      "createdAt": 1796272584749
+      "createdAt": 1796272584749,
+      "updatedAt": 1796274120802
     },
     {
       "id": "V-1796272584748-xiwp6u",
