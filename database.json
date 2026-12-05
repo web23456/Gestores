@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796482615418,
+  "timestamp": 1796482645033,
   "gestores": [
     {
       "id": "G-1",
@@ -1177,21 +1177,13 @@
           "precioVenta": 18,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
-        },
-        {
-          "id": "it-6nmsuzxn",
-          "producto": "\" (a escoger uno)",
-          "cantidad": 18,
-          "tipoEquipo": "Pequeño",
-          "precioVenta": 0,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 27000
         }
       ],
       "totalVenta": 43,
-      "granComisionCUP": 30000,
+      "granComisionCUP": 3000,
       "estadoComision": "PENDIENTE",
-      "createdAt": 1796481439782
+      "createdAt": 1796481439782,
+      "updatedAt": 1796482645033
     },
     {
       "id": "V-1796481439782-dscvvi",
