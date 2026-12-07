@@ -21474,6 +21474,10 @@ function guardarEnCacheRobusto(omitirSyncBot) {
               ? ' onclick="alternarEstadoComisionRapido(\'' + v.id + '\')" title="Clic para cambiar estado Pagada / Pendiente" style="cursor:pointer"'
               : '';
 
+            const corrTag = (Array.isArray(v.correccionesAplicadas) && v.correccionesAplicadas.length > 0)
+              ? '<div class="mt-1 text-[9px] text-cyan-300 bg-cyan-950/60 border border-cyan-500/40 px-1.5 py-0.5 rounded font-sans cursor-help" title="Auto-corregido (original guardado abajo): ' + escapeHtmlSafe(v.correccionesAplicadas.join(' | ')) + '">✨ Corregido (' + v.correccionesAplicadas.length + ')</div>'
+              : '';
+
             rowsHtml += '<tr data-vale-row="1" data-search="' + searchAttr + '" data-estado="' + estadoAttr + '" data-alerta="' + (hayProblema ? '1' : '0') + '" class="' + rowBgClass + '">' +
               // Columna 1: Folio y Fecha
               '<td class="px-3 py-3 font-mono text-yellow-300">' +
@@ -21482,6 +21486,7 @@ function guardarEnCacheRobusto(omitirSyncBot) {
                   (hayProblema ? '<span class="inline-block w-2 h-2 rounded-full bg-rose-500 animate-pulse" title="Cuenta con discrepancias"></span>' : '') +
                 '</div>' +
                 '<span class="text-[10px] text-yellow-500/60 block">' + v.fecha + '</span>' +
+                corrTag +
                 problemasBadge +
                 notasTag +
               '</td>' +
@@ -22583,6 +22588,7 @@ function guardarEnCacheRobusto(omitirSyncBot) {
       });
 
       const items = [];
+      const correccionesParser = [];
       const totalEquiposDetectados = linesToProcess.length;
       const esCombo = /c[oó]m?bo/i.test(raw);
       const tieneUnicoPrecioGlobal = (individualPrices.length === 1 && (totalEquiposDetectados > 1 || esCombo));
@@ -22602,9 +22608,13 @@ function guardarEnCacheRobusto(omitirSyncBot) {
           cant = cantidadesRespectivas[0] || 1;
         }
 
+        var prodAntesCorreccion = cleanProd;
         cleanProd = corregirNombreProductoAprendido(cleanProd);
         if (!cleanProd || /^(?:c[oó]m?bo|cobo|combos)$/i.test(cleanProd.toLowerCase())) {
           continue;
+        }
+        if (prodAntesCorreccion && cleanProd && prodAntesCorreccion.toLowerCase().trim() !== cleanProd.toLowerCase().trim()) {
+          correccionesParser.push('Producto: "' + prodAntesCorreccion + '" → "' + cleanProd + '"');
         }
 
         const clasif = clasificarEquipo(cleanProd);
@@ -22648,6 +22658,7 @@ function guardarEnCacheRobusto(omitirSyncBot) {
             var precioAprendido = estimarPrecioProductoAprendido(cleanProd);
             if (precioAprendido > 0) {
               precio = precioAprendido;
+              correccionesParser.push('Precio estimado para "' + cleanProd + '": $' + precio + ' USD');
             } else {
               if (prodLower.includes('reina')) precio = 47;
               else if (prodLower.includes('arrocera')) precio = 28;
@@ -22656,6 +22667,7 @@ function guardarEnCacheRobusto(omitirSyncBot) {
               else if (prodLower.includes('pedestal') || prodLower.includes('ciclon')) precio = 25;
               else if (prodLower.includes('pared') || prodLower.includes('paret')) precio = 30;
               else if (prodLower.includes('cafetera')) precio = 27;
+              if (precio > 0) correccionesParser.push('Precio base asignado a "' + cleanProd + '": $' + precio + ' USD');
             }
           }
         }
@@ -22689,7 +22701,8 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         precioMensajeria: precioMensajeria.trim(),
         totalRecojer: totalRecojer.trim(),
         dineroDevolver: dineroDevolver.trim(),
-        descontarAlGestor: extraerDescuentoAlGestor(raw)
+        descontarAlGestor: extraerDescuentoAlGestor(raw),
+        correccionesAplicadas: correccionesParser
       };
     }
 
@@ -23060,12 +23073,12 @@ function guardarEnCacheRobusto(omitirSyncBot) {
           candidato.gestorTelefono = matchG.gestor.telefono || gestorTel;
         }
 
-        // BLOQUEO DE FECHA FUTURA EN LOTE
-        var hoyLoteISO = obtenerFechaHoyISO();
-        if (!candidato.esDuplicado && candidato.fecha && candidato.fecha > hoyLoteISO) {
-          candidato.esDuplicado = true;
-          candidato.motivoDup = 'Fecha futura bloqueada (' + candidato.fecha + ' > hoy ' + hoyLoteISO + ')';
+        // SOLO SE DESECHAN DUPLICADOS. Todos los demás problemas se muestran en la vista previa para revisión
+        candidato.correccionesAplicadas = Array.isArray(p.correccionesAplicadas) ? p.correccionesAplicadas.slice() : [];
+        if (matchG && matchG.gestor && gestorNombre && matchG.gestor.nombre.toLowerCase().trim() !== gestorNombre.toLowerCase().trim()) {
+          candidato.correccionesAplicadas.push('Gestor unificado: "' + gestorNombre + '" → "' + candidato.gestorNombre + '"');
         }
+        candidato.problemasAuditoria = candidato.esDuplicado ? [] : auditarVale(candidato);
 
         if (candidato.esDuplicado) {
           duplicados++;
@@ -23100,19 +23113,31 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         var totalStr = c.moneda === 'CUP' ? (c.totalVenta.toLocaleString('es-ES') + ' CUP') : ('$' + c.totalVenta.toFixed(2) + ' USD');
         var comStr = c.granComisionCUP.toLocaleString('es-ES') + ' CUP';
 
+        var tieneAlertasLote = !c.esDuplicado && Array.isArray(c.problemasAuditoria) && c.problemasAuditoria.length > 0;
+        var tieneCorreccionesLote = !c.esDuplicado && Array.isArray(c.correccionesAplicadas) && c.correccionesAplicadas.length > 0;
+
         var estadoBadge = c.esDuplicado
-          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-950/60 text-rose-300 border border-rose-800/40" title="' + c.motivoDup + '">🚫 Descartado</span>'
-          : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950/60 text-emerald-300 border border-emerald-800/40">✓ Listo</span>';
+          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-950/60 text-rose-300 border border-rose-800/40" title="' + escapeHtmlSafe(c.motivoDup) + '">🚫 Duplicado</span>'
+          : (tieneAlertasLote
+              ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-950/80 text-amber-300 border border-amber-500/50 cursor-help" title="' + escapeHtmlSafe(c.problemasAuditoria.join(' | ')) + '">⚠️ Revisar (' + c.problemasAuditoria.length + ')</span>'
+              : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950/60 text-emerald-300 border border-emerald-800/40">✓ Listo</span>');
+
+        var badgeCorrLote = tieneCorreccionesLote
+          ? '<div class="mt-1 text-[9px] text-cyan-300 bg-cyan-950/50 border border-cyan-500/40 px-1.5 py-0.5 rounded" title="' + escapeHtmlSafe(c.correccionesAplicadas.join(' | ')) + '">✨ Corregido (' + c.correccionesAplicadas.length + '): ' + escapeHtmlSafe(c.correccionesAplicadas[0]) + '</div>'
+          : '';
+        var detalleAlertasLote = tieneAlertasLote
+          ? '<div class="mt-1 text-[9px] text-amber-300 bg-amber-950/50 border border-amber-500/40 px-1.5 py-0.5 rounded">' + escapeHtmlSafe(c.problemasAuditoria[0]) + (c.problemasAuditoria.length > 1 ? ' (+' + (c.problemasAuditoria.length - 1) + ' más)' : '') + '</div>'
+          : '';
 
         var tr = document.createElement('tr');
-        tr.className = c.esDuplicado ? 'opacity-50 line-through bg-rose-950/10' : 'hover:bg-zinc-900/50';
+        tr.className = c.esDuplicado ? 'opacity-50 line-through bg-rose-950/10' : (tieneAlertasLote ? 'bg-amber-950/15 hover:bg-amber-950/25' : 'hover:bg-zinc-900/50');
         tr.innerHTML = '<td class="px-3 py-2 font-mono text-yellow-400 font-bold">' + c.indice + '</td>' +
           '<td class="px-3 py-2 text-white font-mono">' + c.fecha + '<br><span class="text-[10px] text-yellow-500/70">' + c.semana + '</span></td>' +
           '<td class="px-3 py-2 text-yellow-300 font-bold">' + c.gestorNombre + '<br><span class="text-[10px] text-zinc-400 font-mono">' + (c.gestorTelefono || 'Sin tel') + '</span></td>' +
           '<td class="px-3 py-2 text-white">' + c.clienteNombre + 
             (c.clienteCI ? '<br><span class="text-[10px] text-yellow-300/80 font-mono">' + (/[a-zA-Z]/.test(c.clienteCI) ? 'Pas: ' : 'CI: ') + c.clienteCI + '</span>' : '') +
             '<br><span class="text-[10px] text-zinc-400 font-mono">' + (c.clienteTelefono || 'Sin tel') + '</span></td>' +
-          '<td class="px-3 py-2 text-zinc-300 text-[11px] max-w-xs truncate" title="' + itemsResumen + '">' + itemsResumen + '</td>' +
+          '<td class="px-3 py-2 text-zinc-300 text-[11px] max-w-xs">' + '<div class="truncate" title="' + escapeHtmlSafe(itemsResumen) + '">' + escapeHtmlSafe(itemsResumen) + '</div>' + badgeCorrLote + detalleAlertasLote + '</td>' +
           '<td class="px-3 py-2 text-right font-black font-mono ' + (c.moneda === 'CUP' ? 'text-yellow-300' : 'text-yellow-400') + '">' + totalStr + '</td>' +
           '<td class="px-3 py-2 text-right font-black font-mono text-yellow-300">' + comStr + '</td>' +
           '<td class="px-3 py-2 text-center">' + estadoBadge + '</td>';
@@ -23659,7 +23684,13 @@ function guardarEnCacheRobusto(omitirSyncBot) {
       renderizarTodo();
 
       cerrarModal('modal-registro-vale');
-      alert('✅ ¡Vale ' + (valeTarget ? valeTarget.folio : nuevoVale.folio) + ' ' + (valeTarget ? 'actualizado con éxito' : 'guardado') + ' para ' + gestorExistente.nombre + '!');
+      var valeGuardadoRef = valeTarget || nuevoVale;
+      var alertasAlGuardar = auditarVale(valeGuardadoRef);
+      var msgGuardado = '✅ ¡Vale ' + valeGuardadoRef.folio + ' ' + (valeTarget ? 'actualizado con éxito' : 'guardado') + ' para ' + gestorExistente.nombre + '!';
+      if (alertasAlGuardar.length > 0) {
+        msgGuardado += '\n\n⚠️ AVISO DE AUDITORÍA (' + alertasAlGuardar.length + ' observación/es para revisar):\n• ' + alertasAlGuardar.join('\n• ');
+      }
+      alert(msgGuardado);
     };
 
     // --------------------------------------------------------
