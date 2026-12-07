@@ -23322,6 +23322,60 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         candidatos.push(candidato);
       }
 
+      // ================================================================
+      // MOTOR CONTEXTUAL DE FECHAS EN LOTE (AUTO-CORRECCIÓN INTELIGENTE)
+      // Corrige vales con fecha errónea atrapados entre vales del mismo día,
+      // respetando lotes legítimos de varios días consecutivos.
+      // ================================================================
+      if (candidatos.length >= 3) {
+        var hoyCtxISO = obtenerFechaHoyISO();
+        var diasEntre = function(f1, f2) {
+          if (!f1 || !f2) return 999;
+          return Math.abs(Math.round((parseLocalDate(f1) - parseLocalDate(f2)) / 86400000));
+        };
+
+        for (var cIdx = 0; cIdx < candidatos.length; cIdx++) {
+          var cur = candidatos[cIdx];
+          if (cur.esDuplicado) continue;
+
+          var prevF = cIdx > 0 ? candidatos[cIdx - 1].fecha : null;
+          var nextF = cIdx < candidatos.length - 1 ? candidatos[cIdx + 1].fecha : null;
+          var nuevaFechaCtx = null;
+
+          // Caso 1: Vale atrapado (sándwich) entre dos vales con la MISMA fecha
+          if (prevF && nextF && prevF === nextF && cur.fecha !== prevF && prevF <= hoyCtxISO) {
+            nuevaFechaCtx = prevF;
+          }
+          // Caso 2: Primer vale del lote con fecha futura o a >7 días del bloque siguiente
+          else if (cIdx === 0 && candidatos[1] && candidatos[2] && candidatos[1].fecha === candidatos[2].fecha && cur.fecha !== candidatos[1].fecha) {
+            if ((cur.fecha > hoyCtxISO || diasEntre(cur.fecha, candidatos[1].fecha) > 7) && candidatos[1].fecha <= hoyCtxISO) {
+              nuevaFechaCtx = candidatos[1].fecha;
+            }
+          }
+          // Caso 3: Último vale del lote con fecha futura o a >7 días del bloque anterior
+          else if (cIdx === candidatos.length - 1 && candidatos[cIdx - 1] && candidatos[cIdx - 2] && candidatos[cIdx - 1].fecha === candidatos[cIdx - 2].fecha && cur.fecha !== candidatos[cIdx - 1].fecha) {
+            if ((cur.fecha > hoyCtxISO || diasEntre(cur.fecha, candidatos[cIdx - 1].fecha) > 7) && candidatos[cIdx - 1].fecha <= hoyCtxISO) {
+              nuevaFechaCtx = candidatos[cIdx - 1].fecha;
+            }
+          }
+          // Caso 4: Transición entre 2 días distintos, pero el vale tiene fecha futura o >7 días fuera de ambos
+          else if (prevF && nextF && prevF !== nextF && cur.fecha !== prevF && cur.fecha !== nextF) {
+            if (cur.fecha > hoyCtxISO || (diasEntre(cur.fecha, prevF) > 7 && diasEntre(cur.fecha, nextF) > 7)) {
+              nuevaFechaCtx = prevF <= hoyCtxISO ? prevF : (nextF <= hoyCtxISO ? nextF : null);
+            }
+          }
+
+          if (nuevaFechaCtx && nuevaFechaCtx !== cur.fecha) {
+            var fechaAnterior = cur.fecha;
+            cur.fecha = nuevaFechaCtx;
+            cur.semana = getISOWeekString(nuevaFechaCtx);
+            if (!Array.isArray(cur.correccionesAplicadas)) cur.correccionesAplicadas = [];
+            cur.correccionesAplicadas.push('Fecha corregida por contexto del lote: "' + fechaAnterior + '" → "' + nuevaFechaCtx + '"');
+            cur.problemasAuditoria = auditarVale(cur);
+          }
+        }
+      }
+
       loteValesEnEspera = candidatos;
 
       // Actualizar UI del Modal
