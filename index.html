@@ -23338,6 +23338,16 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         }
       }
 
+      // REGLA DE CIERRE DE LUNES: Detectar vales que caerían en una semana anterior a la actual
+      var semanaActualCierre = getISOWeekString(new Date());
+      candidatos.forEach(function(c) {
+        if (c.esDuplicado) return;
+        if (!Array.isArray(c.problemasAuditoria)) c.problemasAuditoria = auditarVale(c);
+        if (c.semana && c.semana < semanaActualCierre) {
+          c.problemasAuditoria.unshift('🗓️ Cierre de Lunes: este vale cae en una semana anterior (' + c.semana + ' < actual ' + semanaActualCierre + ').');
+        }
+      });
+
       loteValesEnEspera = candidatos;
 
       // Actualizar UI del Modal
@@ -23402,125 +23412,212 @@ function guardarEnCacheRobusto(omitirSyncBot) {
       }
     };
 
-    window.confirmarRegistroLoteVales = async function() {
-      var validos = loteValesEnEspera.filter(function(c) { return !c.esDuplicado; });
-      if (validos.length === 0) {
-        alert('No hay vales nuevos válidos para registrar.');
+    function registrarCandidatoEnBaseDatos(c) {
+      var matchG = encontrarGestorExistente(c.gestorNombre, c.gestorTelefono, appState.gestores);
+      var gExistente = matchG ? matchG.gestor : null;
+
+      if (gExistente) {
+        sincronizarNombreGestorMasCompleto(gExistente, c.gestorNombre, c.gestorTelefono, appState);
+      }
+
+      var nombreValido = (c.gestorNombre || '').trim();
+      var nLow = nombreValido.toLowerCase();
+      var esNombreInvalido = !nombreValido ||
+        nLow === 'gestor sin nombre' ||
+        nLow === 'gestor pendiente' ||
+        nLow === 'gestor por asignar' ||
+        nLow === 'sin nombre' ||
+        nLow === 'por asignar' ||
+        nLow.length < 3;
+
+      var esGestorNuevo = false;
+      if (!gExistente && !esNombreInvalido) {
+        var existeDuplicado = appState.gestores.some(function(gx) {
+          if (limpiarNombreGestor(gx.nombre) === limpiarNombreGestor(nombreValido)) return true;
+          if (c.gestorTelefono && gx.telefono) {
+            var t1 = extraerNumerosVale(c.gestorTelefono).slice(-8);
+            var t2 = extraerNumerosVale(gx.telefono).slice(-8);
+            if (t1 && t2 && t1.length >= 8 && t1 === t2) return true;
+          }
+          return false;
+        });
+
+        if (!existeDuplicado) {
+          gExistente = {
+            id: 'G-' + Date.now() + '-' + Math.random().toString(36).substr(2, 4),
+            nombre: c.gestorNombre,
+            username: c.gestorNombre.toLowerCase().replace(/[^a-z0-9]/g, ''),
+            passwordHash: simpleHashFallback('123456'),
+            telefono: c.gestorTelefono || '',
+            telefonoSecundario: '',
+            zona: 'Mensajería / Redes',
+            foto: '',
+            activo: true
+          };
+          appState.gestores.push(gExistente);
+          esGestorNuevo = true;
+        } else {
+          var matchParecido = encontrarGestorExistente(c.gestorNombre, c.gestorTelefono, appState.gestores);
+          if (matchParecido) {
+            gExistente = matchParecido.gestor;
+            sincronizarNombreGestorMasCompleto(gExistente, c.gestorNombre, c.gestorTelefono, appState);
+          }
+        }
+      } else if (gExistente && c.gestorTelefono && !gExistente.telefono) {
+        gExistente.telefono = c.gestorTelefono;
+      }
+
+      var nuevoVale = {
+        id: 'V-' + Date.now() + '-' + Math.random().toString(36).substr(2, 6),
+        folio: c.folio,
+        fecha: c.fecha,
+        semana: c.semana || getISOWeekString(c.fecha),
+        moneda: c.moneda,
+        gestorNombre: gExistente ? gExistente.nombre : (c.gestorNombre || 'Gestor Por Asignar'),
+        gestorTelefono: gExistente ? gExistente.telefono : (c.gestorTelefono || ''),
+        clienteNombre: c.clienteNombre,
+        clienteCI: c.clienteCI,
+        clienteTelefono: c.clienteTelefono,
+        direccion: c.direccion,
+        rawTextoWhatsApp: c.rawTextoWhatsApp,
+        items: c.items,
+        totalVenta: c.totalVenta,
+        granComisionCUP: c.granComisionCUP,
+        descuentoGestor: c.descuentoGestor || extraerDescuentoAlGestor(c.rawTextoWhatsApp) || undefined,
+        correccionesAplicadas: Array.isArray(c.correccionesAplicadas) && c.correccionesAplicadas.length > 0 ? c.correccionesAplicadas : undefined,
+        estadoComision: 'PENDIENTE',
+        createdAt: Date.now()
+      };
+
+      appState.vales.unshift(nuevoVale);
+      return { nuevoVale: nuevoVale, esGestorNuevo: esGestorNuevo };
+    }
+
+    function renderizarTablaLimbo() {
+      var tbody = document.getElementById('tabla-lote-previa-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      if (loteValesEnEspera.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="p-6 text-center text-emerald-400 font-bold text-xs">✅ ¡Limbo vacío! Todos los vales fueron procesados.</td></tr>';
+        document.getElementById('lote-kpi-validos').textContent = '0';
         return;
       }
 
-      var confirmMsg = '⚡ ¿Confirmas registrar ' + validos.length + ' vales en el sistema?\n\n' +
-        '• Se registrarán automáticamente los nuevos gestores.\n' +
-        '• Se asignarán a sus semanas correspondientes.\n' +
-        '• Se sincronizarán en GitHub y localmente.';
+      document.getElementById('lote-kpi-validos').textContent = loteValesEnEspera.length;
+
+      loteValesEnEspera.forEach(function(c, idx) {
+        var itemsResumen = (c.items || []).map(function(it) { return it.cantidad + 'x ' + it.producto; }).join(', ');
+        var alertasHtml = (c.problemasAuditoria || []).map(function(p) {
+          return '<div class="text-[10px] text-amber-300 bg-amber-950/70 border border-amber-500/40 px-2 py-0.5 rounded mt-1">• ' + escapeHtmlSafe(p) + '</div>';
+        }).join('');
+
+        var tr = document.createElement('tr');
+        tr.className = 'bg-amber-950/20 border-b border-amber-500/30';
+        tr.innerHTML = '<td class="px-2 py-2 font-mono text-amber-400 font-bold">#' + c.indice + '</td>' +
+          '<td class="px-2 py-2"><input type="date" id="limbo-fecha-' + idx + '" value="' + escapeHtmlSafe(c.fecha || '') + '" class="bg-black border border-amber-500/40 rounded px-1.5 py-1 text-[11px] text-white font-mono w-32"></td>' +
+          '<td class="px-2 py-2"><input type="text" id="limbo-gestor-' + idx + '" value="' + escapeHtmlSafe(c.gestorNombre || '') + '" class="bg-black border border-yellow-500/30 rounded px-1.5 py-1 text-[11px] text-yellow-300 font-bold w-32"></td>' +
+          '<td class="px-2 py-2"><input type="text" id="limbo-cliente-' + idx + '" value="' + escapeHtmlSafe(c.clienteNombre || '') + '" class="bg-black border border-yellow-500/30 rounded px-1.5 py-1 text-[11px] text-white w-32"></td>' +
+          '<td class="px-2 py-2 text-zinc-200 text-[11px] max-w-xs"><div class="font-medium">' + escapeHtmlSafe(itemsResumen) + '</div>' + alertasHtml + '</td>' +
+          '<td class="px-2 py-2 text-right"><input type="number" step="0.01" id="limbo-total-' + idx + '" value="' + Number(c.totalVenta || 0) + '" class="bg-black border border-yellow-500/30 rounded px-1.5 py-1 text-[11px] text-yellow-400 font-mono w-20 text-right"></td>' +
+          '<td class="px-2 py-2 text-right"><input type="number" step="50" id="limbo-com-' + idx + '" value="' + Number(c.granComisionCUP || 0) + '" class="bg-black border border-yellow-500/30 rounded px-1.5 py-1 text-[11px] text-yellow-300 font-mono w-20 text-right"></td>' +
+          '<td class="px-2 py-2 text-center"><div class="flex flex-col gap-1">' +
+            '<button type="button" onclick="aprobarValeLimbo(' + idx + ')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10px] cursor-pointer">✅ Aprobar</button>' +
+            '<button type="button" onclick="rechazarValeLimbo(' + idx + ')" class="px-2.5 py-1 rounded-lg bg-rose-900/80 hover:bg-rose-800 text-rose-200 font-bold text-[10px] cursor-pointer">❌ Rechazar</button>' +
+          '</div></td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    window.aprobarValeLimbo = function(idx) {
+      var c = loteValesEnEspera[idx];
+      if (!c) return;
+      var fEl = document.getElementById('limbo-fecha-' + idx);
+      var gEl = document.getElementById('limbo-gestor-' + idx);
+      var clEl = document.getElementById('limbo-cliente-' + idx);
+      var tEl = document.getElementById('limbo-total-' + idx);
+      var comEl = document.getElementById('limbo-com-' + idx);
+
+      if (fEl && fEl.value) {
+        if (fEl.value > obtenerFechaHoyISO()) {
+          alert('🚫 No puedes aprobar un vale con fecha futura (' + fEl.value + '). Corrige la fecha primero.');
+          return;
+        }
+        c.fecha = fEl.value;
+        c.semana = getISOWeekString(c.fecha);
+      }
+      if (gEl && gEl.value.trim()) c.gestorNombre = gEl.value.trim();
+      if (clEl && clEl.value.trim()) c.clienteNombre = clEl.value.trim();
+      if (tEl) c.totalVenta = Number(parseFloat(tEl.value).toFixed(2)) || 0;
+      if (comEl) c.granComisionCUP = Number(parseFloat(comEl.value)) || 0;
+
+      registrarCandidatoEnBaseDatos(c);
+      loteValesEnEspera.splice(idx, 1);
+
+      guardarEnCacheRobusto();
+      actualizarSelectorSemanas();
+      renderizarTodo();
+      renderizarTablaLimbo();
+    };
+
+    window.rechazarValeLimbo = function(idx) {
+      if (!loteValesEnEspera[idx]) return;
+      loteValesEnEspera.splice(idx, 1);
+      renderizarTablaLimbo();
+    };
+
+    window.confirmarRegistroLoteVales = async function() {
+      var noDuplicados = loteValesEnEspera.filter(function(c) { return !c.esDuplicado; });
+      if (noDuplicados.length === 0) {
+        alert('No hay vales nuevos válidos para registrar (los duplicados fueron desechados).');
+        return;
+      }
+
+      var limpios = noDuplicados.filter(function(c) { return !c.problemasAuditoria || c.problemasAuditoria.length === 0; });
+      var limbo = noDuplicados.filter(function(c) { return c.problemasAuditoria && c.problemasAuditoria.length > 0; });
+
+      var confirmMsg = '⚡ RESUMEN DEL LOTE:\n\n' +
+        '✅ ' + limpios.length + ' vale(s) limpios pasarán DIRECTO a la base de datos.\n' +
+        (limbo.length > 0 ? ('⚠️ ' + limbo.length + ' vale(s) con anomalías quedarán en el LIMBO para que los corrijas y apruebes uno por uno.\n') : '') +
+        '\n¿Deseas continuar?';
 
       if (!confirm(confirmMsg)) return;
 
       var gestoresNuevosCount = 0;
       var semanasAfectadasSet = new Set();
 
-      validos.forEach(function(c) {
-        // Auto-asociar gestor existente de forma inteligente usando su teléfono como referencia
-        var matchG = encontrarGestorExistente(c.gestorNombre, c.gestorTelefono, appState.gestores);
-        var gExistente = matchG ? matchG.gestor : null;
-
-        // Si el gestor ya existe, enriquecer inteligentemente su nombre con apellidos si ahora viene más completo
-        if (gExistente) {
-          sincronizarNombreGestorMasCompleto(gExistente, c.gestorNombre, c.gestorTelefono, appState);
-        }
-
-        // BLINDAJE ESTRICTO DE REGISTRO EN LOTE:
-        // 1. Verificar si el nombre es inválido o genérico
-        var nombreValido = (c.gestorNombre || '').trim();
-        var nLow = nombreValido.toLowerCase();
-        var esNombreInvalido = !nombreValido || 
-          nLow === 'gestor sin nombre' || 
-          nLow === 'gestor pendiente' || 
-          nLow === 'gestor por asignar' || 
-          nLow === 'sin nombre' ||
-          nLow === 'por asignar' ||
-          nLow.length < 3;
-
-        // 2. Si no coincide con ninguno existente y el nombre es legítimo, crear nuevo gestor
-        if (!gExistente && !esNombreInvalido) {
-          // Doble verificación: comprobar que no exista otro gestor con el mismo primer nombre y teléfono
-          var existeDuplicado = appState.gestores.some(function(gx) {
-            if (limpiarNombreGestor(gx.nombre) === limpiarNombreGestor(nombreValido)) return true;
-            if (c.gestorTelefono && gx.telefono) {
-              var t1 = extraerNumerosVale(c.gestorTelefono).slice(-8);
-              var t2 = extraerNumerosVale(gx.telefono).slice(-8);
-              if (t1 && t2 && t1.length >= 8 && t1 === t2) return true;
-            }
-            return false;
-          });
-
-          if (!existeDuplicado) {
-            gExistente = {
-              id: 'G-' + Date.now() + '-' + Math.random().toString(36).substr(2, 4),
-              nombre: c.gestorNombre,
-              username: c.gestorNombre.toLowerCase().replace(/[^a-z0-9]/g, ''),
-              passwordHash: simpleHashFallback('123456'),
-              telefono: c.gestorTelefono || '',
-              telefonoSecundario: '',
-              zona: 'Mensajería / Redes',
-              foto: '',
-              activo: true
-            };
-            appState.gestores.push(gExistente);
-            gestoresNuevosCount++;
-          } else {
-            // Si ya existía uno parecido, asociar a ese
-            var matchParecido = encontrarGestorExistente(c.gestorNombre, c.gestorTelefono, appState.gestores);
-            if (matchParecido) {
-              gExistente = matchParecido.gestor;
-              sincronizarNombreGestorMasCompleto(gExistente, c.gestorNombre, c.gestorTelefono, appState);
-            }
-          }
-        } else if (gExistente && c.gestorTelefono && !gExistente.telefono) {
-          gExistente.telefono = c.gestorTelefono;
-        }
-
-        // Crear objeto de vale definitivo
-        var nuevoVale = {
-          id: 'V-' + Date.now() + '-' + Math.random().toString(36).substr(2, 6),
-          folio: c.folio,
-          fecha: c.fecha,
-          semana: c.semana,
-          moneda: c.moneda,
-          gestorNombre: gExistente ? gExistente.nombre : (c.gestorNombre || "Gestor Por Asignar"),
-          gestorTelefono: gExistente ? gExistente.telefono : (c.gestorTelefono || ""),
-          clienteNombre: c.clienteNombre,
-          clienteCI: c.clienteCI,
-          clienteTelefono: c.clienteTelefono,
-          direccion: c.direccion,
-          rawTextoWhatsApp: c.rawTextoWhatsApp,
-          items: c.items,
-          totalVenta: c.totalVenta,
-          granComisionCUP: c.granComisionCUP,
-          descuentoGestor: c.descuentoGestor || extraerDescuentoAlGestor(c.rawTextoWhatsApp) || undefined,
-          estadoComision: 'PENDIENTE',
-          createdAt: Date.now()
-        };
-
-        appState.vales.unshift(nuevoVale);
+      limpios.forEach(function(c) {
+        var r = registrarCandidatoEnBaseDatos(c);
+        if (r.esGestorNuevo) gestoresNuevosCount++;
         semanasAfectadasSet.add(c.semana);
       });
 
-      // Si la semana activa no tiene vales pero la más reciente del lote sí, cambiarla
       var semanasArr = Array.from(semanasAfectadasSet).sort();
       if (semanasArr.length > 0) {
         appState.semanaActiva = semanasArr[semanasArr.length - 1];
       }
 
-      guardarEnCacheRobusto();
-      actualizarSelectorSemanas();
-      renderizarTodo();
-      cerrarModal('modal-precarga-lote');
+      if (limpios.length > 0) {
+        guardarEnCacheRobusto();
+        actualizarSelectorSemanas();
+        renderizarTodo();
+      }
 
-      alert('🎉 ¡LOTE REGISTRADO EXITOSAMENTE!\n\n' +
-            '✅ ' + validos.length + ' vales registrados.\n' +
-            '👤 ' + gestoresNuevosCount + ' gestores nuevos dados de alta automáticamente.\n' +
-            '📅 Semanas actualizadas: ' + semanasArr.join(', '));
+      if (limbo.length > 0) {
+        // Dejar SOLO los vales con anomalías en el Limbo editable
+        loteValesEnEspera = limbo;
+        renderizarTablaLimbo();
+        alert('✅ ' + limpios.length + ' vale(s) limpios guardados directo en la base de datos.\n\n' +
+              '⚠️ ' + limbo.length + ' vale(s) con anomalías quedaron en el LIMBO.\n' +
+              'Corrígelos directo en la tabla y pulsa "✅ Aprobar" o "❌ Rechazar" en cada uno.');
+      } else {
+        loteValesEnEspera = [];
+        cerrarModal('modal-precarga-lote');
+        alert('🎉 ¡LOTE REGISTRADO EXITOSAMENTE!\n\n' +
+              '✅ ' + limpios.length + ' vales registrados directo en la base de datos.\n' +
+              '👤 ' + gestoresNuevosCount + ' gestores nuevos dados de alta.\n' +
+              '📅 Semanas actualizadas: ' + semanasArr.join(', '));
+      }
     };
 
     // --------------------------------------------------------
