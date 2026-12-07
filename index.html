@@ -24,6 +24,9 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <!-- SheetJS para Excel -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/simple-statistics@7.8.8/dist/simple-statistics.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dexie@4.0.10/dist/dexie.min.js"></script>
 
   <!-- AUTO-GUARDADO: Base de datos embebida en el propio archivo -->
   <script id="self-embedded-database">
@@ -20452,18 +20455,37 @@
         }
       }, 1500);
     }
-function guardarEnCacheRobusto() {
+    // Capa IndexedDB (Dexie.js) para capacidad de cientos de MB sin límite de 5MB
+    var _dexieDB = null;
+    try {
+      if (typeof window.Dexie !== 'undefined') {
+        _dexieDB = new window.Dexie('GestoresKYA_DB_V1');
+        _dexieDB.version(1).stores({ snapshots: 'id, timestamp' });
+      }
+    } catch (eDex) {
+      console.warn('Dexie IndexedDB no disponible:', eDex.message);
+    }
+
+    let _ultimoCambioLocalTs = 0;
+function guardarEnCacheRobusto(omitirSyncBot) {
       try {
-        appState.timestamp = Date.now();
+        if (!omitirSyncBot) {
+          appState.timestamp = Date.now();
+          _ultimoCambioLocalTs = appState.timestamp;
+        }
         window.appState = appState;
         const payload = JSON.stringify(appState);
-        notificarCambioAlBot();
-        // Capa 1: LocalStorage Primario
+        if (!omitirSyncBot) {
+          notificarCambioAlBot();
+        }
+        // Capa Principal Moderna: IndexedDB vía Dexie.js (sin límite de 5MB)
+        if (_dexieDB) {
+          _dexieDB.snapshots.put({ id: 'primary', timestamp: appState.timestamp || Date.now(), data: appState }).catch(function() {});
+        }
+        // Limpiar backup redundante antiguo para no agotar cuota de 5MB de localStorage
+        try { localStorage.removeItem(CACHE_KEYS.BACKUP); } catch(e) {}
+        // Capa Rápida Síncrona: LocalStorage Primario
         localStorage.setItem(CACHE_KEYS.PRIMARY, payload);
-        // Capa 2: LocalStorage Backup Redundante
-        localStorage.setItem(CACHE_KEYS.BACKUP, payload);
-        // Capa 3: SessionStorage para persistencia de pestaña activa
-        sessionStorage.setItem(CACHE_KEYS.SESSION, payload);
       } catch (err) {
         console.warn('Advertencia al escribir en caché:', err);
       }
@@ -20572,8 +20594,14 @@ function guardarEnCacheRobusto() {
       for (var i = 0; i < listaGestores.length; i++) {
         var g = listaGestores[i];
         var gTel = extraerNumerosVale(g.telefono);
-        if (telCandClean && telCandClean.length >= 8 && gTel && gTel.length >= 8 && gTel.slice(-8) !== telCandClean.slice(-8)) {
-          continue; // Teléfonos incompatibles: ¡Dos gestores diferentes con el mismo nombre!
+        var gTel2 = extraerNumerosVale(g.telefonoSecundario);
+        if (telCandClean && telCandClean.length >= 8) {
+          var ult8 = telCandClean.slice(-8);
+          var tieneTel = (gTel && gTel.length >= 8) || (gTel2 && gTel2.length >= 8);
+          var coincideTel = (gTel && gTel.length >= 8 && gTel.slice(-8) === ult8) || (gTel2 && gTel2.length >= 8 && gTel2.slice(-8) === ult8);
+          if (tieneTel && !coincideTel) {
+            continue; // Teléfonos incompatibles: ¡Dos gestores diferentes con el mismo nombre!
+          }
         }
 
         var nomG = limpiarNombreGestor(g.nombre);
@@ -20599,8 +20627,14 @@ function guardarEnCacheRobusto() {
       for (var i = 0; i < listaGestores.length; i++) {
         var g = listaGestores[i];
         var gTel = extraerNumerosVale(g.telefono);
-        if (telCandClean && telCandClean.length >= 8 && gTel && gTel.length >= 8 && gTel.slice(-8) !== telCandClean.slice(-8)) {
-          continue; // No emparejar difusamente si los teléfonos son diferentes
+        var gTel2 = extraerNumerosVale(g.telefonoSecundario);
+        if (telCandClean && telCandClean.length >= 8) {
+          var ult8f = telCandClean.slice(-8);
+          var tieneTelF = (gTel && gTel.length >= 8) || (gTel2 && gTel2.length >= 8);
+          var coincideTelF = (gTel && gTel.length >= 8 && gTel.slice(-8) === ult8f) || (gTel2 && gTel2.length >= 8 && gTel2.slice(-8) === ult8f);
+          if (tieneTelF && !coincideTelF) {
+            continue; // No emparejar difusamente si los teléfonos son diferentes
+          }
         }
 
         var nomG = limpiarNombreGestor(g.nombre);
@@ -20798,14 +20832,8 @@ function guardarEnCacheRobusto() {
     }
 
     function clasificarEquipo(nombre) {
-      const norm = (nombre || '').toLowerCase();
-      const cfg = appState.config || { comisionPequeno: 1500, comisionGrande: 2500, equiposGrandesKeywords: [] };
-      const keywords = cfg.equiposGrandesKeywords || ['nevera', 'congelador', 'split', 'refrigerador', 'lavadora'];
-      for (let i = 0; i < keywords.length; i++) {
-        if (norm.includes(keywords[i])) {
-          return { categoria: 'Grande', comision: Number(cfg.comisionGrande) || 2500 };
-        }
-      }
+      // Todos los electrodomésticos vendidos en el negocio son pequeños
+      const cfg = appState.config || { comisionPequeno: 1500, comisionGrande: 2500 };
       return { categoria: 'Pequeño', comision: Number(cfg.comisionPequeno) || 1500 };
     }
 
@@ -20890,7 +20918,7 @@ function guardarEnCacheRobusto() {
         }
       }
 
-      guardarEnCacheRobusto();
+      guardarEnCacheRobusto(true);
       actualizarSelectorSemanas();
       verificarSesionPrevia();
 
@@ -21005,26 +21033,18 @@ function guardarEnCacheRobusto() {
         semana = semanaActual;
       }
       appState.semanaActiva = semana;
-      guardarEnCacheRobusto();
+      guardarEnCacheRobusto(true);
       actualizarSelectorSemanas();
       renderizarTodo();
     };
 
     window.cambiarSemanaRelativa = function(delta) {
       const semanaActual = getISOWeekString(new Date());
-      const parts = appState.semanaActiva.split('-W');
-      let year = parseInt(parts[0], 10);
-      let week = parseInt(parts[1], 10) + delta;
+      const rangoActual = getWeekDateRange(appState.semanaActiva);
+      const fechaDestino = new Date(rangoActual.martes);
+      fechaDestino.setDate(fechaDestino.getDate() + (delta * 7));
+      const nuevaSemana = getISOWeekString(fechaDestino);
 
-      if (week < 1) {
-        year--;
-        week = 52;
-      } else if (week > 52) {
-        year++;
-        week = 1;
-      }
-
-      const nuevaSemana = year + '-W' + String(week).padStart(2, '0');
       if (delta > 0 && nuevaSemana > semanaActual) {
         alert('⚠️ No puedes avanzar a semanas futuras.');
         return;
@@ -21039,6 +21059,16 @@ function guardarEnCacheRobusto() {
     // --------------------------------------------------------
     // HELPER: OBTENER DESCUENTO DE VALE (EXISTENTE O EXTRAÍDO)
     // --------------------------------------------------------
+    function valePerteneceAGestor(v, gestorObjONombre) {
+      if (!v || !v.gestorNombre || !gestorObjONombre) return false;
+      var gObj = (typeof gestorObjONombre === 'string')
+        ? (appState.gestores.find(function(x) { return x.nombre && x.nombre.toLowerCase().trim() === gestorObjONombre.toLowerCase().trim(); }) || { nombre: gestorObjONombre })
+        : gestorObjONombre;
+      if (!gObj || !gObj.nombre) return false;
+      if (v.gestorNombre.toLowerCase().trim() === gObj.nombre.toLowerCase().trim()) return true;
+      return encontrarGestorExistente(v.gestorNombre, v.gestorTelefono, [gObj]) !== null;
+    }
+
     function obtenerDescuentoVale(v) {
       if (!v) return null;
       if (v.descuentoGestor && Number(v.descuentoGestor.monto) > 0) {
@@ -21211,11 +21241,25 @@ function guardarEnCacheRobusto() {
                  (g.username && g.username.toLowerCase().trim() === currentUser.username.toLowerCase().trim());
         });
       } else if (filtro) {
-        lista = lista.filter(function(g) {
-          return g.nombre.toLowerCase().includes(filtro) || 
-                 (g.telefono && g.telefono.includes(filtro)) ||
-                 (g.zona && g.zona.toLowerCase().includes(filtro));
-        });
+        if (typeof window.Fuse !== 'undefined') {
+          const fuseGestores = new window.Fuse(lista, {
+            keys: [
+              { name: 'nombre', weight: 0.6 },
+              { name: 'telefono', weight: 0.25 },
+              { name: 'telefonoSecundario', weight: 0.1 },
+              { name: 'zona', weight: 0.05 }
+            ],
+            threshold: 0.35,
+            ignoreLocation: true
+          });
+          lista = fuseGestores.search(filtro).map(function(r) { return r.item; });
+        } else {
+          lista = lista.filter(function(g) {
+            return g.nombre.toLowerCase().includes(filtro) || 
+                   (g.telefono && g.telefono.includes(filtro)) ||
+                   (g.zona && g.zona.toLowerCase().includes(filtro));
+          });
+        }
       }
 
       if (lista.length === 0) {
@@ -21424,7 +21468,13 @@ function guardarEnCacheRobusto() {
                 '</div>'
               : '';
 
-            rowsHtml += '<tr class="' + rowBgClass + '">' +
+            const searchAttr = escapeHtmlSafe([v.folio, v.fecha, v.clienteNombre, v.clienteCI, v.clienteTelefono, v.direccion, (v.items || []).map(function(it){ return it.producto; }).join(' ')].join(' '));
+            const estadoAttr = v.estadoComision === 'PAGADA' ? 'PAGADA' : 'PENDIENTE';
+            const badgeEstadoClick = (currentUser && currentUser.role === 'ADMIN')
+              ? ' onclick="alternarEstadoComisionRapido(\'' + v.id + '\')" title="Clic para cambiar estado Pagada / Pendiente" style="cursor:pointer"'
+              : '';
+
+            rowsHtml += '<tr data-vale-row="1" data-search="' + searchAttr + '" data-estado="' + estadoAttr + '" data-alerta="' + (hayProblema ? '1' : '0') + '" class="' + rowBgClass + '">' +
               // Columna 1: Folio y Fecha
               '<td class="px-3 py-3 font-mono text-yellow-300">' +
                 '<div class="font-bold text-xs text-yellow-400 flex items-center gap-1">' + 
@@ -21463,8 +21513,8 @@ function guardarEnCacheRobusto() {
               // Columna 8: Estado de Pago
               '<td class="px-2 py-3 text-center">' +
                 (v.estadoComision === 'PAGADA' 
-                  ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-yellow-500/20 text-yellow-300 border border-yellow-500/30 whitespace-nowrap">Pagada</span>'
-                  : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 whitespace-nowrap">Pendiente</span>') +
+                  ? '<span' + badgeEstadoClick + ' class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 whitespace-nowrap hover:bg-emerald-500/30 transition-colors">✓ Pagada</span>'
+                  : '<span' + badgeEstadoClick + ' class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 whitespace-nowrap hover:bg-rose-500/30 transition-colors">● Pendiente</span>') +
               '</td>' +
               // Columna 9: Acciones (Detalle, Editar / Notas, Descontar, Borrar)
               '<td class="px-3 py-3 text-center">' +
@@ -21478,9 +21528,25 @@ function guardarEnCacheRobusto() {
             '</tr>';
           }
 
-          let tableHtml = '<div class="overflow-x-auto border border-yellow-500/25 rounded-2xl shadow-xl bg-black/80">' +
+          let tableToolbar = '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-zinc-950/90 border border-yellow-500/20 rounded-xl px-3 py-2 mb-2">' +
+            '<div class="flex items-center gap-2 flex-1">' +
+              '<i data-lucide="search" class="w-3.5 h-3.5 text-yellow-400 shrink-0"></i>' +
+              '<input id="buscar-tabla-vales-' + g.id + '" oninput="filtrarTablaValesGestor(\'' + g.id + '\')" type="text" placeholder="Buscar por folio, cliente, CI, producto o dirección..." class="w-full bg-black/70 border border-yellow-500/20 focus:border-yellow-400 rounded-lg px-2.5 py-1 text-xs text-white placeholder-zinc-500 outline-none">' +
+            '</div>' +
+            '<div class="flex items-center gap-2">' +
+              '<select id="filtro-estado-tabla-' + g.id + '" onchange="filtrarTablaValesGestor(\'' + g.id + '\')" class="bg-black/80 border border-yellow-500/25 rounded-lg px-2.5 py-1 text-xs text-yellow-300 outline-none cursor-pointer">' +
+                '<option value="TODOS">Todos los estados</option>' +
+                '<option value="PENDIENTE">Solo Pendientes</option>' +
+                '<option value="PAGADA">Solo Pagadas</option>' +
+                '<option value="ALERTA">⚠️ Con Alertas</option>' +
+              '</select>' +
+              '<span id="contador-tabla-vales-' + g.id + '" class="text-[10px] font-mono text-yellow-400/80 whitespace-nowrap">' + valesSemanaGestor.length + ' de ' + valesSemanaGestor.length + ' vale(s)</span>' +
+            '</div>' +
+          '</div>';
+
+          let tableHtml = tableToolbar + '<div class="overflow-x-auto border border-yellow-500/25 rounded-2xl shadow-xl bg-black/80">' +
             '<table class="w-full text-left text-xs border-collapse tabla-vales-desktop">' +
-              '<thead class="bg-zinc-950 text-yellow-300/80 border-b border-yellow-500/20 uppercase text-[10px] tracking-wider">' +
+              '<thead class="bg-zinc-950 text-yellow-300/80 border-b border-yellow-500/20 uppercase text-[10px] tracking-wider sticky top-0 z-10">' +
                 '<tr>' +
                   '<th class="px-3 py-3 w-32">Folio / Fecha</th>' +
                   '<th class="px-3 py-3 w-40">Cliente</th>' +
@@ -21493,7 +21559,16 @@ function guardarEnCacheRobusto() {
                   '<th class="px-3 py-3 w-36 text-center">Acciones</th>' +
                 '</tr>' +
               '</thead>' +
-              '<tbody class="divide-y divide-yellow-500/10 bg-black/60">' + rowsHtml + '</tbody>' +
+              '<tbody id="tbody-vales-gestor-' + g.id + '" class="divide-y divide-yellow-500/10 bg-black/60">' + rowsHtml + '</tbody>' +
+              '<tfoot class="bg-zinc-950/95 border-t-2 border-yellow-500/30 font-mono text-xs">' +
+                '<tr>' +
+                  '<td colspan="4" class="px-3 py-2.5 text-yellow-300 font-bold uppercase text-[10px] tracking-wider">Totales de ' + escapeHtmlSafe(g.nombre) + ' (' + valesSemanaGestor.length + ' vales)</td>' +
+                  '<td class="px-2 py-2.5 text-center font-black text-white">' + equiposSemana + '</td>' +
+                  '<td class="px-3 py-2.5 text-right font-black text-teal-400 whitespace-nowrap">$' + ventasUSDSemana.toFixed(2) + ' USD</td>' +
+                  '<td class="px-3 py-2.5 text-right font-black text-yellow-300 whitespace-nowrap">' + comisionTotalSemanaCUP.toLocaleString('es-ES') + ' CUP' + (descuentosTotalSemanaCUP > 0 ? '<div class="text-[10px] text-rose-400">Desc: -' + descuentosTotalSemanaCUP.toLocaleString('es-ES') + ' CUP</div>' : '') + '</td>' +
+                  '<td colspan="2" class="px-3 py-2.5 text-center text-[10px] text-zinc-400">Pendiente: <strong class="text-rose-400">' + comisionPendienteSemanaCUP.toLocaleString('es-ES') + ' CUP</strong></td>' +
+                '</tr>' +
+              '</tfoot>' +
             '</table>' +
           '</div>';
 
@@ -21554,6 +21629,51 @@ function guardarEnCacheRobusto() {
         card.innerHTML = cardHeader + submenu;
         contenedor.appendChild(card);
       }
+    };
+
+    function escapeHtmlSafe(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    window.filtrarTablaValesGestor = function(gestorId) {
+      var input = document.getElementById('buscar-tabla-vales-' + gestorId);
+      var selectEstado = document.getElementById('filtro-estado-tabla-' + gestorId);
+      var tbody = document.getElementById('tbody-vales-gestor-' + gestorId);
+      if (!tbody) return;
+      var q = (input ? input.value : '').toLowerCase().trim();
+      var est = selectEstado ? selectEstado.value : 'TODOS';
+      var rows = tbody.querySelectorAll('tr[data-vale-row="1"]');
+      var visibles = 0;
+      rows.forEach(function(tr) {
+        var txt = (tr.getAttribute('data-search') || '').toLowerCase();
+        var rowEst = tr.getAttribute('data-estado') || '';
+        var rowAlerta = tr.getAttribute('data-alerta') === '1';
+        var matchQ = !q || txt.includes(q);
+        var matchEst = (est === 'TODOS') || (est === 'ALERTA' ? rowAlerta : rowEst === est);
+        if (matchQ && matchEst) {
+          tr.classList.remove('hidden');
+          visibles++;
+        } else {
+          tr.classList.add('hidden');
+        }
+      });
+      var badge = document.getElementById('contador-tabla-vales-' + gestorId);
+      if (badge) badge.textContent = visibles + ' de ' + rows.length + ' vale(s)';
+    };
+
+    window.alternarEstadoComisionRapido = function(valeId) {
+      if (!currentUser || currentUser.role !== 'ADMIN') return;
+      var v = appState.vales.find(function(x) { return x.id === valeId; });
+      if (!v) return;
+      v.estadoComision = (v.estadoComision === 'PAGADA') ? 'PENDIENTE' : 'PAGADA';
+      v.updatedAt = Date.now();
+      guardarEnCacheRobusto();
+      renderizarTodo();
     };
 
     window.toggleSubmenuVentas = function(gestorId) {
@@ -21625,7 +21745,7 @@ function guardarEnCacheRobusto() {
         for (let j = 0; j < gestoresResumen.length; j++) {
           const g = gestoresResumen[j];
           const valesG = valesSemana.filter(function(v) {
-            return v.gestorNombre && v.gestorNombre.toLowerCase().trim() === g.nombre.toLowerCase().trim();
+            return valePerteneceAGestor(v, g);
           });
           const eq = valesG.reduce(function(acc, v) { return acc + (v.items || []).reduce(function(a, b) { return a + (Number(b.cantidad) || 1); }, 0); }, 0);
           const usd = valesG.filter(function(v) { return v.moneda !== 'CUP'; }).reduce(function(acc, v) { return acc + (Number(v.totalVenta) || 0); }, 0);
@@ -21864,29 +21984,107 @@ function guardarEnCacheRobusto() {
       return limpio;
     }
 
+    var _cachePreciosInteligentes = { firma: '', mapa: null };
+
     function obtenerPreciosProductosAprendidos() {
-      var preciosMap = new Map();
+      var firmaActual = (appState && Array.isArray(appState.vales) ? appState.vales.length : 0) + '_' + (appState && appState.timestamp ? appState.timestamp : 0);
+      if (_cachePreciosInteligentes.firma === firmaActual && _cachePreciosInteligentes.mapa) {
+        return _cachePreciosInteligentes.mapa;
+      }
+
+      var registrosPorProd = new Map();
       if (typeof appState !== 'undefined' && Array.isArray(appState.vales)) {
         appState.vales.forEach(function(v) {
-          if (Array.isArray(v.items) && v.items.length === 1) {
-            var it = v.items[0];
-            var pRaw = (it.producto || '').trim();
-            var cant = parseInt(it.cantidad, 10) || 1;
-            var pVenta = parseFloat(it.precioVenta) || 0;
-            if (pRaw && pVenta > 0) {
-              var pUnit = Number((pVenta / (cant > 0 ? cant : 1)).toFixed(2));
-              var pNorm = normalizarCadenaVale(pRaw);
-              if (pNorm && !/^(?:c[oó]m?bo|cobo|combos)$/i.test(pNorm)) {
-                if (!preciosMap.has(pNorm)) {
-                  preciosMap.set(pNorm, []);
+          if (Array.isArray(v.items) && v.items.length > 0) {
+            var fechaOrd = v.fecha || '1970-01-01';
+            var tsOrd = Number(v.createdAt) || 0;
+            v.items.forEach(function(it) {
+              var pRaw = (it.producto || '').trim();
+              var pUnit = Number(parseFloat(it.precioVenta).toFixed(2)) || 0;
+              if (pRaw && pUnit > 0) {
+                var pNorm = normalizarCadenaVale(pRaw);
+                if (pNorm && !/^(?:c[oó]m?bo|cobo|combos)$/i.test(pNorm)) {
+                  if (!registrosPorProd.has(pNorm)) {
+                    registrosPorProd.set(pNorm, []);
+                  }
+                  registrosPorProd.get(pNorm).push({
+                    precio: pUnit,
+                    fecha: fechaOrd,
+                    ts: tsOrd,
+                    gestor: (v.gestorNombre || '').toLowerCase().trim()
+                  });
                 }
-                preciosMap.get(pNorm).push(pUnit);
               }
-            }
+            });
           }
         });
       }
+
+      // Motor Inteligente de Detección de Cambio de Precio (Régimen Reciente vs Histórico)
+      var preciosMap = new Map();
+      registrosPorProd.forEach(function(lista, pNorm) {
+        lista.sort(function(a, b) {
+          if (a.fecha !== b.fecha) return a.fecha < b.fecha ? -1 : 1;
+          return a.ts - b.ts;
+        });
+
+        var todosPrecios = lista.map(function(x) { return x.precio; });
+        var medianaHistorica = calcularMedianaPrecios(todosPrecios);
+        var precioVigente = medianaHistorica;
+        var cambioDetectado = false;
+
+        // Analizar ventana reciente (últimos 5 vales del producto)
+        var ventana = lista.slice(-5);
+        if (ventana.length >= 2) {
+          var preciosRecientes = ventana.map(function(x) { return x.precio; });
+          var medianaReciente = calcularMedianaPrecios(preciosRecientes);
+
+          // Contar cuántos de los últimos vales coinciden con el nuevo precio (tolerancia ±10%)
+          var confirmaciones = ventana.filter(function(x) {
+            return Math.abs(x.precio - medianaReciente) / medianaReciente <= 0.10;
+          });
+          var gestoresDistintos = new Set(confirmaciones.map(function(x) { return x.gestor; }).filter(Boolean)).size;
+
+          // Si al menos 3 ventas recientes (o 2 de gestores distintos) confirman el nuevo precio,
+          // el sistema adopta automáticamente el nuevo precio como vigente
+          if (confirmaciones.length >= 3 || (confirmaciones.length >= 2 && gestoresDistintos >= 2)) {
+            precioVigente = medianaReciente;
+            if (Math.abs(medianaReciente - medianaHistorica) / medianaHistorica > 0.10) {
+              cambioDetectado = true;
+            }
+          }
+        }
+
+        preciosMap.set(pNorm, {
+          vigente: precioVigente,
+          historico: medianaHistorica,
+          muestras: lista.length,
+          cambioDetectado: cambioDetectado
+        });
+      });
+
+      _cachePreciosInteligentes = { firma: firmaActual, mapa: preciosMap };
       return preciosMap;
+    }
+
+    function calcularMedianaPrecios(arr) {
+      if (!arr || arr.length === 0) return 0;
+      if (typeof window.ss !== 'undefined' && typeof window.ss.median === 'function') {
+        return Number(window.ss.median(arr).toFixed(2));
+      }
+      var sorted = arr.slice().sort(function(a, b) { return a - b; });
+      var mid = Math.floor(sorted.length / 2);
+      return sorted.length % 2 !== 0 ? sorted[mid] : Number(((sorted[mid - 1] + sorted[mid]) / 2).toFixed(2));
+    }
+
+    function calcularMADPrecios(arr) {
+      if (!arr || arr.length < 2) return 0;
+      if (typeof window.ss !== 'undefined' && typeof window.ss.medianAbsoluteDeviation === 'function') {
+        return Number(window.ss.medianAbsoluteDeviation(arr).toFixed(2));
+      }
+      var med = calcularMedianaPrecios(arr);
+      var desvios = arr.map(function(x) { return Math.abs(x - med); });
+      return calcularMedianaPrecios(desvios);
     }
 
     function estimarPrecioProductoAprendido(nombreProd) {
@@ -21896,14 +22094,13 @@ function guardarEnCacheRobusto() {
       var mapaPrecios = obtenerPreciosProductosAprendidos();
 
       if (mapaPrecios.has(norm)) {
-        var arr = mapaPrecios.get(norm);
-        return arr[arr.length - 1];
+        return mapaPrecios.get(norm).vigente;
       }
 
       var mejorScore = 0;
       var mejorPrecio = 0;
-      mapaPrecios.forEach(function(arr, prodNorm) {
-        var precioActual = arr[arr.length - 1];
+      mapaPrecios.forEach(function(info, prodNorm) {
+        var precioActual = info.vigente;
         if (norm.length >= 5 && (prodNorm.includes(norm) || norm.includes(prodNorm))) {
           var sc = Math.min(norm.length, prodNorm.length) / Math.max(norm.length, prodNorm.length);
           if (sc > mejorScore) {
@@ -21925,9 +22122,20 @@ function guardarEnCacheRobusto() {
       return 0;
     }
 
+    function obtenerFechaHoyISO() {
+      var hoy = new Date();
+      return hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
+    }
+
     function auditarVale(v) {
       var problemas = [];
       if (!v) return problemas;
+
+      // 1. Control de fecha futura
+      var hoyISO = obtenerFechaHoyISO();
+      if (v.fecha && v.fecha > hoyISO) {
+        problemas.push('🚨 Fecha futura detectada (' + v.fecha + ' > hoy ' + hoyISO + ').');
+      }
 
       var items = Array.isArray(v.items) ? v.items : [];
       if (items.length === 0) {
@@ -21937,6 +22145,7 @@ function guardarEnCacheRobusto() {
 
       var sumaItemsUSD = 0;
       var sumaComisionItemsCUP = 0;
+      var comMaxPermitida = Number((appState.config && appState.config.comisionPequeno) || 1500);
 
       for (var i = 0; i < items.length; i++) {
         var it = items[i];
@@ -21955,6 +22164,20 @@ function guardarEnCacheRobusto() {
         if (Math.abs(cUnit * cant - cTot) > 0.01) {
           problemas.push('Comisión de "' + prodNom + '" no cuadra (' + cant + ' x ' + cUnit + ' != ' + cTot + ' CUP).');
         }
+        // Anti-fraude: comisión inflada por encima de la tarifa de equipo pequeño
+        if (cUnit > comMaxPermitida) {
+          problemas.push('🚨 Fraude/Tarifa: comisión unitaria de "' + prodNom + '" (' + cUnit + ' CUP) supera la tarifa máxima (' + comMaxPermitida + ' CUP).');
+        }
+        // Anti-fraude: precio unitario muy desviado de la mediana histórica (>45%)
+        if (pUnit > 0 && prodNom !== 'Sin nombre') {
+          var precioRef = estimarPrecioProductoAprendido(prodNom);
+          if (precioRef > 0) {
+            var desvio = Math.abs(pUnit - precioRef) / precioRef;
+            if (desvio > 0.45) {
+              problemas.push('⚠️ Precio atípico en "' + prodNom + '": $' + pUnit.toFixed(2) + ' USD (referencia habitual ~$' + precioRef.toFixed(2) + ' USD).');
+            }
+          }
+        }
 
         sumaItemsUSD += (cant * pUnit);
         sumaComisionItemsCUP += cTot;
@@ -21966,8 +22189,31 @@ function guardarEnCacheRobusto() {
       }
 
       var granComisionRegistrada = Number(v.granComisionCUP) || 0;
-      if (Math.abs(sumaComisionItemsCUP - granComisionRegistrada) > 0.05) {
-        problemas.push('Comisión total guardada (' + granComisionRegistrada.toLocaleString('es-ES') + ' CUP) no coincide con la suma calculada de comisiones (' + sumaComisionItemsCUP.toLocaleString('es-ES') + ' CUP).');
+      var descVale = obtenerDescuentoVale(v);
+      var montoDesc = (descVale && Number(descVale.monto) > 0) ? Number(descVale.monto) : 0;
+      var comisionEsperadaConDesc = Math.max(0, sumaComisionItemsCUP - montoDesc);
+      if (Math.abs(sumaComisionItemsCUP - granComisionRegistrada) > 0.05 && Math.abs(comisionEsperadaConDesc - granComisionRegistrada) > 0.05) {
+        problemas.push('Comisión total guardada (' + granComisionRegistrada.toLocaleString('es-ES') + ' CUP) no coincide con la suma calculada de comisiones (' + comisionEsperadaConDesc.toLocaleString('es-ES') + ' CUP).');
+      }
+
+      // Anti-fraude: descuento escrito en WhatsApp que no fue restado de la comisión
+      if (montoDesc > 0 && Math.abs(granComisionRegistrada - sumaComisionItemsCUP) <= 0.05 && sumaComisionItemsCUP > 0) {
+        problemas.push('🚨 Descuento al gestor (-' + montoDesc.toLocaleString('es-ES') + ' CUP) detectado en WhatsApp pero NO restado de la comisión.');
+      }
+
+      // Anti-fraude: teléfono del cliente igual al teléfono del gestor (posible auto-venta)
+      var telG = extraerNumerosVale(v.gestorTelefono);
+      var telC = extraerNumerosVale(v.clienteTelefono);
+      if (telG.length >= 8 && telC.length >= 8 && telG.slice(-8) === telC.slice(-8)) {
+        problemas.push('🚨 Alerta antifraude: el teléfono del cliente coincide con el teléfono del gestor (' + v.clienteTelefono + ').');
+      }
+
+      // Anti-fraude: falta de datos de verificación del cliente
+      if (!v.clienteNombre || v.clienteNombre.trim().length < 3) {
+        problemas.push('⚠️ Cliente sin nombre válido.');
+      }
+      if (!telC && !extraerNumerosVale(v.clienteCI)) {
+        problemas.push('⚠️ Vale sin CI ni teléfono del cliente (difícil de verificar).');
       }
 
       return problemas;
@@ -22814,6 +23060,13 @@ function guardarEnCacheRobusto() {
           candidato.gestorTelefono = matchG.gestor.telefono || gestorTel;
         }
 
+        // BLOQUEO DE FECHA FUTURA EN LOTE
+        var hoyLoteISO = obtenerFechaHoyISO();
+        if (!candidato.esDuplicado && candidato.fecha && candidato.fecha > hoyLoteISO) {
+          candidato.esDuplicado = true;
+          candidato.motivoDup = 'Fecha futura bloqueada (' + candidato.fecha + ' > hoy ' + hoyLoteISO + ')';
+        }
+
         if (candidato.esDuplicado) {
           duplicados++;
         } else {
@@ -23160,9 +23413,14 @@ function guardarEnCacheRobusto() {
           };
         }
 
+        // Si ambos tienen CI o teléfono de cliente claramente distintos, son clientes diferentes (NO duplicado)
+        if (candCI && vCI && candCI !== vCI) continue;
+        if (candTelCliente && vTelCliente && candTelCliente.length >= 8 && vTelCliente.length >= 8 && candTelCliente.slice(-8) !== vTelCliente.slice(-8)) continue;
+
         // Puntos de coincidencia
         var puntos = 0;
         var detalles = [];
+        var coincideIdentidadCliente = false;
 
         // Mismo Gestor
         if (candGestor && vGestor && (candGestor === vGestor || candGestor.includes(vGestor) || vGestor.includes(candGestor))) {
@@ -23173,12 +23431,14 @@ function guardarEnCacheRobusto() {
         // Mismo Teléfono de Cliente
         if (candTelCliente && vTelCliente && (candTelCliente === vTelCliente || candTelCliente.endsWith(vTelCliente) || vTelCliente.endsWith(candTelCliente))) {
           puntos += 35;
+          coincideIdentidadCliente = true;
           detalles.push('Mismo Teléfono Cliente (' + v.clienteTelefono + ')');
         }
 
         // Mismo CI de Cliente
         if (candCI && vCI && candCI === vCI) {
           puntos += 35;
+          coincideIdentidadCliente = true;
           detalles.push('Mismo Carnet de Identidad (' + v.clienteCI + ')');
         }
 
@@ -23187,6 +23447,7 @@ function guardarEnCacheRobusto() {
           var simCliente = calcularSimilitudJaccard(candCliente, vCliente);
           if (candCliente === vCliente || simCliente >= 0.75) {
             puntos += 25;
+            coincideIdentidadCliente = true;
             detalles.push('Nombre de Cliente idéntico o casi idéntico (' + v.clienteNombre + ')');
           }
         }
@@ -23196,6 +23457,7 @@ function guardarEnCacheRobusto() {
           var simDir = calcularSimilitudJaccard(candDireccion, vDireccion);
           if (candDireccion === vDireccion || simDir >= 0.70) {
             puntos += 20;
+            coincideIdentidadCliente = true;
             detalles.push('Dirección idéntica (' + v.direccion + ')');
           }
         }
@@ -23218,8 +23480,8 @@ function guardarEnCacheRobusto() {
           detalles.push('Misma fecha (' + v.fecha + ')');
         }
 
-        // UMBRAL: 65 o más puntos = idéntico en casi todo
-        if (puntos >= 65) {
+        // UMBRAL: 65+ puntos Y al menos una coincidencia de identidad del cliente
+        if (puntos >= 65 && coincideIdentidadCliente) {
           return {
             coincidencia: 'CASI_IDENTICO',
             porcentaje: Math.min(100, puntos),
@@ -23251,6 +23513,13 @@ function guardarEnCacheRobusto() {
         return;
       }
 
+      // BLOQUEO ESTRICTO: No permitir guardar vales con fecha superior al día actual
+      const hoyISO = obtenerFechaHoyISO();
+      if (fecha && fecha > hoyISO) {
+        alert('🚫 BLOQUEADO: No se pueden guardar vales con fecha futura (' + fecha + ').\n\nLa fecha máxima permitida es hoy: ' + hoyISO + '.');
+        return;
+      }
+
       var matchGestor = encontrarGestorExistente(gestorNombre, gestorTel, appState.gestores);
       var gestorExistente = matchGestor ? matchGestor.gestor : null;
 
@@ -23275,13 +23544,29 @@ function guardarEnCacheRobusto() {
 
       let totalVenta = 0;
       let granComisionCUP = 0;
+      const comBasePeq = Number((appState.config && appState.config.comisionPequeno) || 1500);
 
-      for (let i = 0; i < itemsValeEnEdicion.length; i++) {
-        const it = itemsValeEnEdicion[i];
-        const c = Number(it.cantidad) || 1;
-        totalVenta += c * (Number(it.precioVenta) || 0);
-        granComisionCUP += c * (Number(it.comisionUnitCUP) || 1500);
-      }
+      // MOTOR DE NORMALIZACIÓN Y CÁLCULO ATÓMICO DE ÍTEMS (Cero desincronizaciones)
+      const itemsNormalizados = itemsValeEnEdicion.map(function(it) {
+        const c = Math.max(1, parseInt(it.cantidad, 10) || 1);
+        const pUnit = Number((parseFloat(it.precioVenta) || 0).toFixed(2));
+        const cUnit = Number(it.comisionUnitCUP) > 0 ? Number(it.comisionUnitCUP) : comBasePeq;
+        const cTot = c * cUnit;
+        totalVenta += c * pUnit;
+        granComisionCUP += cTot;
+        return {
+          id: it.id || ('it-' + Math.random().toString(36).substr(2, 8)),
+          producto: (it.producto || 'Producto').trim(),
+          cantidad: c,
+          tipoEquipo: 'Pequeño',
+          precioVenta: pUnit,
+          comisionUnitCUP: cUnit,
+          comisionTotalCUP: cTot
+        };
+      });
+      totalVenta = Number(totalVenta.toFixed(2));
+      itemsValeEnEdicion = itemsNormalizados;
+
       var autoDesc = extraerDescuentoAlGestor(rawTexto);
       if (autoDesc && autoDesc.monto > 0) {
         granComisionCUP = Math.max(0, granComisionCUP - autoDesc.monto);
@@ -23944,7 +24229,7 @@ function guardarEnCacheRobusto() {
       const compExistente = appState.compensaciones[compKey] || null;
 
       const valesG = appState.vales.filter(function(v) {
-        return v.semana === semana && v.gestorNombre && v.gestorNombre.toLowerCase().trim() === gestorNombre.toLowerCase().trim();
+        return v.semana === semana && valePerteneceAGestor(v, gestorNombre);
       });
 
       let totalVales = valesG.length;
@@ -23996,7 +24281,7 @@ function guardarEnCacheRobusto() {
       const semana = document.getElementById('liquidar-input-semana').value || appState.semanaActiva;
 
       const valesG = appState.vales.filter(function(v) {
-        return v.semana === semana && v.gestorNombre && v.gestorNombre.toLowerCase().trim() === gestorNombre.toLowerCase().trim();
+        return v.semana === semana && valePerteneceAGestor(v, gestorNombre);
       });
 
       let comisionPendiente = 0;
@@ -24045,7 +24330,7 @@ function guardarEnCacheRobusto() {
       const compensacionMonto = inputComp === '' ? 0 : (Number(inputComp) || 0);
 
       const valesG = appState.vales.filter(function(v) {
-        return v.semana === semana && v.gestorNombre && v.gestorNombre.toLowerCase().trim() === gestorNombre.toLowerCase().trim();
+        return v.semana === semana && valePerteneceAGestor(v, gestorNombre);
       });
 
       let comisionPendiente = 0;
@@ -25135,14 +25420,19 @@ function guardarEnCacheRobusto() {
 
     async function descargarDatabaseConBypassCache() {
       const timestampUrl = Date.now() + '_' + Math.random().toString(36).substr(2, 6);
-      const urls = [
-        // Canal 1: GitHub API directa (supera cualquier caché CDN o de GitHub Pages)
-        'https://api.github.com/repos/web23456/Gestores/contents/database.json?ref=main&t=' + timestampUrl,
-        // Canal 2: raw.githubusercontent.com
-        'https://raw.githubusercontent.com/web23456/Gestores/main/database.json?t=' + timestampUrl,
-        // Canal 3: database.json local / repo Pages
-        './database.json?t=' + timestampUrl
-      ];
+      const esLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+      const urls = esLocal
+        ? [
+            // En LocalHost: leer primero desde el servidor local (instantáneo y sin gastar límite de GitHub API)
+            './database.json?t=' + timestampUrl,
+            'https://raw.githubusercontent.com/web23456/Gestores/main/database.json?t=' + timestampUrl
+          ]
+        : [
+            // En Web: raw.githubusercontent.com no tiene límite de 60 req/h como api.github.com
+            'https://raw.githubusercontent.com/web23456/Gestores/main/database.json?t=' + timestampUrl,
+            './database.json?t=' + timestampUrl,
+            'https://api.github.com/repos/web23456/Gestores/contents/database.json?ref=main&t=' + timestampUrl
+          ];
 
       for (let i = 0; i < urls.length; i++) {
         const url = urls[i];
@@ -25167,6 +25457,10 @@ function guardarEnCacheRobusto() {
 
     window.sincronizarDatosVivosRemotos = async function(mostrarAvisoExito) {
       if (_sincronizandoRemoto) return;
+      // No sobreescribir un cambio local recién guardado mientras la cola sube a GitHub
+      if (!mostrarAvisoExito && _ultimoCambioLocalTs > 0 && (Date.now() - _ultimoCambioLocalTs) < 15000) {
+        return;
+      }
       _sincronizandoRemoto = true;
       const iconoBtn = document.getElementById('icono-btn-refrescar');
       if (iconoBtn) iconoBtn.classList.add('animate-spin');
@@ -25179,12 +25473,12 @@ function guardarEnCacheRobusto() {
           const totalValesRemotos = dbRemoto.vales ? dbRemoto.vales.length : 0;
           const totalValesLocales = appState.vales ? appState.vales.length : 0;
 
-          // Si el remoto es más nuevo o tiene más vales o no teníamos datos
-          if (dbRemotoTs > actualTs || totalValesRemotos !== totalValesLocales || totalValesLocales === 0) {
-            console.log('🔄 Nuevos datos vivos detectados en GitHub (Remoto:', totalValesRemotos, 'vales | Local:', totalValesLocales, 'vales)');
+          // Solo actualizar si el remoto es estrictamente más nuevo o no teníamos datos
+          if (dbRemotoTs > actualTs || totalValesLocales === 0) {
+            console.log('🔄 Nuevos datos vivos detectados (Remoto:', totalValesRemotos, 'vales | Local:', totalValesLocales, 'vales)');
             appState = dbRemoto;
             window.appState = appState;
-            guardarEnCacheRobusto();
+            guardarEnCacheRobusto(true);
             actualizarSelectorSemanas();
             renderizarTodo();
 
@@ -25192,7 +25486,7 @@ function guardarEnCacheRobusto() {
               alert('✅ ¡Datos actualizados exitosamente!\n\n• Vales sincronizados: ' + totalValesRemotos + '\n• Gestores activos: ' + (dbRemoto.gestores ? dbRemoto.gestores.length : 0));
             }
           } else if (mostrarAvisoExito) {
-            alert('✓ Ya tienes la versión más reciente (' + totalValesRemotos + ' vales sincronizados en vivo).');
+            alert('✓ Ya tienes la versión más reciente (' + totalValesLocales + ' vales sincronizados).');
           }
         } else if (mostrarAvisoExito) {
           alert('⚠️ No se pudo conectar al servidor de datos. Revisa tu conexión a internet.');
@@ -25217,12 +25511,12 @@ function guardarEnCacheRobusto() {
       await window.sincronizarDatosVivosRemotos(true);
     };
 
-    // Auto-comprobación periódica de nuevos datos cada 30 segundos mientras la app esté abierta
+    // Auto-comprobación periódica de nuevos datos cada 60 segundos solo si la pestaña está visible
     setInterval(function() {
-      if (navigator.onLine) {
+      if (navigator.onLine && !document.hidden) {
         window.sincronizarDatosVivosRemotos(false);
       }
-    }, 30000);
+    }, 60000);
 
     window.addEventListener('online', function() {
       console.log('🌐 Conexión restablecida.');
