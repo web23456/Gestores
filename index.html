@@ -22221,6 +22221,41 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         problemas.push('⚠️ Vale sin CI ni teléfono del cliente (difícil de verificar).');
       }
 
+      // Auditoría de Moneda Nacional (CUP / MN) usando "Valor del dólar" + Mensajería en CUP
+      if (v.rawTextoWhatsApp) {
+        var rawNorm = normalizarMathUnicode(v.rawTextoWhatsApp).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        var mMetodo = rawNorm.match(/(?:metodo\s+de\s+pago|pago)\s*:\s*([^\n\r]+)/i);
+        var esPagoMN = (mMetodo && /\b(cup|mn|moneda\s+nacional|pesos?|transferencia\s+cup)\b/i.test(mMetodo[1])) ||
+                       /\bvalor\s+del\s+dolar\s*:\s*\d+/i.test(rawNorm);
+
+        if (esPagoMN) {
+          var mDolar = rawNorm.match(/(?:valor\s+del\s+dolar|tasa(?:\s+del\s+dolar)?|cambio(?:\s+del\s+dolar)?|dolar\s+a)\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
+          var tasaDolar = mDolar ? parseFloat(mDolar[1]) : 0;
+
+          var mMens = rawNorm.match(/(?:precio\s+de\s+la\s+mensajeria|mensajeria)\s*:\s*[^\d\n\r]*(\d+(?:[.,]\d+)?)/i);
+          var mensajeriaCUP = mMens ? parseFloat(mMens[1].replace(/\.(?=\d{3}\b)/g, '').replace(',', '.')) : 0;
+
+          var mRecoger = rawNorm.match(/total\s+a\s+reco(?:j|g)er\s*:\s*[^\d\n\r]*(\d+(?:[.,]\d+)?)/i);
+          var totalRecogerNum = mRecoger ? parseFloat(mRecoger[1].replace(/\.(?=\d{3}\b)/g, '').replace(',', '.')) : 0;
+
+          if (tasaDolar > 0 && sumaItemsUSD > 0 && totalRecogerNum > 0) {
+            var esperadoSoloEquiposCUP = Math.round(sumaItemsUSD * tasaDolar);
+            var esperadoConMensajeriaCUP = Math.round(esperadoSoloEquiposCUP + mensajeriaCUP);
+            var cuadraSolo = Math.abs(totalRecogerNum - esperadoSoloEquiposCUP) <= 50;
+            var cuadraConMens = mensajeriaCUP > 0 && Math.abs(totalRecogerNum - esperadoConMensajeriaCUP) <= 50;
+
+            if (!cuadraSolo && !cuadraConMens) {
+              var detEsperado = mensajeriaCUP > 0
+                ? (esperadoSoloEquiposCUP.toLocaleString('es-ES') + ' CUP o ' + esperadoConMensajeriaCUP.toLocaleString('es-ES') + ' CUP con mensajería')
+                : (esperadoSoloEquiposCUP.toLocaleString('es-ES') + ' CUP');
+              problemas.push('🚨 Cuenta MN/CUP no cuadra: Total a recoger (' + totalRecogerNum.toLocaleString('es-ES') + ' CUP) != esperado ($' + sumaItemsUSD.toFixed(2) + ' × ' + tasaDolar + ' = ' + detEsperado + ').');
+            }
+          } else if (tasaDolar <= 0 && mMetodo && /\b(cup|mn|moneda\s+nacional)\b/i.test(mMetodo[1])) {
+            problemas.push('⚠️ Pago en MN/CUP pero falta la casilla "Valor del dólar" para verificar la cuenta.');
+          }
+        }
+      }
+
       return problemas;
     }
 
@@ -22371,6 +22406,12 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         }
       }
       const metodoPago = getFieldValue([/^metodo\s+de\s+pago\s*:\s*(.*)/i, /^pago\s*:\s*(.*)/i]);
+      const valorDolarRaw = getFieldValue([
+        /^valor\s+del\s+dolar\s*:\s*(.*)/i,
+        /^tasa\s*(?:de\s+cambio|del\s+dolar)?\s*:\s*(.*)/i,
+        /^cambio\s*(?:del\s+dolar)?\s*:\s*(.*)/i,
+        /^dolar\s*:\s*(.*)/i
+      ]);
       const precioMensajeria = getFieldValue([/^precio\s+de\s+la\s+mensajeria\s*:\s*(.*)/i, /^mensajeria\s*:\s*(.*)/i]);
       const totalRecojer = getFieldValue([/^total\s+a\s+reco(?:j|g)er\s*:\s*(.*)/i, /^total\s*:\s*(.*)/i]);
       const dineroDevolver = getFieldValue([/^dinero\s+a\s+devolver\s*:\s*(.*)/i, /^devolver\s*:\s*(.*)/i]);
@@ -22699,6 +22740,8 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         moneda: monedaDetectada,
         items: items,
         precioMensajeria: precioMensajeria.trim(),
+        valorDolar: valorDolarRaw.trim(),
+        metodoPago: metodoPago.trim(),
         totalRecojer: totalRecojer.trim(),
         dineroDevolver: dineroDevolver.trim(),
         descontarAlGestor: extraerDescuentoAlGestor(raw),
