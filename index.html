@@ -27,6 +27,8 @@
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/simple-statistics@7.8.8/dist/simple-statistics.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/dexie@4.0.10/dist/dexie.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.13/dayjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/decimal.js@10.4.3/decimal.min.js"></script>
 
   <!-- AUTO-GUARDADO: Base de datos embebida en el propio archivo -->
   <script id="self-embedded-database">
@@ -22246,6 +22248,9 @@ function guardarEnCacheRobusto(omitirSyncBot) {
     };
 
     function obtenerFechaHoyISO() {
+      if (typeof window.dayjs === 'function') {
+        return window.dayjs().format('YYYY-MM-DD');
+      }
       var hoy = new Date();
       return hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
     }
@@ -23943,13 +23948,18 @@ function guardarEnCacheRobusto(omitirSyncBot) {
       let granComisionCUP = 0;
       const comBasePeq = Number((appState.config && appState.config.comisionPequeno) || 1500);
 
-      // MOTOR DE NORMALIZACIÓN Y CÁLCULO ATÓMICO DE ÍTEMS (Cero desincronizaciones)
+      // MOTOR DE NORMALIZACIÓN Y CÁLCULO ATÓMICO DE ÍTEMS (con precisión exacta Decimal.js)
+      var totalVentaDec = (typeof window.Decimal !== 'undefined') ? new window.Decimal(0) : null;
       const itemsNormalizados = itemsValeEnEdicion.map(function(it) {
         const c = Math.max(1, parseInt(it.cantidad, 10) || 1);
         const pUnit = Number((parseFloat(it.precioVenta) || 0).toFixed(2));
         const cUnit = Number(it.comisionUnitCUP) > 0 ? Number(it.comisionUnitCUP) : comBasePeq;
         const cTot = c * cUnit;
-        totalVenta += c * pUnit;
+        if (totalVentaDec) {
+          totalVentaDec = totalVentaDec.plus(new window.Decimal(pUnit).times(c));
+        } else {
+          totalVenta += c * pUnit;
+        }
         granComisionCUP += cTot;
         return {
           id: it.id || ('it-' + Math.random().toString(36).substr(2, 8)),
@@ -23961,7 +23971,7 @@ function guardarEnCacheRobusto(omitirSyncBot) {
           comisionTotalCUP: cTot
         };
       });
-      totalVenta = Number(totalVenta.toFixed(2));
+      totalVenta = totalVentaDec ? Number(totalVentaDec.toFixed(2)) : Number(totalVenta.toFixed(2));
       itemsValeEnEdicion = itemsNormalizados;
 
       var autoDesc = extraerDescuentoAlGestor(rawTexto);
