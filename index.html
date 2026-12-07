@@ -21328,7 +21328,7 @@ function guardarEnCacheRobusto(omitirSyncBot) {
           '</div>';
         }
 
-        let comisionDisplayHtml = '<div><span class="text-[10px] text-yellow-300 uppercase block font-bold">Comisión Semana</span><span class="text-sm font-black text-yellow-300 font-mono">' + comisionTotalSemanaCUP.toLocaleString('es-ES') + ' CUP</span>' + compHtml + constanciaHtml + '</div>';
+        let comisionDisplayHtml = '<div><span class="text-[10px] ' + (comisionTotalSemanaCUP < 0 ? 'text-rose-400' : 'text-yellow-300') + ' uppercase block font-bold">' + (comisionTotalSemanaCUP < 0 ? 'Deuda Semana' : 'Comisión Semana') + '</span><span class="text-sm font-black ' + (comisionTotalSemanaCUP < 0 ? 'text-rose-400' : 'text-yellow-300') + ' font-mono">' + comisionTotalSemanaCUP.toLocaleString('es-ES') + ' CUP</span>' + compHtml + constanciaHtml + '</div>';
 
         let btnMarcarPago = '';
         if (currentUser && currentUser.role === 'ADMIN') {
@@ -22328,7 +22328,7 @@ function guardarEnCacheRobusto(omitirSyncBot) {
       var granComisionRegistrada = Number(v.granComisionCUP) || 0;
       var descVale = obtenerDescuentoVale(v);
       var montoDesc = (descVale && Number(descVale.monto) > 0) ? Number(descVale.monto) : 0;
-      var comisionEsperadaConDesc = Math.max(0, sumaComisionItemsCUP - montoDesc);
+      var comisionEsperadaConDesc = sumaComisionItemsCUP - montoDesc;
       if (Math.abs(sumaComisionItemsCUP - granComisionRegistrada) > 0.05 && Math.abs(comisionEsperadaConDesc - granComisionRegistrada) > 0.05) {
         problemas.push('Comisión total guardada (' + granComisionRegistrada.toLocaleString('es-ES') + ' CUP) no coincide con la suma calculada de comisiones (' + comisionEsperadaConDesc.toLocaleString('es-ES') + ' CUP).');
       }
@@ -23196,7 +23196,7 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         }
         var autoDescLote = p.descontarAlGestor || extraerDescuentoAlGestor(rawBloque);
         if (autoDescLote && autoDescLote.monto > 0) {
-          granComisionCUP = Math.max(0, granComisionCUP - autoDescLote.monto);
+          granComisionCUP = granComisionCUP - autoDescLote.monto;
         }
 
         var folioGen = 'VAL-' + Math.floor(100000 + Math.random() * 900000);
@@ -23964,7 +23964,7 @@ function guardarEnCacheRobusto(omitirSyncBot) {
 
       var autoDesc = extraerDescuentoAlGestor(rawTexto);
       if (autoDesc && autoDesc.monto > 0) {
-        granComisionCUP = Math.max(0, granComisionCUP - autoDesc.monto);
+        granComisionCUP = granComisionCUP - autoDesc.monto;
       }
 
       // --------------------------------------------------------
@@ -25357,7 +25357,7 @@ function guardarEnCacheRobusto(omitirSyncBot) {
           fecha: new Date().toISOString()
         };
         // Restar el descuento a la gran comisión del vale
-        v.granComisionCUP = Math.max(0, comBase - monto);
+        v.granComisionCUP = comBase - monto;
       } else {
         delete v.descuentoGestor;
         v.granComisionCUP = comBase;
