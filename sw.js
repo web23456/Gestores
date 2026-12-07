@@ -1,7 +1,7 @@
 // Service Worker v2 para K y A . Primera Mano - Portal de Gestores
 // Soporte 100% Offline y Detección Automática de Actualizaciones en la Web
 
-const CACHE_NAME = 'gestores-k-y-a-v9-live-1795322513047';
+const CACHE_NAME = 'gestores-k-y-a-v10-nextgen-20261207';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -12,7 +12,10 @@ const ASSETS_TO_CACHE = [
   'https://cdn.tailwindcss.com',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css',
   'https://unpkg.com/lucide@latest',
-  'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'
+  'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',
+  'https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js',
+  'https://cdn.jsdelivr.net/npm/simple-statistics@7.8.8/dist/simple-statistics.min.js',
+  'https://cdn.jsdelivr.net/npm/dexie@4.0.10/dist/dexie.min.js'
 ];
 
 // Instalación: Pre-cacheados de recursos principales
