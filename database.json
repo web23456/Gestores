@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796681968987,
+  "timestamp": 1796684387869,
   "gestores": [
     {
       "id": "G-1",
@@ -6938,7 +6938,7 @@
         }
       ],
       "totalVenta": 70,
-      "granComisionCUP": 0,
+      "granComisionCUP": -17000,
       "estadoComision": "PENDIENTE",
       "createdAt": 1794979007122,
       "descuentoGestor": {
@@ -6946,7 +6946,8 @@
         "motivo": "Te mande el dinero con Cari la mujer de carlos",
         "moneda": "CUP",
         "fecha": "2026-11-25T20:46:22.507Z"
-      }
+      },
+      "updatedAt": 1796684387867
     },
     {
       "id": "V-1794979007122-deidml",
@@ -15501,7 +15502,7 @@
         }
       ],
       "totalVenta": 30,
-      "granComisionCUP": 0,
+      "granComisionCUP": -1300,
       "estadoComision": "PAGADA",
       "createdAt": 1793076690446,
       "descuentoGestor": {
@@ -15509,7 +15510,8 @@
         "motivo": "Descuento por incidencia en vale",
         "moneda": "CUP",
         "fecha": "2026-11-16T05:34:31.667Z"
-      }
+      },
+      "updatedAt": 1796684387867
     },
     {
       "id": "V-1793076690446-h90pot",
