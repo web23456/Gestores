@@ -19711,37 +19711,53 @@
   <!-- MODAL: CONFIGURACIÓN DE COMISIONES                       -->
   <!-- ======================================================== -->
   <div id="modal-configuracion" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-zinc-950 border border-yellow-500/15 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl animate-in zoom-in-95">
-      <div class="px-6 py-4 border-b border-yellow-500/20 flex items-center justify-between bg-zinc-900/50">
+    <div class="bg-zinc-950 border border-yellow-500/15 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl animate-in zoom-in-95">
+      <div class="px-6 py-4 border-b border-yellow-500/20 flex items-center justify-between bg-zinc-900/50 sticky top-0 z-10">
         <h3 class="font-bold text-white text-base flex items-center gap-2">
           <i data-lucide="settings" class="w-5 h-5 text-yellow-400"></i>
-          Configuración de Comisiones Fijas
+          Configuración de Comisiones y Tarifas de Mensajería
         </h3>
         <button onclick="cerrarModal('modal-configuracion')" class="text-yellow-300/70 hover:text-white">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <form class="p-6 space-y-4" onsubmit="event.preventDefault(); guardarConfiguracionComisiones();">
-        <p class="text-xs text-yellow-300/70">Define los valores en CUP que el sistema asignará por defecto según el tipo de equipo:</p>
-        
-        <div class="space-y-3">
+      <form class="p-6 space-y-5" onsubmit="event.preventDefault(); guardarConfiguracionComisiones();">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="p-3 bg-black rounded-xl border border-yellow-500/20">
             <label class="block text-xs font-bold text-yellow-400 mb-1">Comisión Equipo Pequeño (CUP)</label>
             <input type="number" id="config-comision-pequeno" step="50" min="0" required class="w-full bg-zinc-950 border border-yellow-500/15 text-white font-mono font-bold rounded-lg px-3 py-2 text-sm">
-            <span class="block text-[11px] text-yellow-500/50 mt-1">Ollas reina, arroceras, batidoras, ventiladores, cocinas infrarrojas...</span>
           </div>
 
           <div class="p-3 bg-black rounded-xl border border-yellow-500/20">
             <label class="block text-xs font-bold text-yellow-400 mb-1">Comisión Equipo Grande (CUP)</label>
             <input type="number" id="config-comision-grande" step="50" min="0" required class="w-full bg-zinc-950 border border-yellow-500/15 text-white font-mono font-bold rounded-lg px-3 py-2 text-sm">
-            <span class="block text-[11px] text-yellow-500/50 mt-1">Neveras, congeladores, splits de aire, plantas eléctricas, lavadoras...</span>
+          </div>
+        </div>
+
+        <div class="p-4 bg-black/80 rounded-xl border border-yellow-500/25 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h4 class="text-xs font-bold text-yellow-400 uppercase tracking-wider flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                Tarifas de Mensajería por Municipio (CUP)
+              </h4>
+              <p class="text-[11px] text-zinc-400 mt-0.5">El motor geográfico (Fuse.js) detecta el municipio automáticamente por reparto/calle y alerta si la mensajería no coincide. Deja en 0 los municipios sin tarifa fija.</p>
+            </div>
+          </div>
+
+          <div id="grid-tarifas-mensajeria" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
+
+          <div class="pt-2 border-t border-yellow-500/15">
+            <label class="block text-[11px] font-bold text-cyan-300 mb-1">🔎 Probar detector inteligente de direcciones (sin escribir el municipio):</label>
+            <input type="text" id="input-probar-direccion-geo" oninput="probarDetectorDireccionGeo()" placeholder="Ej: Calle 3ra / San Luis y Final, San Francisco de Paula..." class="w-full bg-zinc-950 border border-cyan-500/30 text-white rounded-lg px-3 py-1.5 text-xs outline-none focus:border-cyan-400">
+            <div id="resultado-probar-direccion-geo" class="mt-1.5 text-[11px] font-mono text-zinc-400">Escribe una dirección para probar la detección al instante...</div>
           </div>
         </div>
 
         <div class="pt-3 border-t border-yellow-500/20 flex justify-end gap-2.5">
           <button type="button" onclick="cerrarModal('modal-configuracion')" class="px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-yellow-300/80 text-xs font-medium">Cerrar</button>
-          <button type="submit" class="px-5 py-2 rounded-lg bg-yellow-500 hover:bg-yellow-400 text-white text-xs font-bold shadow-md">Guardar Tarifas</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-yellow-500 hover:bg-yellow-400 text-black text-xs font-bold shadow-md">Guardar Tarifas</button>
         </div>
       </form>
     </div>
@@ -21498,7 +21514,13 @@ function guardarEnCacheRobusto(omitirSyncBot) {
               '</td>' +
               // Columna 3: Dirección de Entrega
               '<td class="px-3 py-3 text-yellow-300/80 text-[11px] leading-relaxed">' +
-                (v.direccion ? '<span class="line-clamp-2" title="' + v.direccion + '">' + v.direccion + '</span>' : '<span class="text-zinc-600">Sin dirección</span>') +
+                (v.direccion ? '<span class="line-clamp-2" title="' + escapeHtmlSafe(v.direccion) + '">' + escapeHtmlSafe(v.direccion) + '</span>' : '<span class="text-zinc-600">Sin dirección</span>') +
+                (function() {
+                  var gRow = v.direccion ? detectarMunicipioPorDireccion(v.direccion) : null;
+                  if (!gRow) return '';
+                  var tRow = obtenerTarifaMensajeriaOficial(gRow.municipio);
+                  return '<div class="mt-1 inline-flex items-center gap-1 text-[9px] px-1.5 py-0.5 rounded bg-indigo-950/60 text-indigo-300 border border-indigo-500/30 font-mono">📍 ' + gRow.municipio + (tRow > 0 ? ' (' + tRow.toLocaleString('es-ES') + ' CUP)' : '') + '</div>';
+                })() +
               '</td>' +
               // Columna 4: Desglose de Productos Vendidos (Unitarios y Subtotal)
               '<td class="px-3 py-3">' +
@@ -22127,6 +22149,138 @@ function guardarEnCacheRobusto(omitirSyncBot) {
       return 0;
     }
 
+    // =========================================================
+    // MOTOR GEOGRÁFICO ULTRA-ROBUSTO DE LA HABANA (FUSE.JS + 180+ REPARTOS)
+    // =========================================================
+    const MUNICIPIOS_HABANA = [
+      'Plaza de la Revolución', 'Playa', 'Centro Habana', 'La Habana Vieja',
+      'Cerro', 'Diez de Octubre', 'Marianao', 'La Lisa', 'Boyeros',
+      'Arroyo Naranjo', 'San Miguel del Padrón', 'Guanabacoa', 'Regla',
+      'Habana del Este', 'Cotorro'
+    ];
+
+    const BASE_GEO_HABANA = [
+      // Plaza de la Revolución
+      { m: 'Plaza de la Revolución', k: ['plaza de la revolucion', 'vedado', 'nuevo vedado', 'carmelo', 'principe', 'puentes grandes', 'columbus', 'rampa', 'linea y', 'calle 23', 'coppelia', 'foco', 'focsa', 'hospital calixto garcia', 'plaza'] },
+      // Playa
+      { m: 'Playa', k: ['playa', 'miramar', 'siboney', 'atabey', 'flores', 'cubanacan', 'buenavista', 'buena vista', 'almendares', 'kohly', 'kholy', 'la ceiba', 'ceiba', 'santa fe', 'jaimanitas', 'nautico', 'baracoa playa', '5ta avenida', 'quinta avenida', 'ampliacion de almendares', 'sierra', 'la sierra'] },
+      // Centro Habana
+      { m: 'Centro Habana', k: ['centro habana', 'cayo hueso', 'pueblo nuevo', 'los sitios', 'dragones', 'colon', 'san lazaro', 'infanta', 'galiano', 'san rafael', 'neptuno', 'zanja', 'reina', 'carlos iii', 'belascoain', 'padre varela', 'barrio chino'] },
+      // La Habana Vieja
+      { m: 'La Habana Vieja', k: ['habana vieja', 'la habana vieja', 'jesus maria', 'belen', 'san isidro', 'tallapiedra', 'catedral', 'prado', 'paseo del prado', 'obispo', 'o reilly', 'merced', 'egido', 'monserrate', 'plaza vieja', 'plaza de armas'] },
+      // Cerro
+      { m: 'Cerro', k: ['cerro', 'el cerro', 'palatino', 'casino deportivo', 'latinoamericano', 'estadio latino', 'pilar', 'atares', 'las canas', 'canal', 'armada', 'ayestaran', 'calzada del cerro', 'ciudad deportiva', 'ventos', 'esquina de tejas', 'cuatro caminos'] },
+      // Diez de Octubre
+      { m: 'Diez de Octubre', k: ['diez de octubre', '10 de octubre', 'vibora', 'la vibora', 'santos suarez', 'luyano', 'lawton', 'sevillano', 'acosta', 'tamarindo', 'vista alegre', 'monaco', 'agua dulce', 'jesus del monte', 'toyos', 'esquina de toyo', 'santa catalina', 'lacret', 'patrocinio', 'mayia rodriguez'] },
+      // Marianao
+      { m: 'Marianao', k: ['marianao', 'pogolotti', 'los quemados', 'quemados', 'pocito', 'palmar', 'el palmar', 'santa felicia', 'libertad', 'zamora', 'cocoesolo', 'coco solo', 'obelisco', 'ave 51', 'avenida 51', 'ciudad libertad', 'belen marianao', 'finlay'] },
+      // La Lisa
+      { m: 'La Lisa', k: ['la lisa', 'lisa', 'san agustin', 'versalles', 'alturas de la lisa', 'el cano', 'cano', 'punta brava', 'arroyo arenas', 'guatao', 'valle grande', 'balcon arimao', 'arimao', 'bello 26', 'el hueco', 'coronela', 'la coronela', 'novoa'] },
+      // Boyeros
+      { m: 'Boyeros', k: ['boyeros', 'rancho boyeros', 'santiago de las vegas', 'wajay', 'calabazar', 'fontanar', 'altahabana', 'alta habana', 'capdevila', 'nuevo santiago', 'mazorra', 'mulgoba', 'rincon', 'el rincon', 'chico', 'el chico', 'rio verde', 'aeropuerto', 'abel santamaria', 'general peraza', 'parque lenin', 'rep marti', 'reparto marti', '1ro de mayo'] },
+      // Arroyo Naranjo
+      { m: 'Arroyo Naranjo', k: ['arroyo naranjo', 'vibora park', 'mantilla', 'la palma', 'palma', 'parraga', 'poey', 'callejas', 'guira', 'managua', 'las guasimas', 'guasimas', 'electrico', 'reparto electrico', 'capri', 'los pinos', 'la solita', 'calvario', 'el calvario', 'esperanza', 'fraternidad', 'vieja linda', 'moro'] },
+      // San Miguel del Padrón
+      { m: 'San Miguel del Padrón', k: ['san miguel del padron', 'san miguel', 'san francisco de paula', 'diezmero', 'el diezmero', 'jacomino', 'luyano moderno', 'monterrey', 'la cumbre', 'cumbre', 'rocafort', 'virgen del camino', 'la rosita', 'rosita', 'dolores', 'juanelo', 'california', 'caballo blanco', 'cuevita', 'la cuevita', 'calzada de guines', 'vista hermosa', 'san matias', 'martin perez', 'barrio obrero', 'afan'] },
+      // Guanabacoa
+      { m: 'Guanabacoa', k: ['guanabacoa', 'chivas', 'villa 1', 'villa 2', 'd beca', 'debeka', 'naranjo', 'la jato', 'peñalver', 'penalver', 'minas', 'campo florido', 'briceno', 'corral falso', 'la lima', 'santa fe guanabacoa', 'mañana', 'la manana', 'potosi', 'nalon', 'san jose guanabacoa', 'la haitiana'] },
+      // Regla
+      { m: 'Regla', k: ['regla', 'casablanca', 'casa blanca', 'guaicanamar', 'loma modelo', 'loma de regla', 'santuario de regla', 'emboque'] },
+      // Habana del Este
+      { m: 'Habana del Este', k: ['habana del este', 'alamar', 'cojimar', 'bahia', 'reparto bahia', 'guiteras', 'antonio guiteras', 'camilo cienfuegos', 'villa panamericana', 'guanabo', 'boca ciega', 'santa maria del mar', 'tarara', 'campo florido', 'berroa', 'bacuranao', 'celimar', 'brisa del mar', 'peñas altas', 'penas altas', 'el naval', 'micro x'] },
+      // Cotorro
+      { m: 'Cotorro', k: ['cotorro', 'el cotorro', 'santa maria del rosario', 'cuatro caminos cotorro', 'alberro', 'san pedro', 'magdalena', 'loma de tierra', 'las delicias', 'paraiso', 'la purisima', 'lote', 'el lote', 'modelo', 'reparto modelo', 'central', 'obra pia', 'la caridad'] }
+    ];
+
+    var _geoIndexFlat = [];
+    BASE_GEO_HABANA.forEach(function(entry) {
+      entry.k.forEach(function(kw) {
+        _geoIndexFlat.push({ municipio: entry.m, lugar: kw });
+      });
+    });
+    // Ordenar de más largo a más corto para que "san francisco de paula" gane a "san francisco"
+    _geoIndexFlat.sort(function(a, b) { return b.lugar.length - a.lugar.length; });
+
+    var _fuseGeoInstance = null;
+    function obtenerFuseGeo() {
+      if (!_fuseGeoInstance && typeof window.Fuse !== 'undefined') {
+        _fuseGeoInstance = new window.Fuse(_geoIndexFlat, {
+          keys: ['lugar'],
+          threshold: 0.25,
+          includeScore: true,
+          ignoreLocation: true
+        });
+      }
+      return _fuseGeoInstance;
+    }
+
+    function detectarMunicipioPorDireccion(direccion) {
+      if (!direccion || String(direccion).trim().length < 3) return null;
+      var norm = normalizarCadenaVale(direccion);
+      if (!norm) return null;
+
+      // Capa 1: Coincidencia exacta por palabra/frase (más larga primero)
+      for (var i = 0; i < _geoIndexFlat.length; i++) {
+        var item = _geoIndexFlat[i];
+        var rx = new RegExp('(?:^|\\s)' + item.lugar.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:$|\\s)', 'i');
+        if (rx.test(norm)) {
+          return { municipio: item.municipio, lugar: item.lugar, metodo: 'EXACTO', confianza: 1.0 };
+        }
+      }
+
+      // Capa 2: Motor Difuso Fuse.js sobre frases/segmentos de la dirección (corrige faltas de ortografía)
+      var fuseGeo = obtenerFuseGeo();
+      if (fuseGeo) {
+        var segmentos = String(direccion).split(/[,.\-\/;\(\)]+/).map(function(s) { return normalizarCadenaVale(s); }).filter(function(s) { return s.length >= 4; });
+        segmentos.push(norm);
+        var mejor = null;
+        for (var s = 0; s < segmentos.length; s++) {
+          var res = fuseGeo.search(segmentos[s]);
+          if (res && res.length > 0 && res[0].score <= 0.25) {
+            if (!mejor || res[0].score < mejor.score) {
+              mejor = res[0];
+            }
+          }
+        }
+        if (mejor) {
+          return {
+            municipio: mejor.item.municipio,
+            lugar: mejor.item.lugar,
+            metodo: 'FUSE_DIFUSO',
+            confianza: Number((1 - mejor.score).toFixed(2))
+          };
+        }
+      }
+      return null;
+    }
+
+    function obtenerTarifaMensajeriaOficial(municipio) {
+      if (!municipio || !appState.config || !appState.config.tarifasMensajeria) return 0;
+      return Number(appState.config.tarifasMensajeria[municipio]) || 0;
+    }
+
+    window.probarDetectorDireccionGeo = function() {
+      var input = document.getElementById('input-probar-direccion-geo');
+      var out = document.getElementById('resultado-probar-direccion-geo');
+      if (!input || !out) return;
+      var dir = input.value.trim();
+      if (!dir) {
+        out.textContent = 'Escribe una dirección para probar la detección al instante...';
+        out.className = 'mt-1.5 text-[11px] font-mono text-zinc-400';
+        return;
+      }
+      var geo = detectarMunicipioPorDireccion(dir);
+      if (geo) {
+        var tarifaInput = document.getElementById('tarifa-mun-' + normalizarCadenaVale(geo.municipio).replace(/\s+/g, '-'));
+        var tarifa = tarifaInput ? (Number(tarifaInput.value) || 0) : obtenerTarifaMensajeriaOficial(geo.municipio);
+        out.textContent = '📍 Detectado: ' + geo.municipio + ' (por "' + geo.lugar + '" · ' + Math.round(geo.confianza * 100) + '%) → Tarifa: ' + (tarifa > 0 ? tarifa.toLocaleString('es-ES') + ' CUP' : 'Sin tarifa definida');
+        out.className = 'mt-1.5 text-[11px] font-mono text-emerald-400 font-bold';
+      } else {
+        out.textContent = '❓ No se reconoció un reparto/municipio conocido de La Habana en esa dirección.';
+        out.className = 'mt-1.5 text-[11px] font-mono text-amber-400';
+      }
+    };
+
     function obtenerFechaHoyISO() {
       var hoy = new Date();
       return hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
@@ -22145,7 +22299,23 @@ function guardarEnCacheRobusto(omitirSyncBot) {
       var items = Array.isArray(v.items) ? v.items : [];
       if (items.length === 0) {
         problemas.push('El vale no tiene ningún producto registrado.');
-        return problemas;
+        // Auditoría Geográfica de Tarifa de Mensajería (Motor Fuse.js + 15 Municipios de La Habana)
+      if (v.direccion && v.rawTextoWhatsApp) {
+        var geoDetect = detectarMunicipioPorDireccion(v.direccion);
+        if (geoDetect) {
+          var tarifaOficial = obtenerTarifaMensajeriaOficial(geoDetect.municipio);
+          if (tarifaOficial > 0) {
+            var rawMensNorm = normalizarMathUnicode(v.rawTextoWhatsApp).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            var mMensGeo = rawMensNorm.match(/(?:precio\s+de\s+la\s+mensajeria|mensajeria)\s*:\s*[^\d\n\r]*(\d+(?:[.,]\d+)?)/i);
+            var mensajeriaCobrada = mMensGeo ? parseFloat(mMensGeo[1].replace(/\.(?=\d{3}\b)/g, '').replace(',', '.')) : 0;
+            if (mensajeriaCobrada > 0 && Math.abs(mensajeriaCobrada - tarifaOficial) > 50) {
+              problemas.push('🚨 Mensajería no coincide (' + geoDetect.municipio + ' · "' + geoDetect.lugar + '"): vale dice ' + mensajeriaCobrada.toLocaleString('es-ES') + ' CUP vs tarifa oficial ' + tarifaOficial.toLocaleString('es-ES') + ' CUP.');
+            }
+          }
+        }
+      }
+
+      return problemas;
       }
 
       var sumaItemsUSD = 0;
@@ -22252,6 +22422,22 @@ function guardarEnCacheRobusto(omitirSyncBot) {
             }
           } else if (tasaDolar <= 0 && mMetodo && /\b(cup|mn|moneda\s+nacional)\b/i.test(mMetodo[1])) {
             problemas.push('⚠️ Pago en MN/CUP pero falta la casilla "Valor del dólar" para verificar la cuenta.');
+          }
+        }
+      }
+
+      // Auditoría Geográfica de Tarifa de Mensajería (Motor Fuse.js + 15 Municipios de La Habana)
+      if (v.direccion && v.rawTextoWhatsApp) {
+        var geoDetect = detectarMunicipioPorDireccion(v.direccion);
+        if (geoDetect) {
+          var tarifaOficial = obtenerTarifaMensajeriaOficial(geoDetect.municipio);
+          if (tarifaOficial > 0) {
+            var rawMensNorm = normalizarMathUnicode(v.rawTextoWhatsApp).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            var mMensGeo = rawMensNorm.match(/(?:precio\s+de\s+la\s+mensajeria|mensajeria)\s*:\s*[^\d\n\r]*(\d+(?:[.,]\d+)?)/i);
+            var mensajeriaCobrada = mMensGeo ? parseFloat(mMensGeo[1].replace(/\.(?=\d{3}\b)/g, '').replace(',', '.')) : 0;
+            if (mensajeriaCobrada > 0 && Math.abs(mensajeriaCobrada - tarifaOficial) > 50) {
+              problemas.push('🚨 Mensajería no coincide (' + geoDetect.municipio + ' · "' + geoDetect.lugar + '"): vale dice ' + mensajeriaCobrada.toLocaleString('es-ES') + ' CUP vs tarifa oficial ' + tarifaOficial.toLocaleString('es-ES') + ' CUP.');
+            }
           }
         }
       }
@@ -23791,6 +23977,19 @@ function guardarEnCacheRobusto(omitirSyncBot) {
       const cfg = appState.config || { comisionPequeno: 1500, comisionGrande: 2500 };
       document.getElementById('config-comision-pequeno').value = cfg.comisionPequeno;
       document.getElementById('config-comision-grande').value = cfg.comisionGrande;
+
+      const tarifas = cfg.tarifasMensajeria || {};
+      const grid = document.getElementById('grid-tarifas-mensajeria');
+      if (grid) {
+        grid.innerHTML = MUNICIPIOS_HABANA.map(function(mun) {
+          const slug = normalizarCadenaVale(mun).replace(/\s+/g, '-');
+          const val = Number(tarifas[mun]) || 0;
+          return '<div class="bg-zinc-950 border border-yellow-500/15 rounded-lg p-2">' +
+            '<label class="block text-[10px] font-bold text-yellow-300/90 truncate mb-1" title="' + mun + '">📍 ' + mun + '</label>' +
+            '<input type="number" id="tarifa-mun-' + slug + '" data-municipio="' + mun + '" step="50" min="0" value="' + val + '" class="w-full bg-black border border-yellow-500/20 text-white font-mono font-bold rounded px-2 py-1 text-xs">' +
+          '</div>';
+        }).join('');
+      }
       abrirModal('modal-configuracion');
     };
 
@@ -23802,9 +24001,18 @@ function guardarEnCacheRobusto(omitirSyncBot) {
       appState.config.comisionPequeno = p;
       appState.config.comisionGrande = g;
 
+      const nuevasTarifas = {};
+      const inputsTarifa = document.querySelectorAll('#grid-tarifas-mensajeria input[data-municipio]');
+      inputsTarifa.forEach(function(inp) {
+        const mun = inp.getAttribute('data-municipio');
+        nuevasTarifas[mun] = Math.max(0, Number(inp.value) || 0);
+      });
+      appState.config.tarifasMensajeria = nuevasTarifas;
+
       guardarEnCacheRobusto();
+      renderizarTodo();
       cerrarModal('modal-configuracion');
-      alert('✅ Tarifas guardadas:\n• Pequeños: ' + p + ' CUP\n• Grandes: ' + g + ' CUP');
+      alert('✅ Comisiones y tarifas de mensajería guardadas y sincronizadas.');
     };
 
     // --------------------------------------------------------
