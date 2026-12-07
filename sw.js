@@ -17,7 +17,8 @@ const ASSETS_TO_CACHE = [
   'https://cdn.jsdelivr.net/npm/simple-statistics@7.8.8/dist/simple-statistics.min.js',
   'https://cdn.jsdelivr.net/npm/dexie@4.0.10/dist/dexie.min.js',
   'https://cdn.jsdelivr.net/npm/dayjs@1.11.13/dayjs.min.js',
-  'https://cdn.jsdelivr.net/npm/decimal.js@10.4.3/decimal.min.js'
+  'https://cdn.jsdelivr.net/npm/decimal.js@10.4.3/decimal.min.js',
+  'https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js'
 ];
 
 // Instalación: Pre-cacheados de recursos principales

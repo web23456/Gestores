@@ -29,6 +29,7 @@
   <script src="https://cdn.jsdelivr.net/npm/dexie@4.0.10/dist/dexie.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.13/dayjs.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/decimal.js@10.4.3/decimal.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
   <!-- AUTO-GUARDADO: Base de datos embebida en el propio archivo -->
   <script id="self-embedded-database">
@@ -18961,6 +18962,13 @@
           <span>📊 Resumen Semanal</span>
         </button>
 
+        <button onclick="abrirModalGraficas()"
+                class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-yellow-300 font-bold text-xs flex items-center gap-1.5 border border-yellow-500/30 transition-all cursor-pointer"
+                title="Ver gráficas de ventas y gestores">
+          <i data-lucide="line-chart" class="w-4 h-4 text-yellow-400"></i>
+          <span>Gráfica</span>
+        </button>
+
         <button id="btn-forzar-recarga-datos" onclick="forzarSincronizacionTotal()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white font-extrabold text-xs flex items-center gap-1.5 shadow-md shadow-emerald-950/40 border border-emerald-400/40 transition-all cursor-pointer" title="Comprobar y descargar inmediatamente los últimos vales y gestores registrados"><i data-lucide="refresh-cw" id="icono-btn-refrescar" class="w-4 h-4 text-white"></i><span>🔄 Actualizar Datos</span></button>
         <button id="btn-admin-nuevo-gestor" onclick="abrirModalNuevoGestor()" 
                 class="px-3 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-yellow-300 font-semibold text-xs flex items-center gap-1.5 border border-yellow-500/20 transition-all">
@@ -19726,6 +19734,31 @@
           <button type="submit" class="px-5 py-2 rounded-lg bg-yellow-500 hover:bg-yellow-400 text-black text-xs font-bold shadow-md">Guardar Tarifas</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL: GRÁFICAS (CHART.JS) -->
+  <div id="modal-graficas" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-zinc-950 border border-yellow-500/25 rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="px-6 py-4 border-b border-yellow-500/20 flex items-center justify-between bg-zinc-900/60 sticky top-0 z-10">
+        <h3 class="font-bold text-white text-base flex items-center gap-2">
+          <i data-lucide="line-chart" class="w-5 h-5 text-yellow-400"></i>
+          Gráficas de Rendimiento — K y A . Primera Mano
+        </h3>
+        <button onclick="cerrarModal('modal-graficas')" class="text-yellow-300/70 hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-black/80 border border-yellow-500/20 rounded-xl p-4">
+          <h4 class="text-xs font-bold text-yellow-400 uppercase tracking-wider mb-3">📈 Evolución de Ventas USD (Últimas 8 Semanas)</h4>
+          <canvas id="chart-ventas-semanas" height="220"></canvas>
+        </div>
+        <div class="bg-black/80 border border-yellow-500/20 rounded-xl p-4">
+          <h4 class="text-xs font-bold text-yellow-400 uppercase tracking-wider mb-3">🏆 Top Gestores por Ventas USD (Período Activo)</h4>
+          <canvas id="chart-top-gestores" height="220"></canvas>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -24133,6 +24166,93 @@ function guardarEnCacheRobusto(omitirSyncBot) {
     // --------------------------------------------------------
     // CONFIGURACIÓN DE COMISIONES
     // --------------------------------------------------------
+    var _chartSemanasInst = null;
+    var _chartGestoresInst = null;
+
+    window.abrirModalGraficas = function() {
+      if (typeof window.Chart === 'undefined') {
+        alert('Chart.js aún está cargando o sin conexión. Intenta de nuevo en unos segundos.');
+        return;
+      }
+      abrirModal('modal-graficas');
+
+      // 1. Ventas USD por semana (últimas 8 semanas con datos)
+      var porSemana = {};
+      (appState.vales || []).forEach(function(v) {
+        if (!v.semana) return;
+        if (currentUser && currentUser.role === 'GESTOR' && !valePerteneceAGestor(v, currentUser.gestorNombre)) return;
+        porSemana[v.semana] = (porSemana[v.semana] || 0) + (Number(v.totalVenta) || 0);
+      });
+      var semanasOrden = Object.keys(porSemana).sort().slice(-8);
+      var valoresSemanas = semanasOrden.map(function(s) { return Number(porSemana[s].toFixed(2)); });
+
+      var ctx1 = document.getElementById('chart-ventas-semanas');
+      if (ctx1) {
+        if (_chartSemanasInst) _chartSemanasInst.destroy();
+        _chartSemanasInst = new window.Chart(ctx1, {
+          type: 'line',
+          data: {
+            labels: semanasOrden,
+            datasets: [{
+              label: 'Ventas (USD)',
+              data: valoresSemanas,
+              borderColor: '#facc15',
+              backgroundColor: 'rgba(250, 204, 21, 0.15)',
+              fill: true,
+              tension: 0.3,
+              pointBackgroundColor: '#facc15'
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { labels: { color: '#e4e4e7' } } },
+            scales: {
+              x: { ticks: { color: '#a1a1aa' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+              y: { ticks: { color: '#a1a1aa' }, grid: { color: 'rgba(255,255,255,0.08)' } }
+            }
+          }
+        });
+      }
+
+      // 2. Top 8 gestores del período activo
+      var valesAct = obtenerValesFiltradosActivos();
+      var porGestor = {};
+      valesAct.forEach(function(v) {
+        if (currentUser && currentUser.role === 'GESTOR' && !valePerteneceAGestor(v, currentUser.gestorNombre)) return;
+        var gNom = v.gestorNombre || 'Sin nombre';
+        porGestor[gNom] = (porGestor[gNom] || 0) + (Number(v.totalVenta) || 0);
+      });
+      var topGest = Object.entries(porGestor).sort(function(a, b) { return b[1] - a[1]; }).slice(0, 8);
+
+      var ctx2 = document.getElementById('chart-top-gestores');
+      if (ctx2) {
+        if (_chartGestoresInst) _chartGestoresInst.destroy();
+        _chartGestoresInst = new window.Chart(ctx2, {
+          type: 'bar',
+          data: {
+            labels: topGest.map(function(x) { return x[0]; }),
+            datasets: [{
+              label: 'Ventas (USD)',
+              data: topGest.map(function(x) { return Number(x[1].toFixed(2)); }),
+              backgroundColor: 'rgba(212, 175, 55, 0.75)',
+              borderColor: '#ffd700',
+              borderWidth: 1,
+              borderRadius: 6
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            plugins: { legend: { labels: { color: '#e4e4e7' } } },
+            scales: {
+              x: { ticks: { color: '#a1a1aa' }, grid: { color: 'rgba(255,255,255,0.08)' } },
+              y: { ticks: { color: '#e4e4e7', font: { size: 10 } }, grid: { display: false } }
+            }
+          }
+        });
+      }
+    };
+
     window.abrirModalConfiguracion = function() {
       const cfg = appState.config || { comisionPequeno: 1500, comisionGrande: 2500 };
       document.getElementById('config-comision-pequeno').value = cfg.comisionPequeno;
