@@ -21441,8 +21441,9 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         if (valesSemanaGestor.length === 0) {
           submenuContent = '<div class="p-6 text-center text-yellow-500/50 text-xs bg-zinc-950/40 rounded-xl border border-yellow-500/20">No hay vales registrados para este gestor en esta semana. Pega un vale para comenzar.</div>';
         } else {
-          // Tabla estructurada
+          // Tabla estructurada (Escritorio) + Tarjetas Táctiles (Celular)
           let rowsHtml = '';
+          let mobileCardsHtml = '';
           for (let k = 0; k < valesSemanaGestor.length; k++) {
             const v = valesSemanaGestor[k];
             let itemsHtml = (v.items || []).map(function(it) {
@@ -21552,6 +21553,46 @@ function guardarEnCacheRobusto(omitirSyncBot) {
                 '</div>' +
               '</td>' +
             '</tr>';
+
+            // Tarjeta optimizada para celulares (100% legible sin scroll horizontal)
+            var gMob = v.direccion ? detectarMunicipioPorDireccion(v.direccion) : null;
+            mobileCardsHtml += '<div data-vale-card="1" data-search="' + searchAttr + '" data-estado="' + estadoAttr + '" data-alerta="' + (hayProblema ? '1' : '0') + '" class="rounded-xl p-3.5 space-y-2.5 border ' + (hayProblema ? 'bg-rose-950/20 border-rose-500/50' : 'bg-zinc-950/90 border-yellow-500/20') + '">' +
+              '<div class="flex items-start justify-between gap-2 border-b border-yellow-500/15 pb-2">' +
+                '<div>' +
+                  '<div class="font-mono font-bold text-sm text-yellow-400 flex items-center gap-1.5">' + v.folio + (hayProblema ? '<span class="inline-block w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>' : '') + '</div>' +
+                  '<div class="text-[11px] text-zinc-400 font-mono">' + v.fecha + '</div>' +
+                '</div>' +
+                '<div class="flex flex-col items-end gap-1">' +
+                  (v.estadoComision === 'PAGADA'
+                    ? '<span' + badgeEstadoClick + ' class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">✓ Pagada</span>'
+                    : '<span' + badgeEstadoClick + ' class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">● Pendiente</span>') +
+                  corrTag +
+                '</div>' +
+              '</div>' +
+              problemasBadge +
+              '<div class="space-y-1 text-xs">' +
+                '<div class="font-bold text-white">' + escapeHtmlSafe(v.clienteNombre || 'Sin cliente') + '</div>' +
+                '<div class="flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-zinc-400 font-mono">' +
+                  (v.clienteCI ? '<span>CI: ' + escapeHtmlSafe(v.clienteCI) + '</span>' : '') +
+                  (v.clienteTelefono ? '<span>Tel: ' + escapeHtmlSafe(v.clienteTelefono) + '</span>' : '') +
+                '</div>' +
+                (v.direccion ? '<div class="text-[11px] text-yellow-200/80 leading-snug">' + escapeHtmlSafe(v.direccion) + '</div>' : '') +
+                (gMob ? '<div class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-indigo-950/60 text-indigo-300 border border-indigo-500/30 font-mono">📍 ' + gMob.municipio + '</div>' : '') +
+              '</div>' +
+              '<div class="space-y-1 pt-1">' + itemsHtml + '</div>' +
+              '<div class="grid grid-cols-2 gap-2 bg-black/70 rounded-lg p-2.5 border border-yellow-500/15">' +
+                '<div><span class="block text-[10px] text-zinc-400 uppercase">Venta (' + cantTot + ' eq)</span><span class="font-mono font-black text-sm text-teal-400">' + totalVentaStr + '</span></div>' +
+                '<div class="text-right"><span class="block text-[10px] text-zinc-400 uppercase">Comisión</span><span class="font-mono font-black text-sm ' + (Number(v.granComisionCUP || 0) < 0 ? 'text-rose-400' : 'text-yellow-300') + '">' + Number(v.granComisionCUP || 0).toLocaleString('es-ES') + ' CUP</span></div>' +
+              '</div>' +
+              descuentoBadge +
+              notasTag +
+              '<div class="grid grid-cols-4 gap-1.5 pt-1">' +
+                '<button onclick="verDetalleVale(\'' + v.id + '\')" class="py-2 rounded-lg bg-zinc-900 text-yellow-300 border border-yellow-500/20 text-[11px] font-bold flex items-center justify-center gap-1"><i data-lucide="eye" class="w-3.5 h-3.5"></i> Ver</button>' +
+                '<button onclick="abrirModalEditarVale(\'' + v.id + '\')" class="py-2 rounded-lg bg-yellow-950/40 text-yellow-300 border border-yellow-500/30 text-[11px] font-bold flex items-center justify-center gap-1"><i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Editar</button>' +
+                (currentUser && currentUser.role === 'ADMIN' ? '<button onclick="abrirModalDescuentoVale(\'' + v.id + '\')" class="py-2 rounded-lg bg-rose-950/40 text-rose-300 border border-rose-500/30 text-[11px] font-bold flex items-center justify-center gap-1"><i data-lucide="badge-percent" class="w-3.5 h-3.5"></i> Desc</button>' : '<div></div>') +
+                '<button onclick="eliminarVale(\'' + v.id + '\')" class="py-2 rounded-lg bg-zinc-900 text-rose-400 border border-rose-500/25 text-[11px] font-bold flex items-center justify-center gap-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Borrar</button>' +
+              '</div>' +
+            '</div>';
           }
 
           let tableToolbar = '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-zinc-950/90 border border-yellow-500/20 rounded-xl px-3 py-2 mb-2">' +
@@ -21570,7 +21611,9 @@ function guardarEnCacheRobusto(omitirSyncBot) {
             '</div>' +
           '</div>';
 
-          let tableHtml = tableToolbar + '<div class="overflow-x-auto border border-yellow-500/25 rounded-2xl shadow-xl bg-black/80">' +
+          let tableHtml = tableToolbar +
+            '<div id="mobile-cards-vales-' + g.id + '" class="block md:hidden space-y-3">' + mobileCardsHtml + '</div>' +
+            '<div class="hidden md:block overflow-x-auto border border-yellow-500/25 rounded-2xl shadow-xl bg-black/80">' +
             '<table class="w-full text-left text-xs border-collapse tabla-vales-desktop">' +
               '<thead class="bg-zinc-950 text-yellow-300/80 border-b border-yellow-500/20 uppercase text-[10px] tracking-wider sticky top-0 z-10">' +
                 '<tr>' +
@@ -21670,26 +21713,31 @@ function guardarEnCacheRobusto(omitirSyncBot) {
       var input = document.getElementById('buscar-tabla-vales-' + gestorId);
       var selectEstado = document.getElementById('filtro-estado-tabla-' + gestorId);
       var tbody = document.getElementById('tbody-vales-gestor-' + gestorId);
-      if (!tbody) return;
+      var mobileWrap = document.getElementById('mobile-cards-vales-' + gestorId);
+      if (!tbody && !mobileWrap) return;
       var q = (input ? input.value : '').toLowerCase().trim();
       var est = selectEstado ? selectEstado.value : 'TODOS';
-      var rows = tbody.querySelectorAll('tr[data-vale-row="1"]');
+      var rows = tbody ? tbody.querySelectorAll('tr[data-vale-row="1"]') : [];
+      var cards = mobileWrap ? mobileWrap.querySelectorAll('div[data-vale-card="1"]') : [];
       var visibles = 0;
-      rows.forEach(function(tr) {
-        var txt = (tr.getAttribute('data-search') || '').toLowerCase();
-        var rowEst = tr.getAttribute('data-estado') || '';
-        var rowAlerta = tr.getAttribute('data-alerta') === '1';
+      var aplicarFiltroEl = function(el, contar) {
+        var txt = (el.getAttribute('data-search') || '').toLowerCase();
+        var rowEst = el.getAttribute('data-estado') || '';
+        var rowAlerta = el.getAttribute('data-alerta') === '1';
         var matchQ = !q || txt.includes(q);
         var matchEst = (est === 'TODOS') || (est === 'ALERTA' ? rowAlerta : rowEst === est);
         if (matchQ && matchEst) {
-          tr.classList.remove('hidden');
-          visibles++;
+          el.classList.remove('hidden');
+          if (contar) visibles++;
         } else {
-          tr.classList.add('hidden');
+          el.classList.add('hidden');
         }
-      });
+      };
+      rows.forEach(function(tr) { aplicarFiltroEl(tr, true); });
+      cards.forEach(function(cd) { aplicarFiltroEl(cd, rows.length === 0); });
+      var totalCount = rows.length || cards.length;
       var badge = document.getElementById('contador-tabla-vales-' + gestorId);
-      if (badge) badge.textContent = visibles + ' de ' + rows.length + ' vale(s)';
+      if (badge) badge.textContent = visibles + ' de ' + totalCount + ' vale(s)';
     };
 
     window.alternarEstadoComisionRapido = function(valeId) {
