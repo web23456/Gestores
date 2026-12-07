@@ -31,7 +31,7 @@
   <!-- AUTO-GUARDADO: Base de datos embebida en el propio archivo -->
   <script id="self-embedded-database">
     window.__EMBEDDED_GESTORES_DB__ = {
-  "timestamp": 1796483138087,
+  "timestamp": 1796681968987,
   "gestores": [
     {
       "id": "G-1",
@@ -6732,44 +6732,6 @@
       ],
       "totalVenta": 30,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
-      "createdAt": 1794979007123
-    },
-    {
-      "id": "V-1794979007123-g3t9yj",
-      "folio": "VAL-473774",
-      "fecha": "2026-26-17",
-      "semana": "2028-W07",
-      "moneda": "USD",
-      "gestorNombre": "Miguel Ángel",
-      "gestorTelefono": "54550109",
-      "clienteNombre": "Celina Campos   blancos",
-      "clienteCI": "51111300154",
-      "clienteTelefono": "52830998",
-      "direccion": "Calle Beales #94 /Font y E (Lawton",
-      "rawTextoWhatsApp": "[17/11 1:12 p. m.] +53 5 4550109: 📝𝐅𝐚𝐜𝐭𝐮𝐫𝐚 𝐚 𝐥𝐥𝐞𝐧𝐚𝐫 𝐩𝐨𝐫 𝐥𝐨𝐬  comerciales (𝑴𝒆𝒏𝒔𝒂𝒋𝒆𝒓í𝒂)\n✨𝐅𝐞𝐜𝐡𝐚: 17/26\n✨ 𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 𝐂𝐥𝐢𝐞𝐧𝐭𝐞:Celina Campos   blancos  \n✨ CI : 51111300154\n✨ 𝐓𝐞𝐥é𝐟𝐨𝐧𝐨 𝐝𝐞𝐥 𝐂𝐥𝐢𝐞𝐧𝐭𝐞: 52830998\n✨ 𝐃𝐢𝐫𝐞𝐜𝐜𝐢ó𝐧 𝐝𝐞𝐥 cliente :Calle Beales #94 /Font y E (Lawton\n✨ 𝐏𝐞𝐝𝐢𝐝𝐨: Olla A presión multifuncional  De 7 litros y Arrocera Esteletric 1.8 litros\n✨ 𝐂𝐚𝐧𝐭𝐢𝐝𝐚𝐝: 1,1\n ✨ 𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞𝐥 𝐚𝐫𝐭í𝐜𝐮𝐥𝐨:80 USD \n✨ 𝐌é𝐭𝐨𝐝𝐨 𝐝𝐞 𝐩𝐚𝐠𝐨:MN\n✨ 𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞 𝐥𝐚 𝐦𝐞𝐧𝐬𝐚𝐣𝐞𝐫í𝐚: 1,200\n✨ 𝐓𝐨𝐭𝐚𝐥 𝐚 𝐑𝐞𝐜𝐨𝐣𝐞𝐫: 75,200+1,200 =76,400\n✨ 𝐃𝐢𝐧𝐞𝐫𝐨 𝐚 𝐝𝐞𝐯𝐨𝐥𝐯𝐞𝐫: \n✨ 𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 comercial:Miguel Ángel\n ✨ #De teléfono del comercial:54550109\n✨ 𝐃𝐞𝐬𝐜𝐨𝐧𝐭𝐚𝐫 𝐚𝐥 𝐠𝐞𝐬𝐭𝐨𝐫:",
-      "items": [
-        {
-          "id": "it-wdvyrdnq",
-          "producto": "Olla A presión multifuncional  De 7 litros",
-          "cantidad": 1,
-          "tipoEquipo": "Pequeño",
-          "precioVenta": 80,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 1500
-        },
-        {
-          "id": "it-2h7xyi30",
-          "producto": "Arrocera Esteletric 1.8 litros",
-          "cantidad": 1,
-          "tipoEquipo": "Pequeño",
-          "precioVenta": 28,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 1500
-        }
-      ],
-      "totalVenta": 108,
-      "granComisionCUP": 3000,
       "estadoComision": "PENDIENTE",
       "createdAt": 1794979007123
     },
@@ -24489,51 +24451,73 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         }
       });
 
-      // Encabezados y títulos dinámicos según el filtrado
-      var tituloReporte = '📊 *RESUMEN SEMANAL DE GESTOR*';
+      // Encabezados y títulos CLARAMENTE DIFERENCIADOS entre Cuadre Diario y Cierre Semanal
+      var esDiario = hayFiltroFecha && filtroRangoFechasActivo.desde && filtroRangoFechasActivo.hasta && (filtroRangoFechasActivo.desde === filtroRangoFechasActivo.hasta);
+      var esSemanal = !hayFiltroFecha;
+      var encabezadoSuperior = '';
       var lineaPeriodo = '';
 
-      if (hayFiltroFecha) {
-        var d = filtroRangoFechasActivo.desde;
-        var h = filtroRangoFechasActivo.hasta;
-        if (d && h && d === h) {
-          tituloReporte = '📊 *RESUMEN DE VENTAS DEL DÍA*';
-          lineaPeriodo = '📅 *Fecha:* ' + d + '\n';
-        } else if (d && h) {
-          tituloReporte = '📊 *RESUMEN DE VENTAS POR FECHA*';
-          lineaPeriodo = '📅 *Período:* ' + d + ' al ' + h + '\n';
-        } else if (d) {
-          tituloReporte = '📊 *RESUMEN DE VENTAS POR FECHA*';
-          lineaPeriodo = '📅 *Desde:* ' + d + '\n';
-        } else {
-          tituloReporte = '📊 *RESUMEN DE VENTAS POR FECHA*';
-          lineaPeriodo = '📅 *Hasta:* ' + h + '\n';
-        }
+      if (esDiario) {
+        encabezadoSuperior = '☀️ *CUADRE DIARIO DE VENTAS* ☀️\n' +
+                             '👑 *K y A . PRIMERA MANO*\n';
+        lineaPeriodo = '📅 *Fecha del Día:* ' + filtroRangoFechasActivo.desde + '\n';
+      } else if (hayFiltroFecha) {
+        var dF = filtroRangoFechasActivo.desde;
+        var hF = filtroRangoFechasActivo.hasta;
+        encabezadoSuperior = '📊 *CUADRE POR RANGO DE FECHAS* 📊\n' +
+                             '👑 *K y A . PRIMERA MANO*\n';
+        lineaPeriodo = '📅 *Período:* ' + (dF || 'Inicio') + ' al ' + (hF || 'Hoy') + '\n';
       } else {
         var rangoInfo = getWeekDateRange(appState.semanaActiva);
         var rangoTexto = rangoInfo ? rangoInfo.label : appState.semanaActiva;
-        lineaPeriodo = '📅 *Ciclo Semanal:* ' + rangoTexto + ' (' + appState.semanaActiva + ')\n';
+        encabezadoSuperior = '╔═════════════════════════╗\n' +
+                             '🏆 *CIERRE Y CUADRE SEMANAL* 🏆\n' +
+                             '╚═════════════════════════╝\n' +
+                             '👑 *K y A . PRIMERA MANO*\n';
+        lineaPeriodo = '🗓️ *SEMANA DE PAGO:* ' + rangoTexto + ' (' + appState.semanaActiva + ')\n';
       }
 
-      var msg = '👑 *K y A . PRIMERA MANO* 👑\n' +
-                tituloReporte + '\n' +
+      // Ordenar vales cronológicamente para el detalle
+      var valesOrdenados = valesDelPeriodo.slice().sort(function(a, b) {
+        return String(a.fecha || '').localeCompare(String(b.fecha || ''));
+      });
+
+      // Detalle exacto de equipos vendidos y descuentos por vale
+      var detalleEquiposTexto = '';
+      var detalleDescuentosTexto = '';
+      valesOrdenados.forEach(function(v, idx) {
+        var listaItems = (v.items || []).map(function(it) {
+          return (Number(it.cantidad) || 1) + 'x ' + (it.producto || 'Artículo');
+        }).join(', ');
+        var prefijoFecha = esDiario ? '' : ('[' + (v.fecha || 'Sin fecha') + '] ');
+        detalleEquiposTexto += (idx + 1) + '. ' + prefijoFecha + '*' + (v.folio || 'S/F') + '* — ' + listaItems + '\n';
+
+        var descV = obtenerDescuentoVale(v);
+        if (descV && Number(descV.monto) > 0) {
+          detalleDescuentosTexto += '   • Vale *' + (v.folio || 'S/F') + '* (' + (v.fecha || '') + (v.clienteNombre ? ' · ' + v.clienteNombre : '') + '): *-' + Number(descV.monto).toLocaleString('es-ES') + ' CUP*' + (descV.motivo ? ' (' + descV.motivo + ')' : '') + '\n';
+        }
+      });
+
+      var msg = encabezadoSuperior +
                 '━━━━━━━━━━━━━━━━━━━━\n' +
                 '👤 *Gestor:* ' + gestor.nombre + '\n' +
                 '📍 *Zona:* ' + (gestor.zona || 'Ventas') + '\n' +
                 lineaPeriodo +
                 '━━━━━━━━━━━━━━━━━━━━\n' +
-                '📦 *Cantidad de Vales:* ' + totalVales + '\n' +
-                '⚡ *Equipos Vendidos:* ' + totalEquipos + ' artículo(s)\n';
-
-      msg += '💵 *Volumen Ventas USD:* $' + (ventasUSD + ventasCUP).toFixed(2) + ' USD\n';
+                '📋 *DETALLE DE EQUIPOS VENDIDOS:*\n' +
+                detalleEquiposTexto +
+                '━━━━━━━━━━━━━━━━━━━━\n' +
+                '📦 *Total de Vales:* ' + totalVales + '\n' +
+                '⚡ *Total de Equipos:* ' + totalEquipos + ' artículo(s)\n' +
+                '💵 *Volumen Ventas:* $' + (ventasUSD + ventasCUP).toFixed(2) + ' USD\n';
 
       if (totalDescuentosCUP > 0) {
-        msg += '⚠️ *Descuentos Aplicados:* -' + totalDescuentosCUP.toLocaleString('es-ES') + ' CUP\n';
+        msg += '⚠️ *DESCUENTOS APLICADOS (-' + totalDescuentosCUP.toLocaleString('es-ES') + ' CUP):*\n' + detalleDescuentosTexto;
       }
       msg += '💰 *GANANCIA COMISIÓN:* ' + gananciaComisionCUP.toLocaleString('es-ES') + ' CUP\n';
 
       // Compensación de error si existe (aplica al ciclo semanal)
-      if (!hayFiltroFecha) {
+      if (esSemanal) {
         if (!appState.compensaciones) appState.compensaciones = {};
         var compK = gestor.nombre.toLowerCase().trim() + '__' + appState.semanaActiva;
         var compReg = appState.compensaciones[compK];
@@ -24545,7 +24529,7 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         }
       }
 
-      var textoDespedida = hayFiltroFecha ? '✨ *¡Excelente trabajo!*' : '✨ *¡Excelente trabajo esta semana!*';
+      var textoDespedida = esDiario ? '✨ *¡Excelente trabajo hoy!*' : '🏆 *¡Excelente cierre semanal!*';
 
       msg += '━━━━━━━━━━━━━━━━━━━━\n' +
              textoDespedida + '\n' +
