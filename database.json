@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796750348991,
+  "timestamp": 1796750409077,
   "gestores": [
     {
       "id": "G-1",
@@ -10766,35 +10766,6 @@
       "createdAt": 1794675515161
     },
     {
-      "id": "V-1794664591521-upkyiy",
-      "folio": "VAL-268370",
-      "fecha": "2026-11-13",
-      "semana": "2026-W45",
-      "moneda": "USD",
-      "gestorNombre": "Elisabet Martinez Fernandez",
-      "gestorTelefono": "56974248",
-      "clienteNombre": "Cliente Sin Nombre",
-      "clienteCI": "",
-      "clienteTelefono": "",
-      "direccion": "",
-      "rawTextoWhatsApp": "[13/11 2:59 p. m.] Tata: 📝*𝐅𝐚𝐜𝐭𝐮𝐫𝐚 𝐚 𝐥𝐥𝐞𝐧𝐚𝐫 𝐩𝐨𝐫 𝐥𝐨𝐬 comercial* *(RECOGER EN EL LOCAL)*\n🩵 *𝐅𝐞𝐜𝐡𝐚*:13 Noviembre 26\n🩵 *Nombre del Cliente*:sandy\n🩵 *#De teléfono del Cliente*:05 5080937\n🩵 *𝐏𝐞𝐝𝐢𝐝𝐨*: ventilador de pedestal \n🩵 *𝐂𝐚𝐧𝐭𝐢𝐝𝐚𝐝*: 1\n🩵 *𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞𝐥 𝐚𝐫𝐭í𝐜𝐮𝐥𝐨*: 25 usd \n🩵 *𝐌é𝐭𝐨𝐝𝐨 𝐝𝐞 𝐩𝐚𝐠𝐨*: usd\n🩵 *𝐓𝐨𝐭𝐚𝐥 𝐚 𝐑𝐞𝐜𝐨𝐣𝐞𝐫*: 25 usd \n🩵 *𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 comercial*:Elizabeth \n🩵 *# De teléfono del comercial: 56974248\n\nLa direcciones Georgia 101 entre constitución y coliseo la palma arroyó naranjo\n\nEn el semaforo de la palma cojes la calzada porvenir y subes 2 cuadras hasta llegar a la tienda que hace esquina y dobla mano derecha (en dirección a mantilla) y subes dos cuadras para arriba al frente de un platanar casa en alto",
-      "items": [
-        {
-          "id": "it-3copmt3cy",
-          "producto": "Olla Reina Houslux",
-          "tipoEquipo": "Pequeño",
-          "cantidad": 1,
-          "precioVenta": 47,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 1500
-        }
-      ],
-      "totalVenta": 47,
-      "granComisionCUP": 1500,
-      "estadoComision": "PAGADA",
-      "createdAt": 1794664591521
-    },
-    {
       "id": "V-1794664591521-0gqst1",
       "folio": "VAL-719510",
       "fecha": "2026-11-13",
@@ -10858,35 +10829,6 @@
       ],
       "totalVenta": 90,
       "granComisionCUP": 4500,
-      "estadoComision": "PENDIENTE",
-      "createdAt": 1794664591521
-    },
-    {
-      "id": "V-1794664591521-rk8qb8",
-      "folio": "VAL-184254",
-      "fecha": "2026-11-13",
-      "semana": "2026-W45",
-      "moneda": "USD",
-      "gestorNombre": "Yakelin Fernàndez Garcìa",
-      "gestorTelefono": "54286609",
-      "clienteNombre": "Cliente Sin Nombre",
-      "clienteCI": "",
-      "clienteTelefono": "",
-      "direccion": "",
-      "rawTextoWhatsApp": "[13/11 11:04 a. m.] Mamá: 📝*𝐅𝐚𝐜𝐭𝐮𝐫𝐚 𝐚 𝐥𝐥𝐞𝐧𝐚𝐫 𝐩𝐨𝐫 𝐥𝐨𝐬 comercial* *(RECOGER EN EL LOCAL)*\n🩵 *𝐅𝐞𝐜𝐡𝐚*: 13 /11\n🩵 *Nombre del Cliente*: Rocìo\n🩵 *#De teléfono del Cliente*: +53 63187224\n🩵 *𝐏𝐞𝐝𝐢𝐝𝐨*: 1fogòn de Inducciòn + saltèn + paletas de madera\n🩵 *𝐂𝐚𝐧𝐭𝐢𝐝𝐚𝐝*: 1\n🩵 *𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞𝐥 𝐚𝐫𝐭í𝐜𝐮𝐥𝐨*: 35USD\n🩵 *𝐌é𝐭𝐨𝐝𝐨 𝐝𝐞 𝐩𝐚𝐠𝐨*: MN\n🩵 *𝐓𝐨𝐭𝐚𝐥 𝐚 𝐑𝐞𝐜𝐨𝐣𝐞𝐫*: 32200mn\n🩵 *𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 comercial*:Yakelin\n🩵 *# De teléfono del comercial: 54286609\n\nLa direcciones Georgia 101 entre constitución y coliseo la palma arroyó naranjo\n\nEn el semaforo de la palma cojes la calzada porvenir y subes 2 cuadras hasta llegar a la tienda que hace esquina y dobla mano derecha (en dirección a mantilla) y subes dos cuadras para arriba al frente de un platanar casa en alto",
-      "items": [
-        {
-          "id": "it-27jwhdpyw",
-          "producto": "Olla Reina Houslux",
-          "tipoEquipo": "Pequeño",
-          "cantidad": 1,
-          "precioVenta": 47,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 1500
-        }
-      ],
-      "totalVenta": 47,
-      "granComisionCUP": 1500,
       "estadoComision": "PENDIENTE",
       "createdAt": 1794664591521
     },
@@ -11041,35 +10983,6 @@
       "createdAt": 1794664591520
     },
     {
-      "id": "V-1794664591520-gfsndh",
-      "folio": "VAL-385966",
-      "fecha": "2026-11-12",
-      "semana": "2026-W45",
-      "moneda": "USD",
-      "gestorNombre": "JOSÉ MIGUEL MARTÍNEZ ACOSTA",
-      "gestorTelefono": "54822881",
-      "clienteNombre": "Cliente Sin Nombre",
-      "clienteCI": "",
-      "clienteTelefono": "",
-      "direccion": "",
-      "rawTextoWhatsApp": "[12/11 7:35 p. m.] Cuñado Jose_💙✨📖: 📝*𝐅𝐚𝐜𝐭𝐮𝐫𝐚 𝐚 𝐥𝐥𝐞𝐧𝐚𝐫 𝐩𝐨𝐫 𝐥𝐨𝐬 comercial* *(RECOGER EN EL LOCAL)*\n🩵 *𝐅𝐞𝐜𝐡𝐚*: 13.11.26\n🩵 *Nombre del Cliente*: Yailin Alfonso Trujillo\n🩵 *#De teléfono del Cliente*: \n🩵 *𝐏𝐞𝐝𝐢𝐝𝐨*: Olla Reyna Bravoking color bronce \n🩵 *𝐂𝐚𝐧𝐭𝐢𝐝𝐚𝐝*: 4\n🩵 *𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞𝐥 𝐚𝐫𝐭í𝐜𝐮𝐥𝐨*: 46 usd\n🩵 *𝐌é𝐭𝐨𝐝𝐨 𝐝𝐞 𝐩𝐚𝐠𝐨*: usd\n🩵 *𝐓𝐨𝐭𝐚𝐥 𝐚 𝐑𝐞𝐜𝐨𝐣𝐞𝐫*:184 usd \n🩵 *𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 comercial*:José miguel Martínez Acosta \n🩵 *# De teléfono del comercial: 54822881 \n\nLa direcciones Georgia 101 entre constitución y coliseo la palma arroyó naranjo\n\nEn el semaforo de la palma cojes la calzada porvenir y subes 2 cuadras hasta llegar a la tienda que hace esquina y dobla mano derecha (en dirección a mantilla) y subes dos cuadras para arriba al frente de un platanar casa en alto",
-      "items": [
-        {
-          "id": "it-tdr0l0bm4",
-          "producto": "Olla Reina Houslux",
-          "tipoEquipo": "Pequeño",
-          "cantidad": 1,
-          "precioVenta": 47,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 1500
-        }
-      ],
-      "totalVenta": 47,
-      "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
-      "createdAt": 1794664591520
-    },
-    {
       "id": "V-1794664591520-ks1eui",
       "folio": "VAL-832112",
       "fecha": "2026-11-12",
@@ -11128,35 +11041,6 @@
       "createdAt": 1794664591520
     },
     {
-      "id": "V-1794664591520-z5oj78",
-      "folio": "VAL-162003",
-      "fecha": "2026-11-12",
-      "semana": "2026-W45",
-      "moneda": "USD",
-      "gestorNombre": "Yuliet Moreno Rodríguez",
-      "gestorTelefono": "56778089",
-      "clienteNombre": "Cliente Sin Nombre",
-      "clienteCI": "",
-      "clienteTelefono": "",
-      "direccion": "",
-      "rawTextoWhatsApp": "[12/11 2:04 p. m.] Discipulado Alex Nuevo: 📝*𝐅𝐚𝐜𝐭𝐮𝐫𝐚 𝐚 𝐥𝐥𝐞𝐧𝐚𝐫 𝐩𝐨𝐫 𝐥𝐨𝐬 comercial* *(RECOGER EN EL LOCAL)*\n🩵 *𝐅𝐞𝐜𝐡𝐚*: 12-11\n🩵 *Nombre del Cliente*: Víctor Eduardo\n🩵 *#De teléfono del Cliente*: no\n🩵 *𝐏𝐞𝐝𝐢𝐝𝐨*: 1 Sartén Eléctrico \n🩵 *𝐂𝐚𝐧𝐭𝐢𝐝𝐚𝐝*: 1\n🩵 *𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞𝐥 𝐚𝐫𝐭í𝐜𝐮𝐥𝐨*: 32 USD\n🩵 *𝐌é𝐭𝐨𝐝𝐨 𝐝𝐞 𝐩𝐚𝐠𝐨*: MN y USD\n🩵 *𝐓𝐨𝐭𝐚𝐥 𝐚 𝐑𝐞𝐜𝐨𝐣𝐞𝐫*: 27USD y 4600 cup\n🩵 *𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 comercial*: Yulieth \n🩵 *# De teléfono del comercial: 56778089\n\nLa direcciones Georgia 101 entre constitución y coliseo la palma arroyó naranjo\n\nEn el semaforo de la palma cojes la calzada porvenir y subes 2 cuadras hasta llegar a la tienda que hace esquina y dobla mano derecha (en dirección a mantilla) y subes dos cuadras para arriba al frente de un platanar casa en alto",
-      "items": [
-        {
-          "id": "it-qenahzy2h",
-          "producto": "Olla Reina Houslux",
-          "tipoEquipo": "Pequeño",
-          "cantidad": 1,
-          "precioVenta": 47,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 1500
-        }
-      ],
-      "totalVenta": 47,
-      "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
-      "createdAt": 1794664591520
-    },
-    {
       "id": "V-1794664591520-0mgake",
       "folio": "VAL-808358",
       "fecha": "2026-11-12",
@@ -11197,35 +11081,6 @@
         "moneda": "CUP",
         "fecha": "2026-11-14T17:40:52.546Z"
       },
-      "estadoComision": "PAGADA",
-      "createdAt": 1794664591520
-    },
-    {
-      "id": "V-1794664591520-7sgh40",
-      "folio": "VAL-494283",
-      "fecha": "2026-11-12",
-      "semana": "2026-W45",
-      "moneda": "USD",
-      "gestorNombre": "Alys García",
-      "gestorTelefono": "52546107",
-      "clienteNombre": "Cliente Sin Nombre",
-      "clienteCI": "",
-      "clienteTelefono": "",
-      "direccion": "",
-      "rawTextoWhatsApp": "[12/11 1:11 p. m.] Mi Amor: 📝*𝐅𝐚𝐜𝐭𝐮𝐫𝐚 𝐚 𝐥𝐥𝐞𝐧𝐚𝐫 𝐩𝐨𝐫 𝐥𝐨𝐬 comercial* *(RECOGER EN EL LOCAL)*\n🩵 *𝐅𝐞𝐜𝐡𝐚*: 12 de Noviembre/ 26\n🩵 *Nombre del Cliente*: Mayelin Diaz Torres\n🩵 *#De teléfono del Cliente*: \n🩵 *𝐏𝐞𝐝𝐢𝐝𝐨*: Juego de Sartenes y Cazuelas. \n🩵 *𝐂𝐚𝐧𝐭𝐢𝐝𝐚𝐝*: 1 set\n🩵 *𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞𝐥 𝐚𝐫𝐭í𝐜𝐮𝐥𝐨*: 25 USD \n🩵 *𝐌é𝐭𝐨𝐝𝐨 𝐝𝐞 𝐩𝐚𝐠𝐨*: USD \n🩵 *𝐓𝐨𝐭𝐚𝐥 𝐚 𝐑𝐞𝐜𝐨𝐣𝐞𝐫*: 25 USD \n🩵 *𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 comercial*: Alys García \n🩵 *# De teléfono del comercial: 52546107\n\nLa direcciones Georgia 101 entre constitución y coliseo la palma arroyó naranjo\n\nEn el semaforo de la palma cojes la calzada porvenir y subes 2 cuadras hasta llegar a la tienda que hace esquina y dobla mano derecha (en dirección a mantilla) y subes dos cuadras para arriba al frente de un platanar casa en alto",
-      "items": [
-        {
-          "id": "it-c74bjvgnw",
-          "producto": "Olla Reina Houslux",
-          "tipoEquipo": "Pequeño",
-          "cantidad": 1,
-          "precioVenta": 47,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 1500
-        }
-      ],
-      "totalVenta": 47,
-      "granComisionCUP": 1500,
       "estadoComision": "PAGADA",
       "createdAt": 1794664591520
     },
@@ -11393,35 +11248,6 @@
       "totalVenta": 90,
       "granComisionCUP": 4500,
       "estadoComision": "PENDIENTE",
-      "createdAt": 1794664591519
-    },
-    {
-      "id": "V-1794664591519-md0uxx",
-      "folio": "VAL-581198",
-      "fecha": "2026-11-11",
-      "semana": "2026-W45",
-      "moneda": "USD",
-      "gestorNombre": "Elisabet Martinez Fernandez",
-      "gestorTelefono": "56974248",
-      "clienteNombre": "Cliente Sin Nombre",
-      "clienteCI": "",
-      "clienteTelefono": "",
-      "direccion": "",
-      "rawTextoWhatsApp": "[11/11 8:45 p. m.] Magdiel: 📝*𝐅𝐚𝐜𝐭𝐮𝐫𝐚 𝐚 𝐥𝐥𝐞𝐧𝐚𝐫 𝐩𝐨𝐫 𝐥𝐨𝐬 comercial* *(RECOGER EN EL LOCAL)*\n🩵 *𝐅𝐞𝐜𝐡𝐚*:11 Noviembre 26\n🩵 *Nombre del Cliente*:\n🩵 *#De teléfono del Cliente*:5 5623608\n🩵 *𝐏𝐞𝐝𝐢𝐝𝐨*: Olla Reyna Bravoking \n🩵 *𝐂𝐚𝐧𝐭𝐢𝐝𝐚𝐝*: 1\n🩵 *𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞𝐥 𝐚𝐫𝐭í𝐜𝐮𝐥𝐨*: 46 usd \n🩵 *𝐌é𝐭𝐨𝐝𝐨 𝐝𝐞 𝐩𝐚𝐠𝐨*: usd y cupn\n🩵 *𝐓𝐨𝐭𝐚𝐥 𝐚 𝐑𝐞𝐜𝐨𝐣𝐞𝐫*: 40 usd y 6 usd ( 5,550 ) \n🩵 *𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 comercial*:Elizabeth \n🩵 *# De teléfono del comercial: 56974248\n\nLa direcciones Georgia 101 entre constitución y coliseo la palma arroyó naranjo\n\nEn el semaforo de la palma cojes la calzada porvenir y subes 2 cuadras hasta llegar a la tienda que hace esquina y dobla mano derecha (en dirección a mantilla) y subes dos cuadras para arriba al frente de un platanar casa en alto",
-      "items": [
-        {
-          "id": "it-nlbxjc352",
-          "producto": "Olla Reina Houslux",
-          "tipoEquipo": "Pequeño",
-          "cantidad": 1,
-          "precioVenta": 47,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 1500
-        }
-      ],
-      "totalVenta": 47,
-      "granComisionCUP": 1500,
-      "estadoComision": "PAGADA",
       "createdAt": 1794664591519
     },
     {
@@ -11666,35 +11492,6 @@
       "createdAt": 1794664591519
     },
     {
-      "id": "V-1794664591519-akch1i",
-      "folio": "VAL-175772",
-      "fecha": "2026-11-11",
-      "semana": "2026-W45",
-      "moneda": "USD",
-      "gestorNombre": "Adalis Lopez acosta",
-      "gestorTelefono": "54843139",
-      "clienteNombre": "Cliente Sin Nombre",
-      "clienteCI": "",
-      "clienteTelefono": "",
-      "direccion": "",
-      "rawTextoWhatsApp": "[11/11 11:02 a. m.] Mi Amor: 📝*𝐅𝐚𝐜𝐭𝐮𝐫𝐚 𝐚 𝐥𝐥𝐞𝐧𝐚𝐫 𝐩𝐨𝐫 𝐥𝐨𝐬 comercial* *(RECOGER EN EL LOCAL)*\n🩵 *𝐅𝐞𝐜𝐡𝐚*: 11/11\n🩵 *Nombre del Cliente*: vecina de amanda\n🩵 *#De teléfono del Cliente*: \n🩵 *𝐏𝐞𝐝𝐢𝐝𝐨*: 1 olla reyna bravo King, 1 arrocera 1.8 , un sarten eléctrico, 1 juego de sartenes \n🩵 *𝐂𝐚𝐧𝐭𝐢𝐝𝐚𝐝*: 1,1,1,1\n🩵 *𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞𝐥 𝐚𝐫𝐭í𝐜𝐮𝐥𝐨*: 46,27,32,25\n🩵 *𝐌é𝐭𝐨𝐝𝐨 𝐝𝐞 𝐩𝐚𝐠𝐨*: usd\n🩵 *𝐓𝐨𝐭𝐚𝐥 𝐚 𝐑𝐞𝐜𝐨𝐣𝐞𝐫*: 130 usd\n🩵 *𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 comercial*:adalis Lopez \n🩵 *# De teléfono del comercial: 54843139\n\nLa direcciones Georgia 101 entre constitución y coliseo la palma arroyó naranjo\n\nEn el semaforo de la palma cojes la calzada porvenir y subes 2 cuadras hasta llegar a la tienda que hace esquina y dobla mano derecha (en dirección a mantilla) y subes dos cuadras para arriba al frente de un platanar casa en alto",
-      "items": [
-        {
-          "id": "it-lojfwf852",
-          "producto": "Olla Reina Houslux",
-          "tipoEquipo": "Pequeño",
-          "cantidad": 1,
-          "precioVenta": 47,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 1500
-        }
-      ],
-      "totalVenta": 47,
-      "granComisionCUP": 1500,
-      "estadoComision": "PAGADA",
-      "createdAt": 1794664591519
-    },
-    {
       "id": "V-1794664591519-k1jk7d",
       "folio": "VAL-939476",
       "fecha": "2026-11-11",
@@ -11721,35 +11518,6 @@
       "totalVenta": 25,
       "granComisionCUP": 1500,
       "estadoComision": "PAGADA",
-      "createdAt": 1794664591519
-    },
-    {
-      "id": "V-1794664591519-5fa61g",
-      "folio": "VAL-930345",
-      "fecha": "2026-11-10",
-      "semana": "2026-W45",
-      "moneda": "USD",
-      "gestorNombre": "Saraí",
-      "gestorTelefono": "54700448",
-      "clienteNombre": "Cliente Sin Nombre",
-      "clienteCI": "",
-      "clienteTelefono": "",
-      "direccion": "",
-      "rawTextoWhatsApp": "[10/11 10:48 p. m.] Mi Amor: 📝*𝐅𝐚𝐜𝐭𝐮𝐫𝐚 𝐚 𝐥𝐥𝐞𝐧𝐚𝐫 𝐩𝐨𝐫 𝐥𝐨𝐬 comercial* *(RECOGER EN EL LOCAL)*\n🩵 *𝐅𝐞𝐜𝐡𝐚*: 11/11\n🩵 *Nombre del Cliente*: Yudinaidis\n🩵 *#De teléfono del Cliente*: 52372943\n🩵 *𝐏𝐞𝐝𝐢𝐝𝐨*: licuadora Hamilton Beach\n🩵 *𝐂𝐚𝐧𝐭𝐢𝐝𝐚𝐝*: 1\n🩵 *𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞𝐥 𝐚𝐫𝐭í𝐜𝐮𝐥𝐨*: 35 usd\n🩵 *𝐌é𝐭𝐨𝐝𝐨 𝐝𝐞 𝐩𝐚𝐠𝐨*: usd\n🩵 *𝐓𝐨𝐭𝐚𝐥 𝐚 𝐑𝐞𝐜𝐨𝐣𝐞𝐫*: -\n🩵 *𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 comercial*:Saraí\n🩵 *# De teléfono del comercial: 54700448\n\nLa dirección es Georgia 101 entre Constitución y Coliseo. La Palma .Arroyo Naranjo\n\nEn el semáforo de la palma cojes la Calzada Porvenir y subes 2 cuadras hasta llegar a la tienda que hace esquina y dobla mano derecha (en dirección a mantilla) y subes dos cuadras para arriba al frente de un platanar casa en alto.",
-      "items": [
-        {
-          "id": "it-zuhe2ckhb",
-          "producto": "Olla Reina Houslux",
-          "tipoEquipo": "Pequeño",
-          "cantidad": 1,
-          "precioVenta": 47,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 1500
-        }
-      ],
-      "totalVenta": 47,
-      "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
       "createdAt": 1794664591519
     },
     {
@@ -11869,35 +11637,6 @@
       ],
       "totalVenta": 82,
       "granComisionCUP": 4500,
-      "estadoComision": "PENDIENTE",
-      "createdAt": 1794664591517
-    },
-    {
-      "id": "V-1794664591517-4gekbk",
-      "folio": "VAL-676286",
-      "fecha": "2026-11-10",
-      "semana": "2026-W45",
-      "moneda": "USD",
-      "gestorNombre": "Yuliet Moreno Rodríguez",
-      "gestorTelefono": "56778089",
-      "clienteNombre": "Cliente Sin Nombre",
-      "clienteCI": "",
-      "clienteTelefono": "",
-      "direccion": "",
-      "rawTextoWhatsApp": "[10/11 3:06 p. m.] Discipulado Alex Nuevo: 📝*𝐅𝐚𝐜𝐭𝐮𝐫𝐚 𝐚 𝐥𝐥𝐞𝐧𝐚𝐫 𝐩𝐨𝐫 𝐥𝐨𝐬 comercial* *(RECOGER EN EL LOCAL)*\n🩵 *𝐅𝐞𝐜𝐡𝐚*: 10-11\n🩵 *Nombre del Cliente*: Yulianela\n🩵 *#De teléfono del Cliente*: no\n🩵 *𝐏𝐞𝐝𝐢𝐝𝐨*: 1 cocina de inducción \n🩵 *𝐂𝐚𝐧𝐭𝐢𝐝𝐚𝐝*: 1\n🩵 *𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞𝐥 𝐚𝐫𝐭í𝐜𝐮𝐥𝐨*: 35 USD\n🩵 *𝐌é𝐭𝐨𝐝𝐨 𝐝𝐞 𝐩𝐚𝐠𝐨*: MN\n🩵 *𝐓𝐨𝐭𝐚𝐥 𝐚 𝐑𝐞𝐜𝐨𝐣𝐞𝐫*: 32,550 cup\n🩵 *𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 comercial*: Yulieth \n🩵 *# De teléfono del comercial: 56778089\n\nLa direcciones Georgia 101 entre constitución y coliseo la palma arroyó naranjo\n\nEn el semaforo de la palma cojes la calzada porvenir y subes 2 cuadras hasta llegar a la tienda que hace esquina y dobla mano derecha (en dirección a mantilla) y subes dos cuadras para arriba al frente de un platanar casa en alto",
-      "items": [
-        {
-          "id": "it-qre5ael1x",
-          "producto": "Olla Reina Houslux",
-          "tipoEquipo": "Pequeño",
-          "cantidad": 1,
-          "precioVenta": 47,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 1500
-        }
-      ],
-      "totalVenta": 47,
-      "granComisionCUP": 1500,
       "estadoComision": "PENDIENTE",
       "createdAt": 1794664591517
     },
@@ -12063,35 +11802,6 @@
       "totalVenta": 73,
       "granComisionCUP": 3000,
       "estadoComision": "PAGADA",
-      "createdAt": 1794664591507
-    },
-    {
-      "id": "V-1794664591507-patp8m",
-      "folio": "VAL-373575",
-      "fecha": "2026-11-10",
-      "semana": "2026-W45",
-      "moneda": "USD",
-      "gestorNombre": "Yakelin Fernàndez Garcìa",
-      "gestorTelefono": "54286609",
-      "clienteNombre": "Cliente Sin Nombre",
-      "clienteCI": "",
-      "clienteTelefono": "",
-      "direccion": "",
-      "rawTextoWhatsApp": "[10/11 11:28 a. m.] Mamá: 📝*𝐅𝐚𝐜𝐭𝐮𝐫𝐚 𝐚 𝐥𝐥𝐞𝐧𝐚𝐫 𝐩𝐨𝐫 𝐥𝐨𝐬 comercial* *(RECOGER EN EL LOCAL)*\n🩵 *𝐅𝐞𝐜𝐡𝐚*: 10/11\n🩵 *Nombre del Cliente*: La Chiki\n🩵 *#De teléfono del Cliente*: +53 5 6447671\n🩵 *𝐏𝐞𝐝𝐢𝐝𝐨*: 1 Olla reina de 46\n🩵 *𝐂𝐚𝐧𝐭𝐢𝐝𝐚𝐝*: 1\n🩵 *𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞𝐥 𝐚𝐫𝐭í𝐜𝐮𝐥𝐨*: 46USD\n🩵 *𝐌é𝐭𝐨𝐝𝐨 𝐝𝐞 𝐩𝐚𝐠𝐨*: \n🩵 *𝐓𝐨𝐭𝐚𝐥 𝐚 𝐑𝐞𝐜𝐨𝐣𝐞𝐫*: \n🩵 *𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 comercial*:Yakelin\n🩵 *# De teléfono del comercial: 54286609\n\nLa direcciones Georgia 101 entre constitución y coliseo la palma arroyó naranjo\n\nEn el semaforo de la palma cojes la calzada porvenir y subes 2 cuadras hasta llegar a la tienda que hace esquina y dobla mano derecha (en dirección a mantilla) y subes dos cuadras para arriba al frente de un platanar casa en alto",
-      "items": [
-        {
-          "id": "it-1ieouorx7",
-          "producto": "Olla Reina Houslux",
-          "tipoEquipo": "Pequeño",
-          "cantidad": 1,
-          "precioVenta": 47,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 1500
-        }
-      ],
-      "totalVenta": 47,
-      "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
       "createdAt": 1794664591507
     },
     {
@@ -12292,64 +12002,6 @@
       ],
       "totalVenta": 67,
       "granComisionCUP": 3000,
-      "estadoComision": "PENDIENTE",
-      "createdAt": 1794277992145
-    },
-    {
-      "id": "V-1794277992145-ayeqf1",
-      "folio": "VAL-917871",
-      "fecha": "2026-11-09",
-      "semana": "2026-W44",
-      "moneda": "USD",
-      "gestorNombre": "Adalis Lopez acosta",
-      "gestorTelefono": "54843139",
-      "clienteNombre": "Cliente Sin Nombre",
-      "clienteCI": "",
-      "clienteTelefono": "",
-      "direccion": "",
-      "rawTextoWhatsApp": "[9/11 3:10 p. m.] Mi Amor: 📝*𝐅𝐚𝐜𝐭𝐮𝐫𝐚 𝐚 𝐥𝐥𝐞𝐧𝐚𝐫 𝐩𝐨𝐫 𝐥𝐨𝐬 comercial* *(RECOGER EN EL LOCAL)*\n🩵 *𝐅𝐞𝐜𝐡𝐚*: 9%10\n🩵 *Nombre del Cliente*: vanessa\n🩵 *#De teléfono del Cliente*: \n🩵 *𝐏𝐞𝐝𝐢𝐝𝐨*:  1 freidora de aire\n🩵 *𝐂𝐚𝐧𝐭𝐢𝐝𝐚𝐝*: 1\n🩵 *𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞𝐥 𝐚𝐫𝐭í𝐜𝐮𝐥𝐨*: 48 usd \n🩵 *𝐌é𝐭𝐨𝐝𝐨 𝐝𝐞 𝐩𝐚𝐠𝐨*:  zelle\n🩵 *𝐓𝐨𝐭𝐚𝐥 𝐚 𝐑𝐞𝐜𝐨𝐣𝐞𝐫*: 50 usd\n🩵 *𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 comercial*:adalis Lopez \n🩵 *# De teléfono del comercial: 54843139\n\nLa direcciones Georgia 101 entre constitución y coliseo la palma arroyó naranjo\n\nEn el semaforo de la palma cojes la calzada porvenir y subes 2 cuadras hasta llegar a la tienda que hace esquina y dobla mano derecha (en dirección a mantilla) y subes dos cuadras para arriba al frente de un platanar casa en alto",
-      "items": [
-        {
-          "id": "it-ec7d18qf3",
-          "producto": "Olla Reina Houslux",
-          "tipoEquipo": "Pequeño",
-          "cantidad": 1,
-          "precioVenta": 47,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 1500
-        }
-      ],
-      "totalVenta": 47,
-      "granComisionCUP": 1500,
-      "estadoComision": "PAGADA",
-      "createdAt": 1794277992145
-    },
-    {
-      "id": "V-1794277992145-a3fjyq",
-      "folio": "VAL-809875",
-      "fecha": "2026-11-09",
-      "semana": "2026-W44",
-      "moneda": "USD",
-      "gestorNombre": "Yuliet Moreno Rodríguez",
-      "gestorTelefono": "56778089",
-      "clienteNombre": "Cliente Sin Nombre",
-      "clienteCI": "",
-      "clienteTelefono": "",
-      "direccion": "",
-      "rawTextoWhatsApp": "[9/11 2:16 p. m.] Discipulado Alex Nuevo: 📝*𝐅𝐚𝐜𝐭𝐮𝐫𝐚 𝐚 𝐥𝐥𝐞𝐧𝐚𝐫 𝐩𝐨𝐫 𝐥𝐨𝐬 comercial* *(RECOGER EN EL LOCAL)*\n🩵 *𝐅𝐞𝐜𝐡𝐚*: 9-11\n🩵 *Nombre del Cliente*: Ivon\n🩵 *#De teléfono del Cliente*: no\n🩵 *𝐏𝐞𝐝𝐢𝐝𝐨*: 1 ventilador recargable\n🩵 *𝐂𝐚𝐧𝐭𝐢𝐝𝐚𝐝*: 1\n🩵 *𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞𝐥 𝐚𝐫𝐭í𝐜𝐮𝐥𝐨*: 37 USD\n🩵 *𝐌é𝐭𝐨𝐝𝐨 𝐝𝐞 𝐩𝐚𝐠𝐨*: MN y USD\n🩵 *𝐓𝐨𝐭𝐚𝐥 𝐚 𝐑𝐞𝐜𝐨𝐣𝐞𝐫*: 20,680 cup y 15 USD\n🩵 *𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 comercial*: Yulieth \n🩵 *# De teléfono del comercial: 56778089\n\nLa direcciones Georgia 101 entre constitución y coliseo la palma arroyó naranjo\n\nEn el semaforo de la palma cojes la calzada porvenir y subes 2 cuadras hasta llegar a la tienda que hace esquina y dobla mano derecha (en dirección a mantilla) y subes dos cuadras para arriba al frente de un platanar casa en alto",
-      "items": [
-        {
-          "id": "it-vo8n0q4kl",
-          "producto": "Olla Reina Houslux",
-          "tipoEquipo": "Pequeño",
-          "cantidad": 1,
-          "precioVenta": 47,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 1500
-        }
-      ],
-      "totalVenta": 47,
-      "granComisionCUP": 1500,
       "estadoComision": "PENDIENTE",
       "createdAt": 1794277992145
     },
