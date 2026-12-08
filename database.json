@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796747183290,
+  "timestamp": 1796750304320,
   "gestores": [
     {
       "id": "G-1",
@@ -460,12 +460,13 @@
       "id": "G-1795065492131-lbhi",
       "nombre": "Eliany Ramirez",
       "username": "elianyramirez",
-      "passwordHash": "0cbba1357815e3c38bd370451e27aaaf127e19290ca6a0a550de830b3ff2ab49",
+      "passwordHash": "155638fc30b5a533629495c597172f7a29d450d7f8b9e6438a2787ffacb1d472",
       "telefono": "54818442",
       "telefonoSecundario": "",
       "zona": "Mensajería / Redes",
       "foto": "",
-      "activo": true
+      "activo": true,
+      "documentoIdentidad": "97092907293"
     },
     {
       "id": "G-1795408295682-3619",

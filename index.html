@@ -31,7 +31,7 @@
   <!-- AUTO-GUARDADO: Base de datos embebida en el propio archivo -->
   <script id="self-embedded-database">
     window.__EMBEDDED_GESTORES_DB__ = {
-  "timestamp": 1796747183290,
+  "timestamp": 1796750304320,
   "gestores": [
     {
       "id": "G-1",
@@ -492,12 +492,13 @@
       "id": "G-1795065492131-lbhi",
       "nombre": "Eliany Ramirez",
       "username": "elianyramirez",
-      "passwordHash": "0cbba1357815e3c38bd370451e27aaaf127e19290ca6a0a550de830b3ff2ab49",
+      "passwordHash": "155638fc30b5a533629495c597172f7a29d450d7f8b9e6438a2787ffacb1d472",
       "telefono": "54818442",
       "telefonoSecundario": "",
       "zona": "Mensajería / Redes",
       "foto": "",
-      "activo": true
+      "activo": true,
+      "documentoIdentidad": "97092907293"
     },
     {
       "id": "G-1795408295682-3619",
@@ -20942,19 +20943,6 @@
 
           <div id="grid-tarifas-mensajeria" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
 
-          <div class="pt-3 border-t border-yellow-500/20 space-y-2">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <label class="text-[11px] font-bold text-yellow-300 flex items-center gap-1.5">
-                ⚡ Indexar Lista de Tarifas por Reparto / Zona (pega tu mensaje de WhatsApp):
-              </label>
-              <span id="badge-zonas-indexadas" class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950/70 text-emerald-300 border border-emerald-500/40">0 zonas indexadas</span>
-            </div>
-            <textarea id="textarea-tarifas-mensajeria-raw" rows="4" placeholder="Pega aquí tu lista de tarifas (ej: • Vedado 💰- 2000, • Siboney 💰- 3000, • Párraga 💰- 1500 cerca, para adentro 2000...)" class="w-full bg-zinc-950 border border-yellow-500/25 text-white rounded-lg p-2.5 text-xs font-mono outline-none focus:border-yellow-400"></textarea>
-            <div class="flex justify-end">
-              <button type="button" onclick="indexarTarifasDesdeTexto()" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-yellow-600 to-amber-500 hover:from-yellow-500 hover:to-amber-400 text-black font-bold text-xs cursor-pointer">⚡ Desglosar e Indexar Tarifas</button>
-            </div>
-          </div>
-
           <div class="pt-2 border-t border-yellow-500/15">
             <label class="block text-[11px] font-bold text-cyan-300 mb-1">🔎 Probar detector inteligente de direcciones (sin escribir el municipio):</label>
             <input type="text" id="input-probar-direccion-geo" oninput="probarDetectorDireccionGeo()" placeholder="Ej: Calle 3ra / San Luis y Final, San Francisco de Paula..." class="w-full bg-zinc-950 border border-cyan-500/30 text-white rounded-lg px-3 py-1.5 text-xs outline-none focus:border-cyan-400">
@@ -23467,153 +23455,6 @@ function guardarEnCacheRobusto(omitirSyncBot) {
       return null;
     }
 
-    // =========================================================
-    // MOTOR DE TARIFAS POR REPARTO/ZONA (INDEXABLE DESDE WHATSAPP + FUSE.JS)
-    // =========================================================
-    const TARIFAS_ZONAS_DEFAULT = [
-      { lugar: 'vedado', min: 2000, max: 2000 }, { lugar: 'ciudad deportiva', min: 2000, max: 2000 },
-      { lugar: 'cerro', min: 2000, max: 2000 }, { lugar: 'centro habana', min: 2000, max: 2000 },
-      { lugar: 'habana vieja', min: 2000, max: 2000 }, { lugar: 'avenida 26', min: 2000, max: 2000 },
-      { lugar: 'playa', min: 2000, max: 2000 }, { lugar: 'nautico', min: 2500, max: 2500 },
-      { lugar: 'siboney', min: 3000, max: 3000 }, { lugar: 'jaimanitas', min: 3500, max: 3500 },
-      { lugar: 'santa fe', min: 4000, max: 5000 }, { lugar: 'marianao', min: 2500, max: 2500 },
-      { lugar: 'la lisa', min: 2600, max: 2600 }, { lugar: 'el hueco', min: 2500, max: 2500 },
-      { lugar: 'san agustin', min: 3500, max: 3500 }, { lugar: 'la coronela', min: 4000, max: 4000 },
-      { lugar: 'alturas de la lisa', min: 3000, max: 3000 }, { lugar: 'arroyo arenas', min: 3500, max: 3500 },
-      { lugar: 'novia del mediodia', min: 3500, max: 3500 }, { lugar: 'el cano', min: 4000, max: 4000 },
-      { lugar: 'punta brava', min: 4000, max: 5000 }, { lugar: 'uci', min: 4000, max: 4000 },
-      { lugar: '100 y vento', min: 2000, max: 2000 }, { lugar: 'cujae', min: 3000, max: 3000 },
-      { lugar: 'fontanar', min: 3000, max: 3000 }, { lugar: 'parque lenin', min: 3000, max: 3000 },
-      { lugar: 'calabazar', min: 3200, max: 3200 }, { lugar: 'aeropuerto', min: 4000, max: 4000 },
-      { lugar: 'mazorra', min: 4000, max: 4000 }, { lugar: 'managua', min: 5000, max: 5000 },
-      { lugar: 'wajay', min: 4000, max: 4000 }, { lugar: 'mulgoba', min: 3500, max: 3500 },
-      { lugar: 'santiago de las vegas', min: 4200, max: 4200 }, { lugar: 'vibora park', min: 1500, max: 1500 },
-      { lugar: 'la palma', min: 1500, max: 1500 }, { lugar: 'miraflores', min: 2000, max: 2000 },
-      { lugar: 'vieja linda', min: 1500, max: 1500 }, { lugar: 'mantilla', min: 1500, max: 1500 },
-      { lugar: 'calvario', min: 1800, max: 1800 }, { lugar: 'parraga', min: 1500, max: 2000 },
-      { lugar: 'capri', min: 2000, max: 2000 }, { lugar: 'electrico', min: 2000, max: 2000 },
-      { lugar: 'santos suarez', min: 1500, max: 1500 }, { lugar: 'santo suarez', min: 1500, max: 1500 },
-      { lugar: 'luyano', min: 1500, max: 1500 }, { lugar: 'lawton', min: 1500, max: 1500 },
-      { lugar: 'virgen del camino', min: 1600, max: 2000 }, { lugar: 'luyano moderno', min: 2000, max: 2000 },
-      { lugar: 'cuevita', min: 3500, max: 3500 }, { lugar: 'monterrey', min: 3500, max: 3500 },
-      { lugar: 'monte rey', min: 3500, max: 3500 }, { lugar: 'caballo blanco', min: 1500, max: 1500 },
-      { lugar: 'diezmero', min: 3000, max: 3000 }, { lugar: 'san francisco de paula', min: 3000, max: 3000 },
-      { lugar: 'puente del cotorro', min: 3000, max: 3000 }, { lugar: 'cotorro', min: 3000, max: 5500 },
-      { lugar: 'alberro', min: 4000, max: 4000 }, { lugar: 'guanabacoa', min: 2000, max: 4000 },
-      { lugar: 'minas de guanabacoa', min: 5000, max: 5000 }, { lugar: 'regla', min: 2100, max: 2100 },
-      { lugar: 'camilo cienfuegos', min: 2500, max: 2500 }, { lugar: 'casa blanca', min: 3000, max: 3000 },
-      { lugar: 'casablanca', min: 3000, max: 3000 }, { lugar: 'chivas', min: 3000, max: 3000 },
-      { lugar: 'bahia', min: 3500, max: 3500 }, { lugar: 'cojimar', min: 3500, max: 3500 },
-      { lugar: 'alamar', min: 3000, max: 3000 }, { lugar: 'guanabo', min: 8000, max: 8000 },
-      { lugar: 'campo florido', min: 7500, max: 7500 }, { lugar: 'bauta', min: 8000, max: 8000 }
-    ];
-
-    function obtenerZonasTarifasActivas() {
-      if (appState && appState.config && Array.isArray(appState.config.tarifasZonas) && appState.config.tarifasZonas.length > 0) {
-        return appState.config.tarifasZonas;
-      }
-      return TARIFAS_ZONAS_DEFAULT;
-    }
-
-    function parsearListaTarifasMensajeria(texto) {
-      var lineas = String(texto || '').split(/\r?\n/);
-      var zonas = [];
-      for (var i = 0; i < lineas.length; i++) {
-        var l = lineas[i].trim();
-        if (!l) continue;
-        // Extraer todos los precios en CUP (>= 500) de la línea
-        var preciosMatch = l.match(/\b\d{3,5}\b/g);
-        if (!preciosMatch) continue;
-        var precios = preciosMatch.map(function(n) { return parseInt(n, 10); }).filter(function(n) { return n >= 500 && n <= 25000; });
-        if (precios.length === 0) continue;
-
-        // Extraer nombre del lugar (antes del primer precio / emoji / guion)
-        var lugarRaw = l
-          .replace(/^[\•\-\*\.\s]+/, '')
-          .replace(/💰/g, ' ')
-          .split(/\b\d{3,5}\b/)[0]
-          .replace(/[\-\:\.\s]+$/, '')
-          .trim();
-        var lugarNorm = normalizarCadenaVale(lugarRaw);
-        if (!lugarNorm || lugarNorm.length < 3) continue;
-
-        var minP = Math.min.apply(null, precios);
-        var maxP = Math.max.apply(null, precios);
-        zonas.push({ lugar: lugarNorm, nombreOriginal: lugarRaw, min: minP, max: maxP });
-      }
-      // Ordenar de más específico (más largo) a más corto
-      zonas.sort(function(a, b) { return b.lugar.length - a.lugar.length; });
-      return zonas;
-    }
-
-    window.indexarTarifasDesdeTexto = function() {
-      var ta = document.getElementById('textarea-tarifas-mensajeria-raw');
-      if (!ta || !ta.value.trim()) {
-        alert('Pega primero tu lista de tarifas de mensajería en la caja de texto.');
-        return;
-      }
-      var zonas = parsearListaTarifasMensajeria(ta.value);
-      if (zonas.length === 0) {
-        alert('No se detectaron tarifas válidas. Asegúrate de incluir el lugar y el precio en CUP (ej: Vedado - 2000).');
-        return;
-      }
-      appState.config = appState.config || {};
-      appState.config.tarifasZonas = zonas;
-      guardarEnCacheRobusto();
-      renderizarTodo();
-      var badge = document.getElementById('badge-zonas-indexadas');
-      if (badge) badge.textContent = zonas.length + ' zonas indexadas';
-      alert('✅ ¡' + zonas.length + ' zonas de mensajería desglosadas e indexadas con éxito!\n\nEl motor geográfico ya usa estas tarifas exactas.');
-    };
-
-    function detectarTarifaPorDireccion(direccion) {
-      if (!direccion || String(direccion).trim().length < 3) return null;
-      var norm = normalizarCadenaVale(direccion);
-      if (!norm) return null;
-      var zonas = obtenerZonasTarifasActivas();
-
-      // 1. Coincidencia exacta en zonas específicas (más larga primero: "san francisco de paula" antes que "playa")
-      for (var i = 0; i < zonas.length; i++) {
-        var z = zonas[i];
-        var rx = new RegExp('(?:^|\\s)' + z.lugar.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:$|\\s)', 'i');
-        if (rx.test(norm)) {
-          return { lugar: z.nombreOriginal || z.lugar, min: z.min, max: z.max, metodo: 'ZONA_EXACTA', confianza: 1.0 };
-        }
-      }
-
-      // 2. Búsqueda difusa Fuse.js sobre zonas específicas (corrige faltas de ortografía)
-      if (typeof window.Fuse !== 'undefined' && zonas.length > 0) {
-        var fuseZonas = new window.Fuse(zonas, { keys: ['lugar'], threshold: 0.22, includeScore: true, ignoreLocation: true });
-        var palabras = norm.split(' ').filter(function(w) { return w.length >= 3 && !/^\d+$/.test(w) && !/^(calle|ave|avenida|entre|esq|esquina|apto|edificio|edif|casa|piso|reparto|rpto|habana)$/.test(w); });
-        var cands = [];
-        for (var p = 0; p < palabras.length; p++) {
-          if (palabras[p].length >= 5) cands.push(palabras[p]);
-          if (p + 1 < palabras.length) cands.push(palabras[p] + ' ' + palabras[p + 1]);
-          if (p + 2 < palabras.length) cands.push(palabras[p] + ' ' + palabras[p + 1] + ' ' + palabras[p + 2]);
-        }
-        var mejorZ = null;
-        for (var s = 0; s < cands.length; s++) {
-          var rz = fuseZonas.search(cands[s]);
-          if (rz && rz.length > 0 && rz[0].score <= 0.22) {
-            if (!mejorZ || rz[0].score < mejorZ.score) mejorZ = rz[0];
-          }
-        }
-        if (mejorZ) {
-          return { lugar: mejorZ.item.nombreOriginal || mejorZ.item.lugar, min: mejorZ.item.min, max: mejorZ.item.max, metodo: 'ZONA_FUSE', confianza: Number((1 - mejorZ.score).toFixed(2)) };
-        }
-      }
-
-      // 3. Respaldo por Municipio
-      var geoM = detectarMunicipioPorDireccion(direccion);
-      if (geoM) {
-        var tMun = obtenerTarifaMensajeriaOficial(geoM.municipio);
-        if (tMun > 0) {
-          return { lugar: geoM.municipio, min: tMun, max: tMun, metodo: 'MUNICIPIO', confianza: geoM.confianza };
-        }
-      }
-      return null;
-    }
-
     function obtenerTarifaMensajeriaOficial(municipio) {
       if (!municipio || !appState.config || !appState.config.tarifasMensajeria) return 0;
       return Number(appState.config.tarifasMensajeria[municipio]) || 0;
@@ -23630,13 +23471,10 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         return;
       }
       var geo = detectarMunicipioPorDireccion(dir);
-      var tarifaZ = detectarTarifaPorDireccion(dir);
-      if (tarifaZ || geo) {
-        var txtPrecio = tarifaZ
-          ? (tarifaZ.min === tarifaZ.max ? (tarifaZ.min.toLocaleString('es-ES') + ' CUP') : (tarifaZ.min.toLocaleString('es-ES') + ' – ' + tarifaZ.max.toLocaleString('es-ES') + ' CUP'))
-          : 'Sin tarifa definida';
-        var txtLugar = (geo ? geo.municipio : '') + (tarifaZ ? (' · Zona: ' + tarifaZ.lugar) : '');
-        out.textContent = '📍 ' + txtLugar + ' → Tarifa estimada: ' + txtPrecio;
+      if (geo) {
+        var tarifaInput = document.getElementById('tarifa-mun-' + normalizarCadenaVale(geo.municipio).replace(/\s+/g, '-'));
+        var tarifa = tarifaInput ? (Number(tarifaInput.value) || 0) : obtenerTarifaMensajeriaOficial(geo.municipio);
+        out.textContent = '📍 Detectado: ' + geo.municipio + ' (por "' + geo.lugar + '" · ' + Math.round(geo.confianza * 100) + '%) → Tarifa: ' + (tarifa > 0 ? tarifa.toLocaleString('es-ES') + ' CUP' : 'Sin tarifa definida');
         out.className = 'mt-1.5 text-[11px] font-mono text-emerald-400 font-bold';
       } else {
         out.textContent = '❓ No se reconoció un reparto/municipio conocido de La Habana en esa dirección.';
@@ -23662,18 +23500,18 @@ function guardarEnCacheRobusto(omitirSyncBot) {
       var items = Array.isArray(v.items) ? v.items : [];
       if (items.length === 0) {
         problemas.push('El vale no tiene ningún producto registrado.');
-        // Auditoría Geográfica de Tarifa de Mensajería (Zonas Específicas + Municipios con Fuse.js)
+        // Auditoría Geográfica de Tarifa de Mensajería (Motor Fuse.js + 15 Municipios de La Habana)
       if (v.direccion && v.rawTextoWhatsApp) {
-        var tarifaDetect = detectarTarifaPorDireccion(v.direccion);
-        if (tarifaDetect && tarifaDetect.min > 0) {
-          var rawMensNorm = normalizarMathUnicode(v.rawTextoWhatsApp).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-          var mMensGeo = rawMensNorm.match(/(?:precio\s+de\s+la\s+mensajeria|mensajeria)\s*:\s*[^\d\n\r]*(\d+(?:[.,\s]\d{3})*(?:[.,]\d{1,2})?)/i);
-          var mensajeriaCobrada = mMensGeo ? parsearMontoCUP(mMensGeo[1]) : 0;
-          if (mensajeriaCobrada > 0 && (mensajeriaCobrada < tarifaDetect.min || mensajeriaCobrada > tarifaDetect.max)) {
-            var rangoTxt = tarifaDetect.min === tarifaDetect.max
-              ? (tarifaDetect.min.toLocaleString('es-ES') + ' CUP')
-              : (tarifaDetect.min.toLocaleString('es-ES') + '–' + tarifaDetect.max.toLocaleString('es-ES') + ' CUP');
-            problemas.push('🚨 Mensajería no coincide (' + tarifaDetect.lugar + '): vale dice ' + mensajeriaCobrada.toLocaleString('es-ES') + ' CUP vs tarifa oficial ' + rangoTxt + '.');
+        var geoDetect = detectarMunicipioPorDireccion(v.direccion);
+        if (geoDetect) {
+          var tarifaOficial = obtenerTarifaMensajeriaOficial(geoDetect.municipio);
+          if (tarifaOficial > 0) {
+            var rawMensNorm = normalizarMathUnicode(v.rawTextoWhatsApp).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            var mMensGeo = rawMensNorm.match(/(?:precio\s+de\s+la\s+mensajeria|mensajeria)\s*:\s*[^\d\n\r]*(\d+(?:[.,]\d+)?)/i);
+            var mensajeriaCobrada = mMensGeo ? parseFloat(mMensGeo[1].replace(/\.(?=\d{3}\b)/g, '').replace(',', '.')) : 0;
+            if (mensajeriaCobrada > 0 && Math.abs(mensajeriaCobrada - tarifaOficial) > 50) {
+              problemas.push('🚨 Mensajería no coincide (' + geoDetect.municipio + ' · "' + geoDetect.lugar + '"): vale dice ' + mensajeriaCobrada.toLocaleString('es-ES') + ' CUP vs tarifa oficial ' + tarifaOficial.toLocaleString('es-ES') + ' CUP.');
+            }
           }
         }
       }
@@ -23809,18 +23647,18 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         }
       }
 
-      // Auditoría Geográfica de Tarifa de Mensajería (Zonas Específicas + Municipios con Fuse.js)
+      // Auditoría Geográfica de Tarifa de Mensajería (Motor Fuse.js + 15 Municipios de La Habana)
       if (v.direccion && v.rawTextoWhatsApp) {
-        var tarifaDetect = detectarTarifaPorDireccion(v.direccion);
-        if (tarifaDetect && tarifaDetect.min > 0) {
-          var rawMensNorm = normalizarMathUnicode(v.rawTextoWhatsApp).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-          var mMensGeo = rawMensNorm.match(/(?:precio\s+de\s+la\s+mensajeria|mensajeria)\s*:\s*[^\d\n\r]*(\d+(?:[.,\s]\d{3})*(?:[.,]\d{1,2})?)/i);
-          var mensajeriaCobrada = mMensGeo ? parsearMontoCUP(mMensGeo[1]) : 0;
-          if (mensajeriaCobrada > 0 && (mensajeriaCobrada < tarifaDetect.min || mensajeriaCobrada > tarifaDetect.max)) {
-            var rangoTxt = tarifaDetect.min === tarifaDetect.max
-              ? (tarifaDetect.min.toLocaleString('es-ES') + ' CUP')
-              : (tarifaDetect.min.toLocaleString('es-ES') + '–' + tarifaDetect.max.toLocaleString('es-ES') + ' CUP');
-            problemas.push('🚨 Mensajería no coincide (' + tarifaDetect.lugar + '): vale dice ' + mensajeriaCobrada.toLocaleString('es-ES') + ' CUP vs tarifa oficial ' + rangoTxt + '.');
+        var geoDetect = detectarMunicipioPorDireccion(v.direccion);
+        if (geoDetect) {
+          var tarifaOficial = obtenerTarifaMensajeriaOficial(geoDetect.municipio);
+          if (tarifaOficial > 0) {
+            var rawMensNorm = normalizarMathUnicode(v.rawTextoWhatsApp).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            var mMensGeo = rawMensNorm.match(/(?:precio\s+de\s+la\s+mensajeria|mensajeria)\s*:\s*[^\d\n\r]*(\d+(?:[.,]\d+)?)/i);
+            var mensajeriaCobrada = mMensGeo ? parseFloat(mMensGeo[1].replace(/\.(?=\d{3}\b)/g, '').replace(',', '.')) : 0;
+            if (mensajeriaCobrada > 0 && Math.abs(mensajeriaCobrada - tarifaOficial) > 50) {
+              problemas.push('🚨 Mensajería no coincide (' + geoDetect.municipio + ' · "' + geoDetect.lugar + '"): vale dice ' + mensajeriaCobrada.toLocaleString('es-ES') + ' CUP vs tarifa oficial ' + tarifaOficial.toLocaleString('es-ES') + ' CUP.');
+            }
           }
         }
       }
@@ -24051,21 +23889,14 @@ function guardarEnCacheRobusto(omitirSyncBot) {
       // ALGORITMO ANTI-FALLOS CON ENTENDIMIENTO DE LENGUAJE NATURAL
       function segmentarEquiposInteligente(texto) {
         let limpio = (texto || '')
-          .replace(/💥/g, ' ')
-          .replace(/\b(?:un|el|otro|este)?\s*c[oó]m?bo(?:s)?(?:\s+(?:triple|doble|familiar|especial|de\s+cocina|de))?\s*:?\s*/gi, ' ')
-          .replace(/\b(?:c[oó]m?bo|cobo|combos)\b/gi, ' ')
-          .replace(/\bvatidora\b/gi, 'batidora')
-          .replace(/\bsalt[eé]n(?:es)?\b/gi, 'sartenes')
-          .replace(/\bornilla(?:s)?\b/gi, 'hornilla')
-          .replace(/\bmicripresi[oó]n\b/gi, 'micropresion')
-          .replace(/\breyna\b/gi, 'reina')
+          .replace(/^Un\s+c[oó]m?bo\s+(?:de\s+)?/i, '')
+          .replace(/^c[oó]m?bo\s+(?:triple\s*:\s*|de\s+)?/i, '')
+          .replace(/^juego\s+de\s+/i, '')
+          .replace(/\b(?:c[oó]m?bo|cobo|combos)\b/gi, '')
           .replace(/\s{2,}/g, ' ')
           .trim();
 
         limpio = limpio.replace(/\b(?:todo\s+en\s+negro|en\s+color\s+\w+|color\s+\w+)\b/gi, '').trim();
-
-        // SEPARACIÓN SEGURA POR CANTIDAD INTERMEDIA (protegiendo "set de 2 ollas" / "juego de 4 piezas" para NO inflar comisiones)
-        limpio = limpio.replace(/(?<!\b(?:de|en|x|por|con)\s)(\s+)(\d{1,2})\s+(?=(?:juego|jgo|set|olla|ollas|batidora|licuadora|ventilador|ventiladores|arrocera|cafetera|plancha|freidora|sarten|sartenes|cocina|fogon|fogones|sandwichera|tostadora|extractor|dispensador|televisor|tv|powerbank|reina)\b)/gi, ', $2 ');
 
         let rawSegments = [];
         const tieneDelimitador = /[\,\+\n]|\s+y\s+/i.test(limpio);
@@ -24095,9 +23926,7 @@ function guardarEnCacheRobusto(omitirSyncBot) {
           { canonico: 'Plancha', regex: /\b(?:plancha(?:\s+de\s+vapor)?)\b/gi },
           { canonico: 'Extractor', regex: /\b(?:extractor|campana)\b/gi },
           { canonico: 'Dispensador', regex: /\b(?:dispensador\s+de\s+agua|dispensador)\b/gi },
-          { canonico: 'Televisor', regex: /\b(?:televisor|tv)\b/gi },
-          { canonico: 'Olla de micropresión', regex: /\b(?:(?:juego|jgo|set)\s+de\s+)?ollas?\s*(?:de\s+)?micr[oi]presi[oó]n\b/gi },
-          { canonico: 'Sartén', regex: /\b(?:(?:juego|jgo|set)\s+de\s+)?sart[eé]n(?:es)?(?:\s+el[eé]ctric[oa])?\b/gi }
+          { canonico: 'Televisor', regex: /\b(?:televisor|tv)\b/gi }
         ];
 
         let expandedSegments = [];
@@ -24189,14 +24018,13 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         linesToProcess = segmentarEquiposInteligente(pedLines[0]);
       }
 
-      // EXTRACCIÓN RESPETIVA DE CANTIDADES DESDE EL CAMPO CANTIDAD (soporta "1,1y1" y "2,2,1y1")
+      // EXTRACCIÓN RESPETIVA DE CANTIDADES DESDE EL CAMPO CANTIDAD
       const cantidadFieldVal = getFieldValue([/^cantidad\s*:\s*(.*)/i]);
       let cantidadesRespectivas = [];
       if (cantidadFieldVal) {
-        let cantNorm = cantidadFieldVal.replace(/(\d+)\s*[yY]\s*(\d+)/g, '$1,$2');
-        let partsC = cantNorm.split(/[,\+\/\s]+/).map(s => s.trim()).filter(Boolean);
+        let partsC = cantidadFieldVal.split(/[,\+\/yY\s]+/i).map(s => s.trim()).filter(Boolean);
         for (let p of partsC) {
-          let m = p.match(/^\d+$/);
+          let m = p.match(/\d+/);
           if (m) cantidadesRespectivas.push(parseInt(m[0], 10));
         }
       }
@@ -25052,33 +24880,12 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         return normalizarCadenaVale(it.producto);
       }).sort().join(' | ');
 
-      var candRawNorm = normalizarCadenaVale(candidato.rawTextoWhatsApp || '');
-
       for (var i = 0; i < appState.vales.length; i++) {
         var v = appState.vales[i];
         if (idExcluir && v.id === idExcluir) continue;
 
-        // CAPA 0 (BLINDAJE ABSOLUTO): Si el texto original de WhatsApp es idéntico, ES DUPLICADO
-        // aunque al vale guardado se le haya corregido la fecha, el precio o los productos.
-        var vRawNorm = normalizarCadenaVale(v.rawTextoWhatsApp || '');
-        if (candRawNorm && vRawNorm && candRawNorm.length >= 40) {
-          if (candRawNorm === vRawNorm || calcularSimilitudJaccard(candRawNorm, vRawNorm) >= 0.88) {
-            return {
-              coincidencia: 'TEXTO_ORIGINAL_IDENTICO',
-              porcentaje: 100,
-              motivo: 'El mensaje original de WhatsApp ya existe registrado en el folio ' + (v.folio || v.id) + ' (' + (v.fecha || '') + ').',
-              valeExistente: v
-            };
-          }
-        }
-
-        // Ventana de fechas: si las fechas difieren en más de 7 días, es una compra nueva distinta.
-        // Si están dentro de ±7 días (ej. fecha rectificada), SÍ se compara para evitar duplicados.
-        var mismaFechaExacta = Boolean(candidato.fecha && v.fecha && candidato.fecha === v.fecha);
-        if (candidato.fecha && v.fecha && !mismaFechaExacta) {
-          var diffDiasDup = Math.abs(Math.round((parseLocalDate(candidato.fecha) - parseLocalDate(v.fecha)) / 86400000));
-          if (diffDiasDup > 7) continue;
-        }
+        // REGLA: Coincidencia de vales solo aplica al MISMO DÍA (fechas distintas se aceptan)
+        if (candidato.fecha && v.fecha && candidato.fecha !== v.fecha) continue;
 
         var vFolio = (v.folio || '').trim().toUpperCase();
         var vGestor = normalizarCadenaVale(v.gestorNombre);
@@ -25424,8 +25231,6 @@ function guardarEnCacheRobusto(omitirSyncBot) {
           '</div>';
         }).join('');
       }
-      const badgeZonas = document.getElementById('badge-zonas-indexadas');
-      if (badgeZonas) badgeZonas.textContent = obtenerZonasTarifasActivas().length + ' zonas indexadas';
       abrirModal('modal-configuracion');
     };
 
