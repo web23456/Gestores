@@ -31,7 +31,7 @@
   <!-- AUTO-GUARDADO: Base de datos embebida en el propio archivo -->
   <script id="self-embedded-database">
     window.__EMBEDDED_GESTORES_DB__ = {
-  "timestamp": 1796696186444,
+  "timestamp": 1796698397888,
   "gestores": [
     {
       "id": "G-1",
@@ -1310,15 +1310,16 @@
           "producto": "fogón de petróleo",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
-          "precioVenta": 14850,
+          "precioVenta": 15,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
         }
       ],
-      "totalVenta": 14850,
+      "totalVenta": 15,
       "granComisionCUP": 1500,
       "estadoComision": "PENDIENTE",
-      "createdAt": 1796696186441
+      "createdAt": 1796696186441,
+      "updatedAt": 1796698397888
     },
     {
       "id": "V-1796696186441-hzu5z0",
@@ -1377,15 +1378,16 @@
           "producto": "Plancha Royal",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
-          "precioVenta": 14850,
+          "precioVenta": 15,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
         }
       ],
-      "totalVenta": 14850,
+      "totalVenta": 15,
       "granComisionCUP": 1500,
       "estadoComision": "PENDIENTE",
-      "createdAt": 1796696186441
+      "createdAt": 1796696186441,
+      "updatedAt": 1796698397888
     },
     {
       "id": "V-1796696186440-bi6ghw",
@@ -24053,6 +24055,24 @@ function guardarEnCacheRobusto(omitirSyncBot) {
               else if (prodLower.includes('pared') || prodLower.includes('paret')) precio = 30;
               else if (prodLower.includes('cafetera')) precio = 27;
               if (precio > 0) correccionesParser.push('Precio base asignado a "' + cleanProd + '": $' + precio + ' USD');
+            }
+          }
+        }
+
+        // CONVERSIÓN AUTOMÁTICA CUP → USD: Si el gestor puso el precio del artículo en CUP (>= 500)
+        // y el vale trae "Valor del dólar" (>= 100), convertir automáticamente a USD exacto
+        const tasaDolarParser = valorDolarRaw ? (parseFloat(String(valorDolarRaw).replace(/[^\d.]/g, '')) || 0) : 0;
+        if (precio >= 500) {
+          if (tasaDolarParser >= 100) {
+            const precioEnCUP = precio;
+            precio = Number((precioEnCUP / tasaDolarParser).toFixed(2));
+            correccionesParser.push('Precio CUP (' + precioEnCUP.toLocaleString('es-ES') + ' ÷ ' + tasaDolarParser + ') convertido a $' + precio.toFixed(2) + ' USD');
+          } else {
+            const precioRefUSD = estimarPrecioProductoAprendido(cleanProd);
+            if (precioRefUSD > 0) {
+              const precioEnCUP = precio;
+              precio = precioRefUSD;
+              correccionesParser.push('Precio CUP (' + precioEnCUP.toLocaleString('es-ES') + ') ajustado a referencia $' + precio.toFixed(2) + ' USD');
             }
           }
         }
