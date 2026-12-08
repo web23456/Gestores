@@ -22692,19 +22692,19 @@ function guardarEnCacheRobusto(omitirSyncBot) {
             '</tr>';
           }
 
-          let tableToolbar = '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-zinc-950/90 border border-yellow-500/20 rounded-xl px-3 py-2 mb-2">' +
-            '<div class="flex items-center gap-2 flex-1">' +
-              '<i data-lucide="search" class="w-3.5 h-3.5 text-yellow-400 shrink-0"></i>' +
-              '<input id="buscar-tabla-vales-' + g.id + '" oninput="filtrarTablaValesGestor(\'' + g.id + '\')" type="text" placeholder="Buscar por folio, cliente, CI, producto o dirección..." class="w-full bg-black/70 border border-yellow-500/20 focus:border-yellow-400 rounded-lg px-2.5 py-1 text-xs text-white placeholder-zinc-500 outline-none">' +
+          let tableToolbar = '<div class="flex flex-col gap-2 bg-zinc-950/90 border border-yellow-500/20 rounded-xl p-2.5 mb-3">' +
+            '<div class="flex items-center gap-2 w-full min-w-0">' +
+              '<i data-lucide="search" class="w-4 h-4 text-yellow-400 shrink-0"></i>' +
+              '<input id="buscar-tabla-vales-' + g.id + '" oninput="filtrarTablaValesGestor(\'' + g.id + '\')" type="text" placeholder="Buscar folio, cliente, producto..." class="w-full min-w-0 bg-black/70 border border-yellow-500/20 focus:border-yellow-400 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-zinc-500 outline-none">' +
             '</div>' +
-            '<div class="flex items-center gap-2">' +
-              '<select id="filtro-estado-tabla-' + g.id + '" onchange="filtrarTablaValesGestor(\'' + g.id + '\')" class="bg-black/80 border border-yellow-500/25 rounded-lg px-2.5 py-1 text-xs text-yellow-300 outline-none cursor-pointer">' +
+            '<div class="flex items-center justify-between gap-2 flex-wrap">' +
+              '<select id="filtro-estado-tabla-' + g.id + '" onchange="filtrarTablaValesGestor(\'' + g.id + '\')" class="bg-black/80 border border-yellow-500/25 rounded-lg px-2.5 py-1.5 text-xs text-yellow-300 outline-none cursor-pointer max-w-full">' +
                 '<option value="TODOS">Todos los estados</option>' +
                 '<option value="PENDIENTE">Solo Pendientes</option>' +
                 '<option value="PAGADA">Solo Pagadas</option>' +
                 '<option value="ALERTA">⚠️ Con Alertas</option>' +
               '</select>' +
-              '<span id="contador-tabla-vales-' + g.id + '" class="text-[10px] font-mono text-yellow-400/80 whitespace-nowrap">' + valesSemanaGestor.length + ' de ' + valesSemanaGestor.length + ' vale(s)</span>' +
+              '<span id="contador-tabla-vales-' + g.id + '" class="text-[11px] font-mono text-yellow-400/90 bg-yellow-500/10 border border-yellow-500/20 px-2 py-1 rounded-lg">' + valesSemanaGestor.length + ' de ' + valesSemanaGestor.length + ' vale(s)</span>' +
             '</div>' +
           '</div>';
 
@@ -22712,15 +22712,15 @@ function guardarEnCacheRobusto(omitirSyncBot) {
             '<table class="w-full text-left text-xs border-collapse tabla-vales-desktop">' +
               '<thead class="bg-zinc-950 text-yellow-300/80 border-b border-yellow-500/20 uppercase text-[10px] tracking-wider sticky top-0 z-10">' +
                 '<tr>' +
-                  '<th class="px-3 py-3 w-32">Folio / Fecha</th>' +
-                  '<th class="px-3 py-3 w-40">Cliente</th>' +
-                  '<th class="px-3 py-3 w-48">Dirección</th>' +
-                  '<th class="px-3 py-3">Productos Vendidos (Unit. → Total)</th>' +
-                  '<th class="px-2 py-3 w-16 text-center">Cant</th>' +
-                  '<th class="px-3 py-3 w-28 text-right">Venta (USD)</th>' +
-                  '<th class="px-3 py-3 w-36 text-right">Comisión Gestor</th>' +
-                  '<th class="px-2 py-3 w-24 text-center">Estado</th>' +
-                  '<th class="px-3 py-3 w-36 text-center">Acciones</th>' +
+                  '<th class="px-2.5 py-3">Folio / Fecha</th>' +
+                  '<th class="px-2.5 py-3">Cliente</th>' +
+                  '<th class="px-2.5 py-3">Dirección</th>' +
+                  '<th class="px-2.5 py-3">Productos Vendidos</th>' +
+                  '<th class="px-2 py-3 text-center">Cant</th>' +
+                  '<th class="px-2.5 py-3 text-right">Venta (USD)</th>' +
+                  '<th class="px-2.5 py-3 text-right">Comisión</th>' +
+                  '<th class="px-2 py-3 text-center">Estado</th>' +
+                  '<th class="px-2.5 py-3 text-center">Acciones</th>' +
                 '</tr>' +
               '</thead>' +
               '<tbody id="tbody-vales-gestor-' + g.id + '" class="divide-y divide-yellow-500/10 bg-black/60">' + rowsHtml + '</tbody>' +
