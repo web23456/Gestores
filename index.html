@@ -23548,12 +23548,17 @@ function guardarEnCacheRobusto(omitirSyncBot) {
       if (v.rawTextoWhatsApp) {
         var rawNorm = normalizarMathUnicode(v.rawTextoWhatsApp).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
         var mMetodo = rawNorm.match(/(?:metodo\s+de\s+pago|pago)\s*:\s*([^\n\r]+)/i);
-        var esPagoMN = (mMetodo && /\b(cup|mn|moneda\s+nacional|pesos?|transferencia\s+cup)\b/i.test(mMetodo[1])) ||
-                       /\bvalor\s+del\s+dolar\s*:\s*\d+/i.test(rawNorm);
+        var metodoTxt = mMetodo ? mMetodo[1] : '';
+        var esExplicitamenteUSD = /\b(usd|dolar|dolares|zelle|mlc|eur|euro)\b/i.test(metodoTxt) && !/\b(cup|mn|moneda\s+nacional|pesos?)\b/i.test(metodoTxt);
+        var mDolar = rawNorm.match(/(?:valor\s+del\s+dolar|tasa(?:\s+del\s+dolar)?|cambio(?:\s+del\s+dolar)?|dolar\s+a)\s*[:=]?\s*(\d+(?:[.,]\d+)?)/i);
+        var tasaDolar = mDolar ? parsearMontoCUP(mDolar[1]) : 0;
+        // Solo es pago en MN/CUP si el método lo indica (y no es USD puro) o si hay una tasa real de cambio (>= 100 CUP/USD)
+        var esPagoMN = !esExplicitamenteUSD && (
+          /\b(cup|mn|moneda\s+nacional|pesos?|transferencia\s+cup)\b/i.test(metodoTxt) ||
+          tasaDolar >= 100
+        );
 
         if (esPagoMN) {
-          var mDolar = rawNorm.match(/(?:valor\s+del\s+dolar|tasa(?:\s+del\s+dolar)?|cambio(?:\s+del\s+dolar)?|dolar\s+a)\s*[:=]?\s*(\d+(?:[.,]\d+)?)/i);
-          var tasaDolar = mDolar ? parsearMontoCUP(mDolar[1]) : 0;
 
           var mMens = rawNorm.match(/(?:precio\s+de\s+la\s+mensajeria|mensajeria)\s*:\s*[^\d\n\r]*(\d+(?:[.,\s]\d{3})*(?:[.,]\d{1,2})?)/i);
           var mensajeriaCUP = mMens ? parsearMontoCUP(mMens[1]) : 0;
@@ -23561,7 +23566,7 @@ function guardarEnCacheRobusto(omitirSyncBot) {
           var mRecoger = rawNorm.match(/total\s+a\s+reco(?:j|g)er\s*:\s*[^\d\n\r]*(\d+(?:[.,\s]\d{3})*(?:[.,]\d{1,2})?)/i);
           var totalRecogerNum = mRecoger ? parsearMontoCUP(mRecoger[1]) : 0;
 
-          if (tasaDolar > 0 && sumaItemsUSD > 0 && totalRecogerNum > 0) {
+          if (tasaDolar >= 100 && sumaItemsUSD > 0 && totalRecogerNum > 0) {
             var esperadoSoloEquiposCUP = Math.round(sumaItemsUSD * tasaDolar);
             var esperadoConMensajeriaCUP = Math.round(esperadoSoloEquiposCUP + mensajeriaCUP);
             var cuadraSolo = Math.abs(totalRecogerNum - esperadoSoloEquiposCUP) <= 100;
