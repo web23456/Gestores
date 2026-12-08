@@ -25617,38 +25617,59 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         }
       });
 
-      // Encabezados y títulos dinámicos según el filtrado
-      var tituloReporte = '📊 *RESUMEN SEMANAL DE GESTOR*';
+      // Encabezados CLARAMENTE DIFERENCIADOS entre Cuadre Diario y Cierre Semanal
+      var esDiario = hayFiltroFecha && filtroRangoFechasActivo.desde && filtroRangoFechasActivo.hasta && (filtroRangoFechasActivo.desde === filtroRangoFechasActivo.hasta);
+      var esSemanal = !hayFiltroFecha;
+      var encabezadoSuperior = '';
       var lineaPeriodo = '';
 
-      if (hayFiltroFecha) {
-        var d = filtroRangoFechasActivo.desde;
-        var h = filtroRangoFechasActivo.hasta;
-        if (d && h && d === h) {
-          tituloReporte = '📊 *RESUMEN DE VENTAS DEL DÍA*';
-          lineaPeriodo = '📅 *Fecha:* ' + d + '\n';
-        } else if (d && h) {
-          tituloReporte = '📊 *RESUMEN DE VENTAS POR FECHA*';
-          lineaPeriodo = '📅 *Período:* ' + d + ' al ' + h + '\n';
-        } else if (d) {
-          tituloReporte = '📊 *RESUMEN DE VENTAS POR FECHA*';
-          lineaPeriodo = '📅 *Desde:* ' + d + '\n';
-        } else {
-          tituloReporte = '📊 *RESUMEN DE VENTAS POR FECHA*';
-          lineaPeriodo = '📅 *Hasta:* ' + h + '\n';
-        }
+      if (esDiario) {
+        encabezadoSuperior = '☀️📅 *CUADRE DIARIO — SOLO HOY* 📅☀️\n' +
+                             '👑 *K y A . PRIMERA MANO*\n';
+        lineaPeriodo = '📅 *Fecha del Día:* ' + filtroRangoFechasActivo.desde + '\n';
+      } else if (hayFiltroFecha) {
+        var dF = filtroRangoFechasActivo.desde;
+        var hF = filtroRangoFechasActivo.hasta;
+        encabezadoSuperior = '📊 *CUADRE POR RANGO DE FECHAS* 📊\n' +
+                             '👑 *K y A . PRIMERA MANO*\n';
+        lineaPeriodo = '📅 *Período:* ' + (dF || 'Inicio') + ' al ' + (hF || 'Hoy') + '\n';
       } else {
         var rangoInfo = getWeekDateRange(appState.semanaActiva);
         var rangoTexto = rangoInfo ? rangoInfo.label : appState.semanaActiva;
-        lineaPeriodo = '📅 *Ciclo Semanal:* ' + rangoTexto + ' (' + appState.semanaActiva + ')\n';
+        encabezadoSuperior = '╔═════════════════════════╗\n' +
+                             '🏆 *CIERRE Y CUADRE SEMANAL* 🏆\n' +
+                             '╚═════════════════════════╝\n' +
+                             '👑 *K y A . PRIMERA MANO*\n';
+        lineaPeriodo = '🗓️ *SEMANA DE PAGO:* ' + rangoTexto + ' (' + appState.semanaActiva + ')\n';
       }
 
-      var msg = '👑 *K y A . PRIMERA MANO* 👑\n' +
-                tituloReporte + '\n' +
+      // Detalle exacto de CADA equipo vendido con su fecha exacta
+      var valesOrdenados = valesDelPeriodo.slice().sort(function(a, b) {
+        return String(a.fecha || '').localeCompare(String(b.fecha || ''));
+      });
+      var detalleEquiposTexto = '';
+      var detalleDescuentosTexto = '';
+      var numLineaEq = 1;
+      valesOrdenados.forEach(function(v) {
+        var fechaV = v.fecha || 'Sin fecha';
+        (v.items || []).forEach(function(it) {
+          detalleEquiposTexto += numLineaEq + '. [' + fechaV + '] ' + (Number(it.cantidad) || 1) + 'x ' + (it.producto || 'Artículo') + ' (*' + (v.folio || 'S/F') + '*)\n';
+          numLineaEq++;
+        });
+        var descV = obtenerDescuentoVale(v);
+        if (descV && Number(descV.monto) > 0) {
+          detalleDescuentosTexto += '   • Vale *' + (v.folio || 'S/F') + '* (' + fechaV + (v.clienteNombre ? ' · ' + v.clienteNombre : '') + '): *-' + Number(descV.monto).toLocaleString('es-ES') + ' CUP*' + (descV.motivo ? ' (' + descV.motivo + ')' : '') + '\n';
+        }
+      });
+
+      var msg = encabezadoSuperior +
                 '━━━━━━━━━━━━━━━━━━━━\n' +
                 '👤 *Gestor:* ' + gestor.nombre + '\n' +
                 '📍 *Zona:* ' + (gestor.zona || 'Ventas') + '\n' +
                 lineaPeriodo +
+                '━━━━━━━━━━━━━━━━━━━━\n' +
+                '📋 *EQUIPOS VENDIDOS Y FECHAS:*\n' +
+                detalleEquiposTexto +
                 '━━━━━━━━━━━━━━━━━━━━\n' +
                 '📦 *Cantidad de Vales:* ' + totalVales + '\n' +
                 '⚡ *Equipos Vendidos:* ' + totalEquipos + ' artículo(s)\n';
@@ -25656,12 +25677,12 @@ function guardarEnCacheRobusto(omitirSyncBot) {
       msg += '💵 *Volumen Ventas USD:* $' + (ventasUSD + ventasCUP).toFixed(2) + ' USD\n';
 
       if (totalDescuentosCUP > 0) {
-        msg += '⚠️ *Descuentos Aplicados:* -' + totalDescuentosCUP.toLocaleString('es-ES') + ' CUP\n';
+        msg += '⚠️ *Descuentos Aplicados (-' + totalDescuentosCUP.toLocaleString('es-ES') + ' CUP):*\n' + detalleDescuentosTexto;
       }
       msg += '💰 *GANANCIA COMISIÓN:* ' + gananciaComisionCUP.toLocaleString('es-ES') + ' CUP\n';
 
       // Compensación de error si existe (aplica al ciclo semanal)
-      if (!hayFiltroFecha) {
+      if (esSemanal) {
         if (!appState.compensaciones) appState.compensaciones = {};
         var compK = gestor.nombre.toLowerCase().trim() + '__' + appState.semanaActiva;
         var compReg = appState.compensaciones[compK];
@@ -25673,7 +25694,7 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         }
       }
 
-      var textoDespedida = hayFiltroFecha ? '✨ *¡Excelente trabajo!*' : '✨ *¡Excelente trabajo esta semana!*';
+      var textoDespedida = esDiario ? '✨ *¡Excelente trabajo hoy!*' : '🏆 *¡Excelente cierre semanal!*';
 
       msg += '━━━━━━━━━━━━━━━━━━━━\n' +
              textoDespedida + '\n' +
