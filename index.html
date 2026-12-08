@@ -23669,7 +23669,7 @@ function guardarEnCacheRobusto(omitirSyncBot) {
           var rawMensNorm = normalizarMathUnicode(v.rawTextoWhatsApp).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
           var mMensGeo = rawMensNorm.match(/(?:precio\s+de\s+la\s+mensajeria|mensajeria)\s*:\s*[^\d\n\r]*(\d+(?:[.,\s]\d{3})*(?:[.,]\d{1,2})?)/i);
           var mensajeriaCobrada = mMensGeo ? parsearMontoCUP(mMensGeo[1]) : 0;
-          if (mensajeriaCobrada > 0 && (mensajeriaCobrada < (tarifaDetect.min - 100) || mensajeriaCobrada > (tarifaDetect.max + 100))) {
+          if (mensajeriaCobrada > 0 && (mensajeriaCobrada < tarifaDetect.min || mensajeriaCobrada > tarifaDetect.max)) {
             var rangoTxt = tarifaDetect.min === tarifaDetect.max
               ? (tarifaDetect.min.toLocaleString('es-ES') + ' CUP')
               : (tarifaDetect.min.toLocaleString('es-ES') + '–' + tarifaDetect.max.toLocaleString('es-ES') + ' CUP');
@@ -23816,7 +23816,7 @@ function guardarEnCacheRobusto(omitirSyncBot) {
           var rawMensNorm = normalizarMathUnicode(v.rawTextoWhatsApp).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
           var mMensGeo = rawMensNorm.match(/(?:precio\s+de\s+la\s+mensajeria|mensajeria)\s*:\s*[^\d\n\r]*(\d+(?:[.,\s]\d{3})*(?:[.,]\d{1,2})?)/i);
           var mensajeriaCobrada = mMensGeo ? parsearMontoCUP(mMensGeo[1]) : 0;
-          if (mensajeriaCobrada > 0 && (mensajeriaCobrada < (tarifaDetect.min - 100) || mensajeriaCobrada > (tarifaDetect.max + 100))) {
+          if (mensajeriaCobrada > 0 && (mensajeriaCobrada < tarifaDetect.min || mensajeriaCobrada > tarifaDetect.max)) {
             var rangoTxt = tarifaDetect.min === tarifaDetect.max
               ? (tarifaDetect.min.toLocaleString('es-ES') + ' CUP')
               : (tarifaDetect.min.toLocaleString('es-ES') + '–' + tarifaDetect.max.toLocaleString('es-ES') + ' CUP');
