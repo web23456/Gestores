@@ -23888,17 +23888,21 @@ function guardarEnCacheRobusto(omitirSyncBot) {
       // ALGORITMO ANTI-FALLOS CON ENTENDIMIENTO DE LENGUAJE NATURAL
       function segmentarEquiposInteligente(texto) {
         let limpio = (texto || '')
-          .replace(/^Un\s+c[oó]m?bo\s+(?:de\s+)?/i, '')
-          .replace(/^c[oó]m?bo\s+(?:triple\s*:\s*|de\s+)?/i, '')
-          .replace(/^juego\s+de\s+/i, '')
-          .replace(/\b(?:c[oó]m?bo|cobo|combos)\b/gi, '')
+          .replace(/💥/g, ' ')
+          .replace(/\b(?:un|el|otro|este)?\s*c[oó]m?bo(?:s)?(?:\s+(?:triple|doble|familiar|especial|de\s+cocina|de))?\s*:?\s*/gi, ' ')
+          .replace(/\b(?:c[oó]m?bo|cobo|combos)\b/gi, ' ')
+          .replace(/\bvatidora\b/gi, 'batidora')
+          .replace(/\bsalt[eé]n(?:es)?\b/gi, 'sartenes')
+          .replace(/\bornilla(?:s)?\b/gi, 'hornilla')
+          .replace(/\bmicripresi[oó]n\b/gi, 'micropresion')
+          .replace(/\breyna\b/gi, 'reina')
           .replace(/\s{2,}/g, ' ')
           .trim();
 
         limpio = limpio.replace(/\b(?:todo\s+en\s+negro|en\s+color\s+\w+|color\s+\w+)\b/gi, '').trim();
 
-        // SEPARACIÓN INTELIGENTE POR CANTIDAD INTERMEDIA (ej: "1 juego de olla micripresion 1 batidora roja")
-        limpio = limpio.replace(/(?<!\b(?:de|en|x|por|con)\s)(\s+)(\d{1,2})\s+(?=(?:juego|jgo|set|olla|ollas|batidora|licuadora|ventilador|ventiladores|arrocera|cafetera|plancha|freidora|sarten|sartenes|cocina|fogon|fogones|sandwichera|tostadora|extractor|dispensador|televisor|tv|powerbank|reina|reyna)\b)/gi, ', $2 ');
+        // SEPARACIÓN SEGURA POR CANTIDAD INTERMEDIA (protegiendo "set de 2 ollas" / "juego de 4 piezas" para NO inflar comisiones)
+        limpio = limpio.replace(/(?<!\b(?:de|en|x|por|con)\s)(\s+)(\d{1,2})\s+(?=(?:juego|jgo|set|olla|ollas|batidora|licuadora|ventilador|ventiladores|arrocera|cafetera|plancha|freidora|sarten|sartenes|cocina|fogon|fogones|sandwichera|tostadora|extractor|dispensador|televisor|tv|powerbank|reina)\b)/gi, ', $2 ');
 
         let rawSegments = [];
         const tieneDelimitador = /[\,\+\n]|\s+y\s+/i.test(limpio);
@@ -24022,13 +24026,14 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         linesToProcess = segmentarEquiposInteligente(pedLines[0]);
       }
 
-      // EXTRACCIÓN RESPETIVA DE CANTIDADES DESDE EL CAMPO CANTIDAD
+      // EXTRACCIÓN RESPETIVA DE CANTIDADES DESDE EL CAMPO CANTIDAD (soporta "1,1y1" y "2,2,1y1")
       const cantidadFieldVal = getFieldValue([/^cantidad\s*:\s*(.*)/i]);
       let cantidadesRespectivas = [];
       if (cantidadFieldVal) {
-        let partsC = cantidadFieldVal.split(/[,\+\/yY\s]+/i).map(s => s.trim()).filter(Boolean);
+        let cantNorm = cantidadFieldVal.replace(/(\d+)\s*[yY]\s*(\d+)/g, '$1,$2');
+        let partsC = cantNorm.split(/[,\+\/\s]+/).map(s => s.trim()).filter(Boolean);
         for (let p of partsC) {
-          let m = p.match(/\d+/);
+          let m = p.match(/^\d+$/);
           if (m) cantidadesRespectivas.push(parseInt(m[0], 10));
         }
       }
