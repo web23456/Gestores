@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796740036052,
+  "timestamp": 1796745445316,
   "gestores": [
     {
       "id": "G-1",
@@ -1232,7 +1232,7 @@
       ],
       "totalVenta": 180,
       "granComisionCUP": 9000,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1796696186441
     },
     {
@@ -1694,7 +1694,7 @@
       ],
       "totalVenta": 48,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1796696186436
     },
     {
@@ -1752,7 +1752,7 @@
       ],
       "totalVenta": 50,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1796481439788
     },
     {
@@ -1869,7 +1869,7 @@
       ],
       "totalVenta": 52,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1796481439787
     },
     {
@@ -2050,7 +2050,7 @@
       ],
       "totalVenta": 50,
       "granComisionCUP": 3000,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1796481439784
     },
     {
@@ -2124,7 +2124,7 @@
       ],
       "totalVenta": 48,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1796481439783
     },
     {
@@ -2679,7 +2679,7 @@
       ],
       "totalVenta": 30,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1796272906262
     },
     {
@@ -2966,7 +2966,7 @@
       ],
       "totalVenta": 30,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1796272584748
     },
     {
@@ -19782,6 +19782,13 @@
       "montoPagado": 3000,
       "estado": "PAGADA",
       "fechaPago": "2026-12-08T14:27:16.052Z"
+    },
+    "yany guinera__2026-W48": {
+      "gestorNombre": "Yany guinera",
+      "semana": "2026-W48",
+      "montoPagado": 21000,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-08T15:57:25.309Z"
     }
   }
 }
