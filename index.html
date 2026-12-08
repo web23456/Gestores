@@ -25052,12 +25052,33 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         return normalizarCadenaVale(it.producto);
       }).sort().join(' | ');
 
+      var candRawNorm = normalizarCadenaVale(candidato.rawTextoWhatsApp || '');
+
       for (var i = 0; i < appState.vales.length; i++) {
         var v = appState.vales[i];
         if (idExcluir && v.id === idExcluir) continue;
 
-        // REGLA: Coincidencia de vales solo aplica al MISMO DÍA (fechas distintas se aceptan)
-        if (candidato.fecha && v.fecha && candidato.fecha !== v.fecha) continue;
+        // CAPA 0 (BLINDAJE ABSOLUTO): Si el texto original de WhatsApp es idéntico, ES DUPLICADO
+        // aunque al vale guardado se le haya corregido la fecha, el precio o los productos.
+        var vRawNorm = normalizarCadenaVale(v.rawTextoWhatsApp || '');
+        if (candRawNorm && vRawNorm && candRawNorm.length >= 40) {
+          if (candRawNorm === vRawNorm || calcularSimilitudJaccard(candRawNorm, vRawNorm) >= 0.88) {
+            return {
+              coincidencia: 'TEXTO_ORIGINAL_IDENTICO',
+              porcentaje: 100,
+              motivo: 'El mensaje original de WhatsApp ya existe registrado en el folio ' + (v.folio || v.id) + ' (' + (v.fecha || '') + ').',
+              valeExistente: v
+            };
+          }
+        }
+
+        // Ventana de fechas: si las fechas difieren en más de 7 días, es una compra nueva distinta.
+        // Si están dentro de ±7 días (ej. fecha rectificada), SÍ se compara para evitar duplicados.
+        var mismaFechaExacta = Boolean(candidato.fecha && v.fecha && candidato.fecha === v.fecha);
+        if (candidato.fecha && v.fecha && !mismaFechaExacta) {
+          var diffDiasDup = Math.abs(Math.round((parseLocalDate(candidato.fecha) - parseLocalDate(v.fecha)) / 86400000));
+          if (diffDiasDup > 7) continue;
+        }
 
         var vFolio = (v.folio || '').trim().toUpperCase();
         var vGestor = normalizarCadenaVale(v.gestorNombre);
