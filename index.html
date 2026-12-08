@@ -21670,7 +21670,8 @@ function guardarEnCacheRobusto(omitirSyncBot) {
 
     function normalizarCadenaVale(str) {
       if (!str) return '';
-      return String(str)
+      var base = (typeof normalizarMathUnicode === 'function') ? normalizarMathUnicode(String(str)) : String(str);
+      return base
         .toLowerCase()
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
         .replace(/[^a-z0-9]/g, ' ')
@@ -23968,10 +23969,12 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         }
       }
 
-      // Filtrar líneas vacías o que sean solo combo/cobo
+      // Filtrar líneas vacías, solo combo/cobo o fragmentos sueltos de medidas/notas
       linesToProcess = linesToProcess.filter(function(l) {
-        const c = (l || '').replace(/^[\d\s\*\-\:]+/, '').trim().toLowerCase();
-        return c && !/^(?:c[oó]m?bo|cobo|combos)$/i.test(c);
+        const c = (l || '').replace(/^[\d\s\*\-\:\"\'\(\)]+/, '').trim().toLowerCase();
+        if (!c || c.length < 3) return false;
+        if (/^(?:c[oó]m?bo|cobo|combos|litros?|mha|mah|watts?|w|a\s+escoger\s+uno|escoger\s+uno|verde|rojo|roja|negro|negra|blanco|blanca|azul|gris)\)?$/i.test(c)) return false;
+        return true;
       });
 
       const items = [];
