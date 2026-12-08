@@ -25644,7 +25644,7 @@ function guardarEnCacheRobusto(omitirSyncBot) {
       }
 
       // Detalle exacto de CADA equipo vendido con su fecha exacta
-      var valesOrdenados = valesDelPeriodo.slice().sort(function(a, b) {
+      var valesOrdenados = valesGestor.slice().sort(function(a, b) {
         return String(a.fecha || '').localeCompare(String(b.fecha || ''));
       });
       var detalleEquiposTexto = '';
