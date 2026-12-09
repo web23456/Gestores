@@ -5046,7 +5046,7 @@
       ],
       "totalVenta": 38,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1795843707927
     },
     {
@@ -19667,6 +19667,13 @@
       "montoPagado": 1500,
       "estado": "PAGADA",
       "fechaPago": "2026-12-09T18:00:21.425Z"
+    },
+    "lisney daniela colas nelson__2026-W47": {
+      "gestorNombre": "Lisney Daniela Colas Nelson",
+      "semana": "2026-W47",
+      "montoPagado": 1500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-09T18:00:43.381Z"
     }
   }
 }
