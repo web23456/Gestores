@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796788885533,
+  "timestamp": 1796823299194,
   "gestores": [
     {
       "id": "G-1",
@@ -9539,7 +9539,7 @@
       ],
       "totalVenta": 39,
       "granComisionCUP": 3000,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1794803596294
     },
     {
@@ -9846,7 +9846,7 @@
       ],
       "totalVenta": 16,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1794803596291
     },
     {
@@ -11884,7 +11884,7 @@
       ],
       "totalVenta": 87,
       "granComisionCUP": 3000,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1794664591516,
       "updatedAt": 1794886138691
     },
@@ -19287,7 +19287,7 @@
       "createdAt": 1792294625637
     }
   ],
-  "semanaActiva": "2026-W49",
+  "semanaActiva": "2026-W45",
   "config": {
     "comisionPequeno": 1500,
     "comisionGrande": 2500,
@@ -19639,6 +19639,13 @@
       "montoPagado": 3000,
       "estado": "PAGADA",
       "fechaPago": "2026-12-08T17:19:08.991Z"
+    },
+    "yamilka gómez__2026-W45": {
+      "gestorNombre": "yamilka Gómez",
+      "semana": "2026-W45",
+      "montoPagado": 7500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-09T13:34:59.193Z"
     }
   }
 }
