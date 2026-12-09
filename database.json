@@ -3370,7 +3370,7 @@
       ],
       "totalVenta": 15,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1796272584747
     },
     {
@@ -19688,6 +19688,13 @@
       "montoPagado": 12000,
       "estado": "PAGADA",
       "fechaPago": "2026-12-09T18:01:49.407Z"
+    },
+    "eunice miranda__2026-W48": {
+      "gestorNombre": "Eunice Miranda",
+      "semana": "2026-W48",
+      "montoPagado": 1500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-09T18:02:27.604Z"
     }
   }
 }
