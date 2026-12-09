@@ -21485,6 +21485,32 @@
     let itemsValeEnEdicion = [];
 
     
+    // Sincronización PRIORITARIA INMEDIATA para Pagos Certificados (espera confirmación real de GitHub)
+    window.sincronizarPagoInmediatoAGitHub = async function(motivo) {
+      if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') return;
+      clearTimeout(_timerSyncBot);
+      var ind = document.getElementById('sync-status-indicator');
+      if (ind) { ind.textContent = '💳 Certificando pago en GitHub...'; ind.style.color = '#34d399'; }
+      try {
+        var res = await fetch('/api/sync-pago-inmediato', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            database: appState,
+            commitMessage: motivo || ('pago: certificación de pago inmediato (' + new Date().toLocaleString() + ')')
+          })
+        });
+        var data = await res.json();
+        if (data && data.githubConfirmed) {
+          if (ind) { ind.textContent = '✅ Pago Certificado en GitHub (' + new Date().toLocaleTimeString() + ')'; ind.style.color = '#4ade80'; }
+        } else if (data && data.pendingRetry) {
+          if (ind) { ind.textContent = '⚠️ Pago en disco (reintentando GitHub...)'; ind.style.color = '#fb923c'; }
+        }
+      } catch (e) {
+        if (ind) { ind.textContent = '⚠️ Pago en disco local'; ind.style.color = '#fb923c'; }
+      }
+    };
+
     // Sincronización automática silenciosa con el Bot LocalHost si está activo
     let _timerSyncBot = null;
     function notificarCambioAlBot() {
@@ -22741,8 +22767,9 @@ function guardarEnCacheRobusto(omitirSyncBot) {
       if (!v) return;
       v.estadoComision = (v.estadoComision === 'PAGADA') ? 'PENDIENTE' : 'PAGADA';
       v.updatedAt = Date.now();
-      guardarEnCacheRobusto();
+      guardarEnCacheRobusto(true);
       renderizarTodo();
+      window.sincronizarPagoInmediatoAGitHub('pago: estado ' + v.estadoComision + ' en vale ' + (v.folio || v.id) + ' (' + (v.gestorNombre || '') + ')');
     };
 
     window.toggleSubmenuVentas = function(gestorId) {
@@ -25978,9 +26005,10 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         fechaPago: new Date().toISOString()
       };
 
-      // 4. Persistir en almacenamiento y refrescar interfaz
-      guardarEnCacheRobusto();
+      // 4. Persistir en almacenamiento y SUBIR INMEDIATAMENTE A GITHUB (prioridad máxima)
+      guardarEnCacheRobusto(true);
       renderizarTodo();
+      window.sincronizarPagoInmediatoAGitHub('pago: Pagada y Certificada ' + gestorNombre + ' (' + semana + ' · ' + granTotal.toLocaleString('es-ES') + ' CUP)');
 
       cerrarModal('modal-hoja-firma-semana');
 
@@ -26449,8 +26477,9 @@ function guardarEnCacheRobusto(omitirSyncBot) {
       }
 
       cerrarModal('modal-constancia-pago');
-      guardarEnCacheRobusto();
+      guardarEnCacheRobusto(true);
       renderizarTodo();
+      window.sincronizarPagoInmediatoAGitHub('pago: constancia de pago actualizada (' + appState.semanaActiva + ')');
     };
 
     window.liquidarSemanaGestor = function(gestorNombre) {
