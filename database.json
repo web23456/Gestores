@@ -1717,7 +1717,7 @@
       ],
       "totalVenta": 38,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1796696186437
     },
     {
@@ -2531,7 +2531,7 @@
       ],
       "totalVenta": 113,
       "granComisionCUP": 6000,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1796481439782
     },
     {
@@ -3227,7 +3227,7 @@
       ],
       "totalVenta": 71.01,
       "granComisionCUP": 4500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1796272584748
     },
     {
@@ -19681,6 +19681,13 @@
       "montoPagado": 3000,
       "estado": "PAGADA",
       "fechaPago": "2026-12-09T18:01:07.050Z"
+    },
+    "karelia carralero reyes__2026-W48": {
+      "gestorNombre": "Karelia Carralero Reyes",
+      "semana": "2026-W48",
+      "montoPagado": 12000,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-09T18:01:49.407Z"
     }
   }
 }
