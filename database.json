@@ -5958,7 +5958,7 @@
       ],
       "totalVenta": 25,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1795496128069
     },
     {
@@ -6675,7 +6675,7 @@
       ],
       "totalVenta": 35,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1795408295685
     },
     {
@@ -8209,7 +8209,7 @@
       ],
       "totalVenta": 134,
       "granComisionCUP": 6000,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1794979007123
     },
     {
@@ -19653,6 +19653,13 @@
       "montoPagado": 4500,
       "estado": "PAGADA",
       "fechaPago": "2026-12-09T15:05:13.071Z"
+    },
+    "yany guinera__2026-W46": {
+      "gestorNombre": "Yany guinera",
+      "semana": "2026-W46",
+      "montoPagado": 9000,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-09T15:06:15.460Z"
     }
   }
 }
