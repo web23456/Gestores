@@ -13015,7 +13015,7 @@
       ],
       "totalVenta": 47,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1794277992137
     },
     {
@@ -19287,7 +19287,7 @@
       "createdAt": 1792294625637
     }
   ],
-  "semanaActiva": "2026-W47",
+  "semanaActiva": "2026-W44",
   "config": {
     "comisionPequeno": 1500,
     "comisionGrande": 2500,
@@ -19702,6 +19702,13 @@
       "montoPagado": 9000,
       "estado": "PAGADA",
       "fechaPago": "2026-12-10T21:20:24.164Z"
+    },
+    "sayly marrero__2026-W44": {
+      "gestorNombre": "Sayly Marrero",
+      "semana": "2026-W44",
+      "montoPagado": 1500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-10T21:22:12.665Z"
     }
   }
 }
