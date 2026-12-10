@@ -1659,7 +1659,7 @@
       ],
       "totalVenta": 60,
       "granComisionCUP": 3000,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1796696186440
     },
     {
@@ -19287,7 +19287,7 @@
       "createdAt": 1792294625637
     }
   ],
-  "semanaActiva": "2026-W45",
+  "semanaActiva": "2026-W48",
   "config": {
     "comisionPequeno": 1500,
     "comisionGrande": 2500,
@@ -19723,6 +19723,13 @@
       "montoPagado": 1500,
       "estado": "PAGADA",
       "fechaPago": "2026-12-10T22:19:02.456Z"
+    },
+    "dagoberto fernández__2026-W48": {
+      "gestorNombre": "Dagoberto Fernández",
+      "semana": "2026-W48",
+      "montoPagado": 3000,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-10T22:20:33.282Z"
     }
   }
 }
