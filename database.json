@@ -1436,7 +1436,7 @@
       ],
       "totalVenta": 15,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1796696186441
     },
     {
@@ -1494,7 +1494,7 @@
       ],
       "totalVenta": 15,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1796696186441,
       "updatedAt": 1796698397888
     },
@@ -1562,7 +1562,7 @@
       ],
       "totalVenta": 15,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1796696186441,
       "updatedAt": 1796698397888
     },
@@ -1621,7 +1621,7 @@
       ],
       "totalVenta": 24,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1796696186440
     },
     {
@@ -2367,7 +2367,7 @@
       ],
       "totalVenta": 52,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1796481439783
     },
     {
@@ -2835,7 +2835,7 @@
       ],
       "totalVenta": 52,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1796272906262
     },
     {
@@ -3180,7 +3180,7 @@
       ],
       "totalVenta": 15,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1796272584748
     },
     {
@@ -19730,6 +19730,13 @@
       "montoPagado": 3000,
       "estado": "PAGADA",
       "fechaPago": "2026-12-10T22:20:33.282Z"
+    },
+    "rosa beatriz machado__2026-W48": {
+      "gestorNombre": "Rosa Beatriz Machado",
+      "semana": "2026-W48",
+      "montoPagado": 10500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-11T20:31:26.547Z"
     }
   }
 }
