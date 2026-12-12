@@ -27061,6 +27061,43 @@ function guardarEnCacheRobusto(omitirSyncBot) {
       return null;
     }
 
+    async function descargarPagosLigerosConBypassCache() {
+      const ts = Date.now() + '_' + Math.random().toString(36).substr(2, 5);
+      const esLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+      const urls = esLocal
+        ? ['./pagos.json?t=' + ts, 'https://raw.githubusercontent.com/web23456/Gestores/main/pagos.json?t=' + ts]
+        : ['https://raw.githubusercontent.com/web23456/Gestores/main/pagos.json?t=' + ts, './pagos.json?t=' + ts];
+      for (let i = 0; i < urls.length; i++) {
+        try {
+          const r = await fetch(urls[i], { cache: 'no-store' });
+          if (r.ok) {
+            const d = await r.json();
+            if (d && Array.isArray(d.valesPagadosIds)) return d;
+          }
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    function aplicarPagosLigerosEnEstado(pagosData) {
+      if (!pagosData || !appState || !Array.isArray(appState.vales)) return false;
+      let cambio = false;
+      const setPagados = new Set(pagosData.valesPagadosIds || []);
+      appState.vales.forEach(function(v) {
+        if (setPagados.has(v.id) && v.estadoComision !== 'PAGADA') {
+          v.estadoComision = 'PAGADA';
+          cambio = true;
+        }
+      });
+      if (pagosData.constanciasPago && typeof pagosData.constanciasPago === 'object') {
+        appState.constanciasPago = Object.assign({}, appState.constanciasPago || {}, pagosData.constanciasPago);
+      }
+      if (pagosData.compensaciones && typeof pagosData.compensaciones === 'object') {
+        appState.compensaciones = Object.assign({}, appState.compensaciones || {}, pagosData.compensaciones);
+      }
+      return cambio;
+    }
+
     window.sincronizarDatosVivosRemotos = async function(mostrarAvisoExito) {
       if (_sincronizandoRemoto) return;
       // NUNCA sobreescribir un cambio local reciente (60s) ni mientras se está subiendo un pago
@@ -27079,10 +27116,17 @@ function guardarEnCacheRobusto(omitirSyncBot) {
           const totalValesRemotos = dbRemoto.vales ? dbRemoto.vales.length : 0;
           const totalValesLocales = appState.vales ? appState.vales.length : 0;
 
+          // Fusionar también pagos.json ligero (actualizaciones instantáneas de pagos)
+          const pagosRemotos = await descargarPagosLigerosConBypassCache();
+          const huboCambioPagos = pagosRemotos ? aplicarPagosLigerosEnEstado(pagosRemotos) : false;
+
           // Solo actualizar si el remoto es estrictamente más nuevo o no teníamos datos
-          if (dbRemotoTs > actualTs || totalValesLocales === 0) {
-            console.log('🔄 Nuevos datos vivos detectados (Remoto:', totalValesRemotos, 'vales | Local:', totalValesLocales, 'vales)');
-            appState = dbRemoto;
+          if (dbRemotoTs > actualTs || totalValesLocales === 0 || huboCambioPagos) {
+            if (dbRemotoTs > actualTs || totalValesLocales === 0) {
+              console.log('🔄 Nuevos datos vivos detectados (Remoto:', totalValesRemotos, 'vales | Local:', totalValesLocales, 'vales)');
+              appState = dbRemoto;
+              if (pagosRemotos) aplicarPagosLigerosEnEstado(pagosRemotos);
+            }
             window.appState = appState;
             guardarEnCacheRobusto(true);
             actualizarSelectorSemanas();
