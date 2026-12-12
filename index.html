@@ -21641,30 +21641,44 @@
     let itemsValeEnEdicion = [];
 
     
-    // Sincronización PRIORITARIA INMEDIATA para Pagos Certificados (espera confirmación real de GitHub)
-    window.sincronizarPagoInmediatoAGitHub = async function(motivo) {
+    // Sincronización PRIORITARIA INMEDIATA para Pagos Certificados (con coalescencia para ráfagas de 20+ pagos/min)
+    var _timerPagoInmediato = null;
+    var _pagoSyncEnCurso = false;
+    window.sincronizarPagoInmediatoAGitHub = function(motivo) {
+      // SIEMPRE actualizar timestamp local para impedir que el polling remoto sobreescriba este pago
+      appState.timestamp = Date.now();
+      _ultimoCambioLocalTs = appState.timestamp;
       if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') return;
       clearTimeout(_timerSyncBot);
+      clearTimeout(_timerPagoInmediato);
+
       var ind = document.getElementById('sync-status-indicator');
-      if (ind) { ind.textContent = '💳 Certificando pago en GitHub...'; ind.style.color = '#34d399'; }
-      try {
-        var res = await fetch('/api/sync-pago-inmediato', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            database: appState,
-            commitMessage: motivo || ('pago: certificación de pago inmediato (' + new Date().toLocaleString() + ')')
-          })
-        });
-        var data = await res.json();
-        if (data && data.githubConfirmed) {
-          if (ind) { ind.textContent = '✅ Pago Certificado en GitHub (' + new Date().toLocaleTimeString() + ')'; ind.style.color = '#4ade80'; }
-        } else if (data && data.pendingRetry) {
-          if (ind) { ind.textContent = '⚠️ Pago en disco (reintentando GitHub...)'; ind.style.color = '#fb923c'; }
+      if (ind) { ind.textContent = '💳 Guardando pago(s) en GitHub...'; ind.style.color = '#34d399'; }
+
+      // Espera 600ms para agrupar clics seguidos en ráfaga (ej. 20 pagos en 1 min) en el snapshot más reciente
+      _timerPagoInmediato = setTimeout(async function() {
+        _pagoSyncEnCurso = true;
+        try {
+          var res = await fetch('/api/sync-pago-inmediato', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              database: appState,
+              commitMessage: motivo || ('pago: certificación de pagos (' + new Date().toLocaleString() + ')')
+            })
+          });
+          var data = await res.json();
+          if (data && data.githubConfirmed) {
+            if (ind) { ind.textContent = '✅ Pago(s) Certificados en GitHub (' + new Date().toLocaleTimeString() + ')'; ind.style.color = '#4ade80'; }
+          } else if (data && data.pendingRetry) {
+            if (ind) { ind.textContent = '⚠️ Pago en disco (reintentando GitHub...)'; ind.style.color = '#fb923c'; }
+          }
+        } catch (e) {
+          if (ind) { ind.textContent = '⚠️ Pago en disco local'; ind.style.color = '#fb923c'; }
+        } finally {
+          _pagoSyncEnCurso = false;
         }
-      } catch (e) {
-        if (ind) { ind.textContent = '⚠️ Pago en disco local'; ind.style.color = '#fb923c'; }
-      }
+      }, 600);
     };
 
     // Sincronización automática silenciosa con el Bot LocalHost si está activo
@@ -27049,8 +27063,8 @@ function guardarEnCacheRobusto(omitirSyncBot) {
 
     window.sincronizarDatosVivosRemotos = async function(mostrarAvisoExito) {
       if (_sincronizandoRemoto) return;
-      // No sobreescribir un cambio local recién guardado mientras la cola sube a GitHub
-      if (!mostrarAvisoExito && _ultimoCambioLocalTs > 0 && (Date.now() - _ultimoCambioLocalTs) < 15000) {
+      // NUNCA sobreescribir un cambio local reciente (60s) ni mientras se está subiendo un pago
+      if (!mostrarAvisoExito && (_pagoSyncEnCurso || (_ultimoCambioLocalTs > 0 && (Date.now() - _ultimoCambioLocalTs) < 60000))) {
         return;
       }
       _sincronizandoRemoto = true;
