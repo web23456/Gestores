@@ -20368,7 +20368,7 @@
     </div>
 
     <!-- TARJETAS DE MÉTRICAS GLOBALES DE LA SEMANA -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
       <div class="bg-zinc-950/90 border border-yellow-500/20 rounded-2xl p-4 shadow-md">
         <div class="flex items-center justify-between text-yellow-300/70 mb-2">
           <span class="text-xs font-medium">Vales Esta Semana</span>
@@ -20403,6 +20403,15 @@
         </div>
         <div id="kpi-total-comisiones-cup" class="text-2xl font-black text-yellow-300 font-mono">0 CUP</div>
         <p id="kpi-total-comisiones-pendientes" class="text-[11px] text-rose-400 font-semibold mt-1">0 CUP pendientes</p>
+      </div>
+
+      <div class="bg-zinc-950/90 border border-emerald-500/25 rounded-2xl p-4 shadow-md col-span-2 md:col-span-1">
+        <div class="flex items-center justify-between text-emerald-300/80 mb-2">
+          <span class="text-xs font-medium">Gestores que Vendieron</span>
+          <i data-lucide="users" class="w-4 h-4 text-emerald-400"></i>
+        </div>
+        <div id="kpi-gestores-vendieron" class="text-2xl font-black text-emerald-400 font-mono">0</div>
+        <p id="kpi-gestores-vendieron-sub" class="text-[11px] text-emerald-400/60 mt-1">Con vales en este período</p>
       </div>
     </div>
 
@@ -22409,11 +22418,19 @@ function guardarEnCacheRobusto(omitirSyncBot) {
       let totalVentasCUP = 0;
       let totalComisionesCUP = 0;
       let totalComisionesPendientesCUP = 0;
+      const gestoresConVentasSet = new Set();
 
       for (let i = 0; i < valesSemana.length; i++) {
         const v = valesSemana[i];
         const cantEquipos = (v.items || []).reduce(function(acc, it) { return acc + (Number(it.cantidad) || 1); }, 0);
         totalEquipos += cantEquipos;
+
+        // Identificar gestor único que vendió en este período
+        if (v.gestorNombre) {
+          const matchG = encontrarGestorExistente(v.gestorNombre, v.gestorTelefono, appState.gestores);
+          const claveGestor = (matchG && matchG.gestor) ? (matchG.gestor.id || matchG.gestor.nombre.toLowerCase().trim()) : v.gestorNombre.toLowerCase().trim();
+          gestoresConVentasSet.add(claveGestor);
+        }
         
         // Los artículos son estrictamente en USD
         totalVentasUSD += Number(v.totalVenta) || 0;
@@ -22443,6 +22460,15 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         elPendientes.textContent = totalComisionesPendientesCUP > 0 
           ? '⚠️ ' + totalComisionesPendientesCUP.toLocaleString('es-ES') + ' CUP pendientes'
           : '✓ Todas las comisiones pagadas';
+      }
+
+      const elGestoresVendieron = document.getElementById('kpi-gestores-vendieron');
+      if (elGestoresVendieron) elGestoresVendieron.textContent = gestoresConVentasSet.size;
+
+      const elGestoresVendieronSub = document.getElementById('kpi-gestores-vendieron-sub');
+      if (elGestoresVendieronSub) {
+        const totalRegistrados = Array.isArray(appState.gestores) ? appState.gestores.length : 0;
+        elGestoresVendieronSub.textContent = 'De ' + totalRegistrados + ' gestores registrados';
       }
     }
 
