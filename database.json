@@ -3312,7 +3312,7 @@
       ],
       "totalVenta": 111.99,
       "granComisionCUP": 4500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1796272584747
     },
     {
@@ -19287,7 +19287,7 @@
       "createdAt": 1792294625637
     }
   ],
-  "semanaActiva": "2026-W47",
+  "semanaActiva": "2026-W48",
   "config": {
     "comisionPequeno": 1500,
     "comisionGrande": 2500,
@@ -19751,6 +19751,13 @@
       "montoPagado": 1500,
       "estado": "PAGADA",
       "fechaPago": "2026-12-12T20:21:02.990Z"
+    },
+    "jarumy vázquez ramírez__2026-W48": {
+      "gestorNombre": "Jarumy Vázquez Ramírez",
+      "semana": "2026-W48",
+      "montoPagado": 4500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-12T20:26:37.214Z"
     }
   }
 }
