@@ -1840,7 +1840,7 @@
       ],
       "totalVenta": 113,
       "granComisionCUP": 4500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1796696186436
     },
     {
@@ -19758,6 +19758,13 @@
       "montoPagado": 4500,
       "estado": "PAGADA",
       "fechaPago": "2026-12-12T20:26:37.214Z"
+    },
+    "aliuska frías__2026-W48": {
+      "gestorNombre": "Aliuska Frías",
+      "semana": "2026-W48",
+      "montoPagado": 4500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-12T20:55:46.050Z"
     }
   }
 }
