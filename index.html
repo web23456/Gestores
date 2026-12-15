@@ -26447,7 +26447,9 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         let precio = 0;
         const prodLower = cleanProd.toLowerCase();
 
-        if (tieneUnicoPrecioGlobal && totalEquiposDetectados > 0 && esCombo) {
+        if (tieneUnicoPrecioGlobal && totalEquiposDetectados > 1) {
+          // Si el gestor puso 1 solo precio global (ej: "80 USD" para 2 equipos) con o sin la palabra "combo",
+          // repartir el total equitativamente para que ningún equipo quede en $0 y la suma cuadre exacto
           precio = Number((individualPrices[0] / totalEquiposDetectados).toFixed(2));
         } else {
           // Paso 1: Buscar coincidencia de nombre en cada subPrecioLines individual
