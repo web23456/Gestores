@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797359944511,
+  "timestamp": 1797360866156,
   "gestores": [
     {
       "id": "G-1",
@@ -2593,14 +2593,10 @@
         }
       ],
       "totalVenta": 30,
-      "granComisionCUP": 1495,
-      "descuentoGestor": {
-        "monto": 5,
-        "motivo": "5 3466318 No",
-        "moneda": "CUP"
-      },
+      "granComisionCUP": 1500,
       "estadoComision": "PENDIENTE",
-      "createdAt": 1797135534297
+      "createdAt": 1797135534297,
+      "updatedAt": 1797360866156
     },
     {
       "id": "V-1797135534297-83cv2s",
