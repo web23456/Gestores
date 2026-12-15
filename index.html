@@ -25448,11 +25448,13 @@ function guardarEnCacheRobusto(omitirSyncBot) {
       if (!m) return null;
       var linea = m[1].trim();
       if (!linea || /^(no|ninguno|ninguna|nada|-|0|\s*)$/i.test(linea)) return null;
+      // Blindaje: ignorar teléfonos pegados (ej: "5 3466318 No"), fechas o líneas que terminan en "No"
+      if (/\bno\b\s*$/i.test(linea) || /(?:\+?53)?\s*5[\s\-]?\d{7}/.test(linea)) return null;
       if (/^\[?\d+[\/\.]\d+/i.test(linea) || /^arroyo\s+naranjo/i.test(linea) || /mensajer[ií]a\s+para/i.test(linea)) return null;
       var matchNum = linea.match(/(\d+(?:[\.,]\d+)?)/);
       if (!matchNum) return null;
       var monto = parseFloat(matchNum[1].replace(",", "."));
-      if (isNaN(monto) || monto <= 0) return null;
+      if (isNaN(monto) || monto < 50) return null;
       return { monto: monto, motivo: linea, moneda: "CUP" };
     }
 
