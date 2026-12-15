@@ -31,7 +31,7 @@
   <!-- AUTO-GUARDADO: Base de datos embebida en el propio archivo -->
   <script id="self-embedded-database">
     window.__EMBEDDED_GESTORES_DB__ = {
-  "timestamp": 1797308123424,
+  "timestamp": 1797358999706,
   "gestores": [
     {
       "id": "G-1",
@@ -1708,28 +1708,20 @@
       "rawTextoWhatsApp": "[11/12 1:15 p. m.] +53 5 4763168: 📝𝐅𝐚𝐜𝐭𝐮𝐫𝐚 𝐚 𝐥𝐥𝐞𝐧𝐚𝐫 𝐩𝐨𝐫 𝐥𝐨𝐬 𝐠𝐞𝐬𝐭𝐨𝐫𝐞𝐬 (𝐌𝐞𝐧𝐬𝐚𝐣𝐞𝐫í𝐚)\n\n🪀𝐅𝐞𝐜𝐡𝐚:11/12/26\n🪀𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 𝐂𝐥𝐢𝐞𝐧𝐭𝐞:eddy\n🪀𝐂𝐈:\n🪀𝐓𝐞𝐥é𝐟𝐨𝐧𝐨 𝐝𝐞𝐥 𝐂𝐥𝐢𝐞𝐧𝐭𝐞:53582820\n🪀𝐃𝐢𝐫𝐞𝐜𝐜𝐢ó𝐧 𝐝𝐞𝐥 𝐂𝐥𝐢𝐞𝐧𝐭𝐞:Calle 196 entre 59 y 65 La Lisa al fondo del hospital Frank País\n🪀𝐏𝐞𝐝𝐢𝐝𝐨:cocina de inducción (sartén +utensilios de madera)\n🪀𝐂𝐚𝐧𝐭𝐢𝐝𝐚𝐝:1\n🪀𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞𝐥 𝐚𝐫𝐭í𝐜𝐮𝐥𝐨:30 usd\n🪀𝐌é𝐭𝐨𝐝𝐨 𝐝𝐞 𝐩𝐚𝐠𝐨:usd\n🪀𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞 𝐥𝐚 𝐦𝐞𝐧𝐬𝐚𝐣𝐞𝐫í𝐚:2600 cup\n🪀𝐓𝐨𝐭𝐚𝐥 𝐚 𝐑𝐞𝐜𝐨𝐠𝐞𝐫:30 usd y 2600 cup\n🪀𝐃𝐢𝐧𝐞𝐫𝐨 𝐚 𝐝𝐞𝐯𝐨𝐥𝐯𝐞𝐫:no\n🪀𝐕𝐚𝐥𝐨𝐫 𝐝𝐞𝐥 𝐝ó𝐥𝐚𝐫:\n🪀𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 𝐠𝐞𝐬𝐭𝐨𝐫:Liz Mariam Baró Falcón \n🪀#𝐃𝐞 𝐭𝐞𝐥é𝐟𝐨𝐧𝐨 𝐝𝐞𝐥 𝐠𝐞𝐬𝐭𝐨𝐫:#54763168 \n🪀𝐃𝐞𝐬𝐜𝐨𝐧𝐭𝐚𝐫 𝐚𝐥 𝐠𝐞𝐬𝐭𝐨𝐫: 𝐍𝐨",
       "items": [
         {
-          "id": "it-wboffu43",
+          "id": "it-liz-554450",
           "producto": "cocina de inducción con sartén",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
           "precioVenta": 30,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
-        },
-        {
-          "id": "it-2d06pce7",
-          "producto": "dos utensilios de madera",
-          "cantidad": 1,
-          "tipoEquipo": "Pequeño",
-          "precioVenta": 0,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 1500
         }
       ],
       "totalVenta": 30,
-      "granComisionCUP": 3000,
+      "granComisionCUP": 1500,
       "estadoComision": "PENDIENTE",
-      "createdAt": 1797135534306
+      "createdAt": 1797135534306,
+      "updatedAt": 1797358999706
     },
     {
       "id": "V-1797135534306-8td8fs",
@@ -26405,18 +26397,25 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         }
       }
 
-      // Filtrar líneas vacías, solo combo/cobo o fragmentos sueltos de medidas/notas
+      // Filtrar líneas vacías, solo combo/cobo, accesorios/regalos gratis o fragmentos sueltos de medidas/notas
       linesToProcess = linesToProcess.filter(function(l) {
         const c = (l || '').replace(/^[\d\s\*\-\:\"\'\(\)]+/, '').trim().toLowerCase();
         if (!c || c.length < 3) return false;
-        if (/^(?:c[oó]m?bo|cobo|combos|litros?|mha|mah|watts?|w|a\s+escoger\s+uno|escoger\s+uno|verde|rojo|roja|negro|negra|blanco|blanca|azul|gris)\)?$/i.test(c)) return false;
+        if (/^(?:c[oó]m?bo|cobo|combos|litros?|mha|mah|watts?|w|a\s+escoger\s+uno|escoger\s+uno|verde|rojo|roja|negro|negra|blanco|blanca|azul|gris|la\s+tapa|tapa|dos\s+utensilios.*|utensilios.*|paletas?\s+(?:de\s+)?madera.*|cuchar[oó]n.*)\)?$/i.test(c)) return false;
         return true;
       });
+
+      // REGLA DE ORO ANTI-COMISIONES INFLADAS:
+      // Si el campo "Cantidad" dice explícitamente "1" (un solo artículo) Y solo hay 1 precio (y no es un combo multi-equipo),
+      // NUNCA dividir en 2 productos (evita que "cocina con sartén y dos utensilios" cobre 2 comisiones).
+      const esCombo = /c[oó]m?bo/i.test(raw);
+      if (cantidadesRespectivas.length === 1 && cantidadesRespectivas[0] === 1 && individualPrices.length <= 1 && linesToProcess.length > 1 && !esCombo) {
+        linesToProcess = [linesToProcess.join(' + ')];
+      }
 
       const items = [];
       const correccionesParser = [];
       const totalEquiposDetectados = linesToProcess.length;
-      const esCombo = /c[oó]m?bo/i.test(raw);
       const tieneUnicoPrecioGlobal = (individualPrices.length === 1 && (totalEquiposDetectados > 1 || esCombo));
 
       for (let lIdx = 0; lIdx < linesToProcess.length; lIdx++) {
