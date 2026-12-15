@@ -1,6 +1,9 @@
 {
-  "timestamp": 1797114385072,
+  "timestamp": 1797368509216,
   "valesPagadosIds": [
+    "V-1797308123422-7wgl30",
+    "V-1797135534296-7u0jvc",
+    "V-1796788885532-fcq2j4",
     "V-1796696186442-4tah0d",
     "V-1796696186441-53ypnu",
     "V-1796696186441-yhkj6a",
@@ -680,6 +683,13 @@
       "montoPagado": 1500,
       "estado": "PAGADA",
       "fechaPago": "2026-12-12T21:00:44.944Z"
+    },
+    "rosa beatriz machado__2026-W49": {
+      "gestorNombre": "Rosa Beatriz Machado",
+      "semana": "2026-W49",
+      "montoPagado": 12000,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-15T21:01:45.531Z"
     }
   },
   "compensaciones": {}
