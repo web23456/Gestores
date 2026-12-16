@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797433496617,
+  "timestamp": 1797433567846,
   "valesPagadosIds": [
     "V-1797308123422-7wgl30",
     "V-1797135534296-7u0jvc",
@@ -123,11 +123,15 @@
     "V-1794803596288-qe3dn4",
     "V-1794675515163-hdfioy",
     "V-1794675515162-koppb5",
+    "V-1794675515162-o4qesa",
     "V-1794675515162-2akad7",
     "V-1794675515162-we71zb",
     "V-1794675515162-ou59dc",
+    "V-1794675515162-62hl5c",
     "V-1794675515162-joy1rk",
     "V-1794675515162-dklpmx",
+    "V-1794675515162-fj3jza",
+    "V-1794675515162-1w2uig",
     "V-1794675515162-rha7p5",
     "V-1794675515162-6paopr",
     "V-1794675515161-7bdmj4",
@@ -739,6 +743,13 @@
       "montoPagado": 7500,
       "estado": "PAGADA",
       "fechaPago": "2026-12-16T15:04:55.049Z"
+    },
+    "yuliet moreno rodríguez__2026-W45": {
+      "gestorNombre": "Yuliet Moreno Rodríguez",
+      "semana": "2026-W45",
+      "montoPagado": 6000,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-16T15:06:04.959Z"
     }
   },
   "compensaciones": {}
