@@ -1,7 +1,8 @@
 {
-  "timestamp": 1797433651197,
+  "timestamp": 1797433873484,
   "valesPagadosIds": [
     "V-1797308123422-7wgl30",
+    "V-1797135534299-ao39u8",
     "V-1797135534296-7u0jvc",
     "V-1796788885532-fcq2j4",
     "V-1796696186442-4tah0d",
@@ -760,6 +761,13 @@
       "montoPagado": 6000,
       "estado": "PAGADA",
       "fechaPago": "2026-12-16T15:07:29.097Z"
+    },
+    "yuliet moreno rodríguez__2026-W49": {
+      "gestorNombre": "Yuliet Moreno Rodríguez",
+      "semana": "2026-W49",
+      "montoPagado": 10500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-16T15:11:10.923Z"
     }
   },
   "compensaciones": {}
