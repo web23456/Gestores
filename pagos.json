@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797434098799,
+  "timestamp": 1797447175639,
   "valesPagadosIds": [
     "V-1797308123422-7wgl30",
     "V-1797135534299-ao39u8",
@@ -18,6 +18,7 @@
     "V-1796481439788-9j49m2",
     "V-1796481439786-qeo86x",
     "V-1796481439784-fetacs",
+    "V-1796481439783-abb2b5",
     "V-1796481439783-3vgaah",
     "V-1796481439783-x7gp6c",
     "V-1796481439783-lpdn9a",
@@ -778,6 +779,13 @@
       "montoPagado": 13500,
       "estado": "PAGADA",
       "fechaPago": "2026-12-16T15:14:56.888Z"
+    },
+    "la titi__2026-W48": {
+      "gestorNombre": "la titi",
+      "semana": "2026-W48",
+      "montoPagado": 2500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-16T18:52:53.386Z"
     }
   },
   "compensaciones": {}
