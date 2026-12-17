@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797447186992,
+  "timestamp": 1797545477723,
   "valesPagadosIds": [
     "V-1797308123422-7wgl30",
     "V-1797135534299-ao39u8",
@@ -52,6 +52,7 @@
     "V-1796039791176-i2haiv",
     "V-1796039791175-386oyi",
     "V-1796039791175-sena5r",
+    "V-1795843707928-avxn7k",
     "V-1795843707927-e1zl6p",
     "V-1795843707927-y86dwi",
     "V-1795843707927-jk43kd",
@@ -795,6 +796,13 @@
       "montoPagado": 6000,
       "estado": "PAGADA",
       "fechaPago": "2026-12-16T18:53:05.018Z"
+    },
+    "maylenis__2026-W47": {
+      "gestorNombre": "maylenis",
+      "semana": "2026-W47",
+      "montoPagado": 4500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-17T22:11:15.295Z"
     }
   },
   "compensaciones": {}
