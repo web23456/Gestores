@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797712312996,
+  "timestamp": 1797735186597,
   "gestores": [
     {
       "id": "G-1",
@@ -1737,18 +1737,28 @@
       "items": [
         {
           "id": "it-celrvlef",
-          "producto": "cafetera eléctrica + 1 ornilla infrarrojas",
+          "producto": "cafetera eléctrica +",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
           "precioVenta": 35,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
+        },
+        {
+          "id": "it-00o0du7ly",
+          "producto": "1 ornilla infrarrojas",
+          "cantidad": 1,
+          "tipoEquipo": "Pequeño",
+          "precioVenta": 25,
+          "comisionUnitCUP": 1500,
+          "comisionTotalCUP": 1500
         }
       ],
-      "totalVenta": 35,
-      "granComisionCUP": 1500,
+      "totalVenta": 60,
+      "granComisionCUP": 3000,
       "estadoComision": "PENDIENTE",
-      "createdAt": 1797711944828
+      "createdAt": 1797711944828,
+      "updatedAt": 1797735186596
     },
     {
       "id": "V-1797711944828-habu6q",
