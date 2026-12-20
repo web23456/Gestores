@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797799883319,
+  "timestamp": 1797801718724,
   "valesPagadosIds": [
     "V-1797308123422-7wgl30",
     "V-1797135534299-ao39u8",
@@ -190,12 +190,14 @@
     "V-1793644983387-94lbnl",
     "V-1793644983387-db1w2s",
     "V-1793644983375-e2s21h",
+    "V-1793644983375-488216",
     "V-1793644784770-af3dty",
     "V-1793644784770-p50jlt",
     "V-1793644784748-2f4kno",
     "V-1793644784748-1swgdz",
     "V-1793644784738-sff16f",
     "V-1793644784737-8lqtdw",
+    "V-1793644784737-gr8vyb",
     "V-1793644784724-f18p73",
     "V-1793644784723-gnyfcv",
     "V-1793644784723-frz24s",
@@ -830,6 +832,13 @@
       "montoPagado": 13500,
       "estado": "PAGADA",
       "fechaPago": "2026-12-20T20:51:19.999Z"
+    },
+    "liz mariam baró falcón__2026-W43": {
+      "gestorNombre": "Liz Mariam Baró Falcón",
+      "semana": "2026-W43",
+      "montoPagado": 3000,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-20T20:52:55.402Z"
     }
   },
   "compensaciones": {}
