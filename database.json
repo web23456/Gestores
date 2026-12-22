@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797918595190,
+  "timestamp": 1797918804086,
   "gestores": [
     {
       "id": "G-1",
@@ -3543,38 +3543,38 @@
       "rawTextoWhatsApp": "[16/12 9:06 a. m.] +53 5 4833699: 📝𝐅𝐚𝐜𝐭𝐮𝐫𝐚 𝐚 𝐥𝐥𝐞𝐧𝐚𝐫 𝐩𝐨𝐫 𝐥𝐨𝐬 𝐜𝐨𝐦𝐞𝐫𝐜𝐢𝐚𝐥𝐞𝐬 (𝐑𝐄𝐂𝐎𝐆𝐄𝐑 𝐄𝐍 𝐄𝐋 𝐋𝐎𝐂𝐀𝐋)\n\n🏪𝐅𝐞𝐜𝐡𝐚:\n16/12/26\n🏪𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 𝐂𝐥𝐢𝐞𝐧𝐭𝐞:\nYessenia Vidal \n🏪#𝐃𝐞 𝐭𝐞𝐥é𝐟𝐨𝐧𝐨 𝐝𝐞𝐥 𝐂𝐥𝐢𝐞𝐧𝐭𝐞:\n56580986\n🏪𝐏𝐞𝐝𝐢𝐝𝐨: \nCombo triple cocina:\n- Olla reina Estelectric 7L\n- Arrocera Estelectric 1.8L\n- Cocina Infrarrojo Garuda 3500w\n🏪𝐂𝐚𝐧𝐭𝐢𝐝𝐚𝐝: \n3\n🏪𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞𝐥 𝐚𝐫𝐭í𝐜𝐮𝐥𝐨:\n113 USD\n🏪𝐌é𝐭𝐨𝐝𝐨 𝐝𝐞 𝐩𝐚𝐠𝐨:\nUSD\n🏪𝐓𝐨𝐭𝐚𝐥 𝐚 𝐑𝐞𝐜𝐨𝐠𝐞𝐫:\n120 USD,  dar 7 usd de cambio.\n🏪𝐕𝐚𝐥𝐨𝐫 𝐝𝐞𝐥 𝐝ó𝐥𝐚𝐫:\n🏪𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 𝐜𝐨𝐦𝐞𝐫𝐜𝐢𝐚𝐥: \nDagoberto Fernández \n🏪#𝐃𝐞 𝐭𝐞𝐥é𝐟𝐨𝐧𝐨 𝐝𝐞𝐥 𝐜𝐨𝐦𝐞𝐫𝐜𝐢𝐚𝐥:\n54833699",
       "items": [
         {
-          "id": "it-gmuwwjf4",
-          "producto": "Olla Reina Estelectri",
+          "id": "it-dago-1",
+          "producto": "Olla reina Estelectric 7L",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
-          "precioVenta": 37.67,
+          "precioVenta": 50,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
         },
         {
-          "id": "it-2mniap09",
-          "producto": "Arrocera estelectric gris 🩶",
+          "id": "it-dago-2",
+          "producto": "Arrocera Estelectric 1.8L",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
-          "precioVenta": 37.67,
+          "precioVenta": 28,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
         },
         {
-          "id": "it-atr3ou9h",
-          "producto": "cocina infrarroja Garuda 3500 w",
+          "id": "it-dago-3",
+          "producto": "Cocina Infrarrojo Garuda 3500w",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
-          "precioVenta": 37.67,
+          "precioVenta": 35,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
         }
       ],
-      "totalVenta": 113.01,
+      "totalVenta": 113,
       "granComisionCUP": 4500,
       "estadoComision": "PENDIENTE",
       "createdAt": 1797711944827,
-      "updatedAt": 1797917852363
+      "updatedAt": 1797918804086
     },
     {
       "id": "V-1797711944827-54qfuy",
