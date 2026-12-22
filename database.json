@@ -1,5 +1,5 @@
 {
-  "timestamp": 1797917852364,
+  "timestamp": 1797918595190,
   "gestores": [
     {
       "id": "G-1",
@@ -1600,27 +1600,19 @@
         },
         {
           "id": "it-0k1ctjoh",
-          "producto": "juego de sartenes",
+          "producto": "juego de sartenes con calderito con tapa",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
           "precioVenta": 25,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
-        },
-        {
-          "id": "it-ijjkvmtz",
-          "producto": "calderito con tapa.",
-          "cantidad": 1,
-          "tipoEquipo": "Pequeño",
-          "precioVenta": 0,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 1500
         }
       ],
       "totalVenta": 50,
-      "granComisionCUP": 4500,
+      "granComisionCUP": 3000,
       "estadoComision": "PENDIENTE",
-      "createdAt": 1797916529174
+      "createdAt": 1797916529174,
+      "updatedAt": 1797918595189
     },
     {
       "id": "V-1797916529174-y3fade",
@@ -3866,7 +3858,7 @@
       "items": [
         {
           "id": "it-ihb4elqg",
-          "producto": "sartén electrónico róllal 20x20",
+          "producto": "sartén eléctrico royal 20x20",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
           "precioVenta": 32,
@@ -3875,7 +3867,7 @@
         },
         {
           "id": "it-e0qsb2iu",
-          "producto": "Power bank  20 000 mah",
+          "producto": "Power bank 20 000 mah",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
           "precioVenta": 23,
@@ -3884,19 +3876,10 @@
         },
         {
           "id": "it-cs0vccfe",
-          "producto": "licuadora",
+          "producto": "licuadora con trituradora",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
           "precioVenta": 25,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 1500
-        },
-        {
-          "id": "it-5xo6v5ty",
-          "producto": "trituradora",
-          "cantidad": 1,
-          "tipoEquipo": "Pequeño",
-          "precioVenta": 37,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
         },
@@ -3905,7 +3888,7 @@
           "producto": "ventilador recargable F6",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
-          "precioVenta": 38,
+          "precioVenta": 37,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
         },
@@ -3914,20 +3897,21 @@
           "producto": "sartén eléctrico para ecoflow verde de 1.8l",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
-          "precioVenta": 0,
+          "precioVenta": 38,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
         }
       ],
       "totalVenta": 155,
-      "granComisionCUP": 8500,
+      "granComisionCUP": 7000,
       "descuentoGestor": {
         "monto": 500,
         "motivo": "500",
         "moneda": "CUP"
       },
       "estadoComision": "PENDIENTE",
-      "createdAt": 1797711944826
+      "createdAt": 1797711944826,
+      "updatedAt": 1797918595190
     },
     {
       "id": "V-1797711944826-7up59k",
