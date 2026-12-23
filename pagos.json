@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798054753561,
+  "timestamp": 1798054769750,
   "valesPagadosIds": [
     "V-1797916529177-oqqkxb",
     "V-1797916529175-cxzo0b",
@@ -14,7 +14,9 @@
     "V-1797711944826-gd09ei",
     "V-1797308123422-plc4mu",
     "V-1797308123422-7wgl30",
+    "V-1797308123420-ave9i2",
     "V-1797135534306-58orcz",
+    "V-1797135534305-w4f7la",
     "V-1797135534305-z2gm9l",
     "V-1797135534299-ao39u8",
     "V-1797135534299-1p3d6u",
@@ -882,6 +884,13 @@
       "montoPagado": 3000,
       "estado": "PAGADA",
       "fechaPago": "2026-12-23T19:39:11.229Z"
+    },
+    "lisandra marcos villar__2026-W49": {
+      "gestorNombre": "Lisandra Marcos Villar",
+      "semana": "2026-W49",
+      "montoPagado": 7500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-23T19:39:27.314Z"
     }
   },
   "compensaciones": {}
