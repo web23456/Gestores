@@ -1,9 +1,13 @@
 {
-  "timestamp": 1797962585233,
+  "timestamp": 1798053737798,
   "valesPagadosIds": [
     "V-1797916529177-oqqkxb",
+    "V-1797711944835-nmrjdb",
+    "V-1797711944835-x0ylxp",
     "V-1797711944834-2g6mpl",
+    "V-1797711944832-p8awd5",
     "V-1797711944831-dcgpos",
+    "V-1797711944828-habu6q",
     "V-1797711944827-d9mtxv",
     "V-1797711944826-gd09ei",
     "V-1797308123422-plc4mu",
@@ -862,6 +866,13 @@
       "montoPagado": 12000,
       "estado": "PAGADA",
       "fechaPago": "2026-12-22T18:02:59.274Z"
+    },
+    "eliany ramirez__2026-W50": {
+      "gestorNombre": "Eliany Ramirez",
+      "semana": "2026-W50",
+      "montoPagado": 13500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-23T19:22:15.409Z"
     }
   },
   "compensaciones": {}
