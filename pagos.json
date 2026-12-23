@@ -1,8 +1,9 @@
 {
-  "timestamp": 1798054814345,
+  "timestamp": 1798057546330,
   "valesPagadosIds": [
     "V-1797916529177-oqqkxb",
     "V-1797916529175-cxzo0b",
+    "V-1797916529174-tfwrf7",
     "V-1797711944835-nmrjdb",
     "V-1797711944835-x0ylxp",
     "V-1797711944834-2g6mpl",
@@ -12,6 +13,7 @@
     "V-1797711944827-d9mtxv",
     "V-1797711944827-54qfuy",
     "V-1797711944826-gd09ei",
+    "V-1797711944826-7256ee",
     "V-1797308123422-plc4mu",
     "V-1797308123422-7wgl30",
     "V-1797308123420-ave9i2",
@@ -916,6 +918,13 @@
       "montoPagado": 1500,
       "estado": "PAGADA",
       "fechaPago": "2026-12-23T19:40:12.237Z"
+    },
+    "leydys santos__2026-W50": {
+      "gestorNombre": "Leydys Santos",
+      "semana": "2026-W50",
+      "montoPagado": 4500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-23T20:25:43.639Z"
     }
   },
   "compensaciones": {}
