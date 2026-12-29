@@ -34265,7 +34265,7 @@ function guardarEnCacheRobusto(omitirSyncBot) {
       linesToProcess = linesToProcess.filter(function(l) {
         const c = (l || '').replace(/^[\d\s\*\-\:\"\'\(\)]+/, '').trim().toLowerCase();
         if (!c || c.length < 3) return false;
-        if (/^(?:c[oó]m?bo|cobo|combos|litros?|mha|mah|watts?|w|a\s+escoger\s+uno|escoger\s+uno|verde|rojo|roja|negro|negra|blanco|blanca|azul|gris|la\s+tapa|tapa|dos\s+utensilios.*|utensilios.*|paletas?\s+(?:de\s+)?madera.*|cuchar[oó]n.*)\)?$/i.test(c)) return false;
+        if (/^(?:c[oó]m?bo|cobo|combos|calderitos?.*|litros?|mha|mah|watts?|w|a\s+escoger\s+uno|escoger\s+uno|verde|rojo|roja|negro|negra|blanco|blanca|azul|gris|la\s+tapa|tapa|dos\s+utensilios.*|utensilios.*|paletas?\s+(?:de\s+)?madera.*|cuchar[oó]n.*)\)?$/i.test(c)) return false;
         return true;
       });
 
