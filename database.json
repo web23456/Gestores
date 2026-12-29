@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798554597552,
+  "timestamp": 1798555752730,
   "gestores": [
     {
       "id": "G-1",
@@ -1458,35 +1458,17 @@
       "rawTextoWhatsApp": "[23/12 12:11 p. m.] +53 5 3466318: 📝𝐅𝐚𝐜𝐭𝐮𝐫𝐚 𝐚 𝐥𝐥𝐞𝐧𝐚𝐫 𝐩𝐨𝐫 𝐥𝐨𝐬 𝐠𝐞𝐬𝐭𝐨𝐫𝐞𝐬 (𝐌𝐞𝐧𝐬𝐚𝐣𝐞𝐫í𝐚)\n\n🪀𝐅𝐞𝐜𝐡𝐚:23 de diciembre \n🪀𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 𝐂𝐥𝐢𝐞𝐧𝐭𝐞: yadira\n🪀𝐂𝐈:\n🪀𝐓𝐞𝐥é𝐟𝐨𝐧𝐨 𝐝𝐞𝐥 𝐂𝐥𝐢𝐞𝐧𝐭𝐞: 55251565\n🪀𝐃𝐢𝐫𝐞𝐜𝐜𝐢ó𝐧 𝐝𝐞𝐥 𝐂𝐥𝐢𝐞𝐧𝐭𝐞:Calle 45 entre 268 y 274 número 26822 interior\n🪀𝐏𝐞𝐝𝐢𝐝𝐨\nOlla reina Estelectric \nArrocera negra\nFreidora de aire\n🪀𝐂𝐚𝐧𝐭𝐢𝐝𝐚𝐝: 1.1 .1\n🪀𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞𝐥 𝐚𝐫𝐭í𝐜𝐮𝐥𝐨: 50. 28.48\n🪀𝐌é𝐭𝐨𝐝𝐨 𝐝𝐞 𝐩𝐚𝐠𝐨:cup\n🪀𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞 𝐥𝐚 𝐦𝐞𝐧𝐬𝐚𝐣𝐞𝐫í𝐚: 2500\n🪀𝐓𝐨𝐭𝐚𝐥 𝐚 𝐑𝐞𝐜𝐨𝐠𝐞𝐫: 125 980\n🪀𝐃𝐢𝐧𝐞𝐫𝐨 𝐚 𝐝𝐞𝐯𝐨𝐥𝐯𝐞𝐫:0\n🪀𝐕𝐚𝐥𝐨𝐫 𝐝𝐞𝐥 𝐝ó𝐥𝐚𝐫:980\n🪀𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 𝐠𝐞𝐬𝐭𝐨𝐫: yany hdez\n🪀#𝐃𝐞 𝐭𝐞𝐥é𝐟𝐨𝐧𝐨 𝐝𝐞𝐥 𝐠𝐞𝐬𝐭𝐨𝐫:5 3466318 \n🪀𝐃𝐞𝐬𝐜𝐨𝐧𝐭𝐚𝐫 𝐚𝐥 𝐠𝐞𝐬𝐭𝐨𝐫: 𝐍𝐨",
       "items": [
         {
-          "id": "it-yadira-1",
-          "producto": "Olla reina Estelectric",
-          "cantidad": 1,
+          "id": "it-ehls3ypco",
+          "producto": "Olla Reina Houslux",
           "tipoEquipo": "Pequeño",
-          "precioVenta": 50,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 1500
-        },
-        {
-          "id": "it-yadira-2",
-          "producto": "Arrocera negra",
           "cantidad": 1,
-          "tipoEquipo": "Pequeño",
-          "precioVenta": 28,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 1500
-        },
-        {
-          "id": "it-yadira-3",
-          "producto": "Freidora de aire",
-          "cantidad": 1,
-          "tipoEquipo": "Pequeño",
-          "precioVenta": 48,
+          "precioVenta": 47,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
         }
       ],
-      "totalVenta": 126,
-      "granComisionCUP": 4500,
+      "totalVenta": 47,
+      "granComisionCUP": 1500,
       "estadoComision": "PENDIENTE",
       "createdAt": 1798516662923
     },
@@ -1880,7 +1862,7 @@
       ],
       "totalVenta": 113.01,
       "granComisionCUP": 4500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1798516662916
     },
     {
@@ -6397,15 +6379,6 @@
       "rawTextoWhatsApp": "[18/12 10:35 a. m.] +53 5 3475847: 📝*𝐅𝐚𝐜𝐭𝐮𝐫𝐚 𝐚 𝐥𝐥𝐞𝐧𝐚𝐫 𝐩𝐨𝐫 𝐥𝐨𝐬 comercial* *(RECOGER EN EL LOCAL)*\n🩵 *𝐅𝐞𝐜𝐡𝐚*: 18/12/2026\n🩵 *Nombre del Cliente*: Julita\n🩵 *#De teléfono del Cliente*: 53507838\n🩵 *𝐏𝐞𝐝𝐢𝐝𝐨*: combo cocina infrarroja +juego sartenes \n🩵 *𝐂𝐚𝐧𝐭𝐢𝐝𝐚𝐝*: 2 artículos \n🩵 *𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞𝐥 𝐚𝐫𝐭í𝐜𝐮𝐥𝐨*: $60 ( combo)\n🩵 *𝐌é𝐭𝐨𝐝𝐨 𝐝𝐞 𝐩𝐚𝐠𝐨*: USD efectivo \n🩵 *𝐓𝐨𝐭𝐚𝐥 𝐚 𝐑𝐞𝐜𝐨𝐣𝐞𝐫*: \n🩵 *𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 comercial*:Adriana Hernández \n🩵 *# De teléfono del comercial: 53475847\n\nLa direcciones Georgia 101 entre constitución y coliseo la palma arroyó naranjo\n\nEn el semaforo de la palma cojes la calzada porvenir y subes 2 cuadras hasta llegar a la tienda que hace esquina y dobla mano derecha (en dirección a mantilla) y subes dos cuadras para arriba al frente de un platanar casa en alto",
       "items": [
         {
-          "id": "it-qypgfhaa",
-          "producto": "cocina infrarroja",
-          "cantidad": 1,
-          "tipoEquipo": "Pequeño",
-          "precioVenta": 30,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 1500
-        },
-        {
           "id": "it-mz9chios",
           "producto": "Juegos sartenes",
           "cantidad": 1,
@@ -6415,11 +6388,11 @@
           "comisionTotalCUP": 1500
         }
       ],
-      "totalVenta": 60,
-      "granComisionCUP": 3000,
-      "estadoComision": "PENDIENTE",
+      "totalVenta": 30,
+      "granComisionCUP": 1500,
+      "estadoComision": "PAGADA",
       "createdAt": 1797711944835,
-      "updatedAt": 1797712312995
+      "updatedAt": 1798555752730
     },
     {
       "id": "V-1797711944835-n6jwlf",
@@ -9404,7 +9377,7 @@
       ],
       "totalVenta": 24,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1797135534305
     },
     {
@@ -12992,7 +12965,7 @@
       ],
       "totalVenta": 80,
       "granComisionCUP": 3000,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1796272584749,
       "updatedAt": 1796274120802
     },
@@ -29158,7 +29131,7 @@
       "createdAt": 1792294625637
     }
   ],
-  "semanaActiva": "2026-W51",
+  "semanaActiva": "2026-W50",
   "config": {
     "comisionPequeno": 1500,
     "comisionGrande": 2500,
@@ -29895,6 +29868,27 @@
       "montoPagado": 7500,
       "estado": "PAGADA",
       "fechaPago": "2026-12-29T14:28:37.053Z"
+    },
+    "adriana hernández__2026-W48": {
+      "gestorNombre": "Adriana Hernández",
+      "semana": "2026-W48",
+      "montoPagado": 3000,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-29T14:47:19.517Z"
+    },
+    "adriana hernández__2026-W49": {
+      "gestorNombre": "Adriana Hernández",
+      "semana": "2026-W49",
+      "montoPagado": 1500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-29T14:47:54.408Z"
+    },
+    "adriana hernández__2026-W50": {
+      "gestorNombre": "Adriana Hernández",
+      "semana": "2026-W50",
+      "montoPagado": 7500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-29T14:48:37.868Z"
     }
   }
 }
