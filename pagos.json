@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798568580333,
+  "timestamp": 1798568613434,
   "valesPagadosIds": [
     "V-1798516662916-0p5jqr",
     "V-1798515291927-z2bee5",
@@ -13,10 +13,12 @@
     "V-1797916529175-cxzo0b",
     "V-1797916529175-q2husl",
     "V-1797916529174-tfwrf7",
+    "V-1797916529172-kjxxev",
     "V-1797711944835-nmrjdb",
     "V-1797711944835-634dt9",
     "V-1797711944835-bkhzxp",
     "V-1797711944835-n6jwlf",
+    "V-1797711944835-olfds5",
     "V-1797711944835-x0ylxp",
     "V-1797711944834-2g6mpl",
     "V-1797711944834-5vissm",
@@ -1056,6 +1058,13 @@
       "montoPagado": 1500,
       "estado": "PAGADA",
       "fechaPago": "2026-12-29T18:22:58.013Z"
+    },
+    "jarumy vázquez ramírez__2026-W50": {
+      "gestorNombre": "Jarumy Vázquez Ramírez",
+      "semana": "2026-W50",
+      "montoPagado": 6000,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-29T18:23:30.796Z"
     }
   },
   "compensaciones": {}
