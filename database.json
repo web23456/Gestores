@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798552565536,
+  "timestamp": 1798553713656,
   "gestores": [
     {
       "id": "G-1",
@@ -2380,10 +2380,19 @@
       "items": [
         {
           "id": "it-bc5sa18p",
-          "producto": "juego de sartenes y calderito con tapa",
+          "producto": "juego de sartenes",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
           "precioVenta": 25,
+          "comisionUnitCUP": 1500,
+          "comisionTotalCUP": 1500
+        },
+        {
+          "id": "it-c3k4sl0s",
+          "producto": "calderito con tapa",
+          "cantidad": 1,
+          "tipoEquipo": "Pequeño",
+          "precioVenta": 28,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
         },
@@ -2397,10 +2406,11 @@
           "comisionTotalCUP": 1500
         }
       ],
-      "totalVenta": 53,
-      "granComisionCUP": 3000,
+      "totalVenta": 81,
+      "granComisionCUP": 4500,
       "estadoComision": "PENDIENTE",
-      "createdAt": 1798515291934
+      "createdAt": 1798515291934,
+      "updatedAt": 1798553713654
     },
     {
       "id": "V-1798515291934-i3jt25",
@@ -29128,7 +29138,7 @@
       "createdAt": 1792294625637
     }
   ],
-  "semanaActiva": "2026-W50",
+  "semanaActiva": "2026-W51",
   "config": {
     "comisionPequeno": 1500,
     "comisionGrande": 2500,
