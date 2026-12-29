@@ -31,7 +31,7 @@
   <!-- AUTO-GUARDADO: Base de datos embebida en el propio archivo -->
   <script id="self-embedded-database">
     window.__EMBEDDED_GESTORES_DB__ = {
-  "timestamp": 1798552426052,
+  "timestamp": 1798552565536,
   "gestores": [
     {
       "id": "G-1",
@@ -2412,19 +2412,10 @@
       "items": [
         {
           "id": "it-bc5sa18p",
-          "producto": "juego de sartenes",
+          "producto": "juego de sartenes y calderito con tapa",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
           "precioVenta": 25,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 1500
-        },
-        {
-          "id": "it-c3k4sl0s",
-          "producto": "calderito con tapa",
-          "cantidad": 1,
-          "tipoEquipo": "Pequeño",
-          "precioVenta": 28,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
         },
@@ -2438,8 +2429,8 @@
           "comisionTotalCUP": 1500
         }
       ],
-      "totalVenta": 81,
-      "granComisionCUP": 4500,
+      "totalVenta": 53,
+      "granComisionCUP": 3000,
       "estadoComision": "PENDIENTE",
       "createdAt": 1798515291934
     },
@@ -6458,7 +6449,7 @@
       ],
       "totalVenta": 28,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1797711944835
     },
     {
@@ -29169,7 +29160,7 @@
       "createdAt": 1792294625637
     }
   ],
-  "semanaActiva": "2026-W51",
+  "semanaActiva": "2026-W50",
   "config": {
     "comisionPequeno": 1500,
     "comisionGrande": 2500,
@@ -29885,6 +29876,13 @@
       "montoPagado": 9000,
       "estado": "PAGADA",
       "fechaPago": "2026-12-09T15:06:15.460Z"
+    },
+    "nilvia delgado núñez__2026-W50": {
+      "gestorNombre": "Nilvia Delgado Núñez",
+      "semana": "2026-W50",
+      "montoPagado": 1500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-29T13:56:05.238Z"
     }
   }
 };
@@ -34159,12 +34157,40 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         return true;
       });
 
-      // REGLA DE ORO ANTI-COMISIONES INFLADAS:
-      // Si el campo "Cantidad" dice explícitamente "1" (un solo artículo) Y solo hay 1 precio (y no es un combo multi-equipo),
-      // NUNCA dividir en 2 productos (evita que "cocina con sartén y dos utensilios" cobre 2 comisiones).
+      // REGLA DE ORO ANTI-COMISIONES INFLADAS (v2 — Protección de compuestos + Cuadre por Cantidad y Precio):
+      // 1) Reunir accesorios/partes que pertenecen al mismo artículo (ej: "juego de sartenes" + "calderito con tapa")
+      for (let mIdx = linesToProcess.length - 1; mIdx > 0; mIdx--) {
+        const curL = (linesToProcess[mIdx] || '').toLowerCase();
+        const prevL = (linesToProcess[mIdx - 1] || '').toLowerCase();
+        if (/^calderit/i.test(curL.replace(/^[\d\s\*\-\:]+/, '')) && /sart[eé]n/i.test(prevL)) {
+          linesToProcess[mIdx - 1] = linesToProcess[mIdx - 1] + ' y ' + linesToProcess[mIdx];
+          linesToProcess.splice(mIdx, 1);
+        }
+      }
+
+      // 2) Si "Cantidad" dice explícitamente "1" Y solo hay 1 precio (no combo), NUNCA dividir en 2 productos.
       const esCombo = /c[oó]m?bo/i.test(raw);
       if (cantidadesRespectivas.length === 1 && cantidadesRespectivas[0] === 1 && individualPrices.length <= 1 && linesToProcess.length > 1 && !esCombo) {
         linesToProcess = [linesToProcess.join(' + ')];
+      }
+
+      // 3) Si el gestor especificó N precios exactos (ej: "25 usd y 28") y/o N cantidades (ej: "1,1"),
+      // y el segmentador partió el texto en MÁS de N ítems, fusionar los fragmentos excedentes para NO inventar comisiones ni inflar el total.
+      const limitePorPrecioYCantidad = (individualPrices.length >= 2 && (cantidadesRespectivas.length === 0 || cantidadesRespectivas.length === individualPrices.length))
+        ? individualPrices.length
+        : (cantidadesRespectivas.length >= 2 && individualPrices.length <= 1 ? cantidadesRespectivas.length : 0);
+      if (limitePorPrecioYCantidad > 0 && linesToProcess.length > limitePorPrecioYCantidad) {
+        while (linesToProcess.length > limitePorPrecioYCantidad) {
+          // Fusionar el par de fragmentos adyacentes más corto (típicamente un producto compuesto partido por "y")
+          let bestIdx = 0;
+          let bestLen = Infinity;
+          for (let k = 0; k < linesToProcess.length - 1; k++) {
+            const combLen = linesToProcess[k].length + linesToProcess[k + 1].length;
+            if (combLen < bestLen) { bestLen = combLen; bestIdx = k; }
+          }
+          linesToProcess[bestIdx] = linesToProcess[bestIdx] + ' y ' + linesToProcess[bestIdx + 1];
+          linesToProcess.splice(bestIdx + 1, 1);
+        }
       }
 
       const items = [];
