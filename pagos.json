@@ -1,11 +1,12 @@
 {
-  "timestamp": 1798568181212,
+  "timestamp": 1798568531245,
   "valesPagadosIds": [
     "V-1798516662916-0p5jqr",
     "V-1798515291927-z2bee5",
     "V-1798515291924-fpbmjr",
     "V-1798515291911-34n0y9",
     "V-1798515291911-wovr6z",
+    "V-1797916529182-6b5vtk",
     "V-1797916529177-oqqkxb",
     "V-1797916529176-6rvmuv",
     "V-1797916529175-cxzo0b",
@@ -1031,6 +1032,13 @@
       "montoPagado": 3000,
       "estado": "PAGADA",
       "fechaPago": "2026-12-29T18:16:17.646Z"
+    },
+    "lourdes borrego lopez__2026-W50": {
+      "gestorNombre": "Lourdes borrego lopez",
+      "semana": "2026-W50",
+      "montoPagado": 1500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-29T18:22:08.253Z"
     }
   },
   "compensaciones": {}
