@@ -1,6 +1,9 @@
 {
-  "timestamp": 1798554498477,
+  "timestamp": 1798554519239,
   "valesPagadosIds": [
+    "V-1798515291927-z2bee5",
+    "V-1798515291924-fpbmjr",
+    "V-1798515291911-34n0y9",
     "V-1797916529177-oqqkxb",
     "V-1797916529175-cxzo0b",
     "V-1797916529175-q2husl",
@@ -978,6 +981,13 @@
       "montoPagado": 3000,
       "estado": "PAGADA",
       "fechaPago": "2026-12-29T14:28:13.759Z"
+    },
+    "eunice miranda__2026-W51": {
+      "gestorNombre": "Eunice Miranda",
+      "semana": "2026-W51",
+      "montoPagado": 7500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-29T14:28:37.053Z"
     }
   },
   "compensaciones": {}
