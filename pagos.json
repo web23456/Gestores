@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798554519239,
+  "timestamp": 1798555641264,
   "valesPagadosIds": [
     "V-1798515291927-z2bee5",
     "V-1798515291924-fpbmjr",
@@ -58,6 +58,7 @@
     "V-1796272906262-woid61",
     "V-1796272906262-b8l451",
     "V-1796272584749-y2ne2e",
+    "V-1796272584749-s4k8qn",
     "V-1796272584748-xiwp6u",
     "V-1796272584748-v6btan",
     "V-1796272584747-s8m4e4",
@@ -988,6 +989,13 @@
       "montoPagado": 7500,
       "estado": "PAGADA",
       "fechaPago": "2026-12-29T14:28:37.053Z"
+    },
+    "adriana hernández__2026-W48": {
+      "gestorNombre": "Adriana Hernández",
+      "semana": "2026-W48",
+      "montoPagado": 3000,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-29T14:47:19.517Z"
     }
   },
   "compensaciones": {}
