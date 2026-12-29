@@ -5061,17 +5061,35 @@
       "rawTextoWhatsApp": "[20/12 10:38 p. m.] Yaquelin: 📝𝐅𝐚𝐜𝐭𝐮𝐫𝐚 𝐚 𝐥𝐥𝐞𝐧𝐚𝐫 𝐩𝐨𝐫 𝐥𝐨𝐬 𝐠𝐞𝐬𝐭𝐨𝐫𝐞𝐬 (𝐌𝐞𝐧𝐬𝐚𝐣𝐞𝐫í𝐚)\n\n🪀𝐅𝐞𝐜𝐡𝐚:21/12\n🪀𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 𝐂𝐥𝐢𝐞𝐧𝐭𝐞:Darìo\n🪀𝐂𝐈:\n🪀𝐓𝐞𝐥é𝐟𝐨𝐧𝐨 𝐝𝐞𝐥 𝐂𝐥𝐢𝐞𝐧𝐭𝐞:+53 5 5598996\n🪀𝐃𝐢𝐫𝐞𝐜𝐜𝐢ó𝐧 𝐝𝐞𝐥 𝐂𝐥𝐢𝐞𝐧𝐭𝐞:51 y 102 cafetería lbma Marianao\n🪀𝐏𝐞𝐝𝐢𝐝𝐨:3 ventiladores de piso grandes 1 pedestal 1arrocera \n🪀𝐂𝐚𝐧𝐭𝐢𝐝𝐚𝐝:3,1,1\n🪀𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞𝐥 𝐚𝐫𝐭í𝐜𝐮𝐥𝐨:30usd+24usd+28usd\n🪀𝐌é𝐭𝐨𝐝𝐨 𝐝𝐞 𝐩𝐚𝐠𝐨:usd\n🪀𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞 𝐥𝐚 𝐦𝐞𝐧𝐬𝐚𝐣𝐞𝐫í𝐚:2500\n🪀𝐓𝐨𝐭𝐚𝐥 𝐚 𝐑𝐞𝐜𝐨𝐠𝐞𝐫:142usd+2500mn\n🪀𝐃𝐢𝐧𝐞𝐫𝐨 𝐚 𝐝𝐞𝐯𝐨𝐥𝐯𝐞𝐫:no\n🪀𝐕𝐚𝐥𝐨𝐫 𝐝𝐞𝐥 𝐝ó𝐥𝐚𝐫:\n🪀𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 𝐠𝐞𝐬𝐭𝐨𝐫:Yakelin Fernàndez\n🪀#𝐃𝐞 𝐭𝐞𝐥é𝐟𝐨𝐧𝐨 𝐝𝐞𝐥 𝐠𝐞𝐬𝐭𝐨𝐫:54286609\n🪀𝐃𝐞𝐬𝐜𝐨𝐧𝐭𝐚𝐫 𝐚𝐥 𝐠𝐞𝐬𝐭𝐨𝐫: 1000mn",
       "items": [
         {
-          "id": "it-b3dkff8f",
-          "producto": "ventiladores de piso grandes 1 pedestal 1arrocera",
+          "id": "it-818-1",
+          "producto": "ventiladores de piso grandes",
           "cantidad": 3,
           "tipoEquipo": "Pequeño",
           "precioVenta": 30,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 4500
+        },
+        {
+          "id": "it-818-2",
+          "producto": "ventilador de pedestal",
+          "cantidad": 1,
+          "tipoEquipo": "Pequeño",
+          "precioVenta": 24,
+          "comisionUnitCUP": 1500,
+          "comisionTotalCUP": 1500
+        },
+        {
+          "id": "it-818-3",
+          "producto": "arrocera",
+          "cantidad": 1,
+          "tipoEquipo": "Pequeño",
+          "precioVenta": 28,
+          "comisionUnitCUP": 1500,
+          "comisionTotalCUP": 1500
         }
       ],
-      "totalVenta": 90,
-      "granComisionCUP": 3500,
+      "totalVenta": 142,
+      "granComisionCUP": 6500,
       "descuentoGestor": {
         "monto": 1000,
         "motivo": "1000mn",
@@ -20211,35 +20229,17 @@
       "rawTextoWhatsApp": "[13/11 11:04 a. m.] Mamá: 📝*𝐅𝐚𝐜𝐭𝐮𝐫𝐚 𝐚 𝐥𝐥𝐞𝐧𝐚𝐫 𝐩𝐨𝐫 𝐥𝐨𝐬 comercial* *(RECOGER EN EL LOCAL)*\n🩵 *𝐅𝐞𝐜𝐡𝐚*: 13 /11\n🩵 *Nombre del Cliente*: Rocìo\n🩵 *#De teléfono del Cliente*: +53 63187224\n🩵 *𝐏𝐞𝐝𝐢𝐝𝐨*: 1fogòn de Inducciòn + saltèn + paletas de madera\n🩵 *𝐂𝐚𝐧𝐭𝐢𝐝𝐚𝐝*: 1\n🩵 *𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞𝐥 𝐚𝐫𝐭í𝐜𝐮𝐥𝐨*: 35USD\n🩵 *𝐌é𝐭𝐨𝐝𝐨 𝐝𝐞 𝐩𝐚𝐠𝐨*: MN\n🩵 *𝐓𝐨𝐭𝐚𝐥 𝐚 𝐑𝐞𝐜𝐨𝐣𝐞𝐫*: 32200mn\n🩵 *𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 comercial*:Yakelin\n🩵 *# De teléfono del comercial: 54286609\n\nLa direcciones Georgia 101 entre constitución y coliseo la palma arroyó naranjo\n\nEn el semaforo de la palma cojes la calzada porvenir y subes 2 cuadras hasta llegar a la tienda que hace esquina y dobla mano derecha (en dirección a mantilla) y subes dos cuadras para arriba al frente de un platanar casa en alto",
       "items": [
         {
-          "id": "it-iqwmj3gg",
-          "producto": "fogòn de Inducciòn",
+          "id": "it-897-1",
+          "producto": "fogón de Inducción con sartén y paletas de madera",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
           "precioVenta": 35,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
-        },
-        {
-          "id": "it-kzdp2xmz",
-          "producto": "saltèn",
-          "cantidad": 1,
-          "tipoEquipo": "Pequeño",
-          "precioVenta": 0,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 1500
-        },
-        {
-          "id": "it-2dj5rvur",
-          "producto": "paletas de madera",
-          "cantidad": 1,
-          "tipoEquipo": "Pequeño",
-          "precioVenta": 0,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 1500
         }
       ],
       "totalVenta": 35,
-      "granComisionCUP": 4500,
+      "granComisionCUP": 1500,
       "estadoComision": "PENDIENTE",
       "createdAt": 1794675515162
     },
@@ -22354,16 +22354,16 @@
       "rawTextoWhatsApp": "[8/11 6:21 p. m.] Mamá: 📝*𝐅𝐚𝐜𝐭𝐮𝐫𝐚 𝐚 𝐥𝐥𝐞𝐧𝐚𝐫 𝐩𝐨𝐫 𝐥𝐨𝐬 comercial* *(RECOGER EN EL LOCAL)*\n🩵 *𝐅𝐞𝐜𝐡𝐚*: 8 /11\n🩵 *Nombre del Cliente*: \n🩵 *#De teléfono del Cliente*: +53 5 9256899\n🩵 *𝐏𝐞𝐝𝐢𝐝𝐨*: 1 ventilador de pedestal\n🩵 *𝐂𝐚𝐧𝐭𝐢𝐝𝐚𝐝*: 1\n🩵 *𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞𝐥 𝐚𝐫𝐭í𝐜𝐮𝐥𝐨*: 25USD\n🩵 *𝐌é𝐭𝐨𝐝𝐨 𝐝𝐞 𝐩𝐚𝐠𝐨*: MN\n🩵 *𝐓𝐨𝐭𝐚𝐥 𝐚 𝐑𝐞𝐜𝐨𝐣𝐞𝐫*: 23625mn\n🩵 *𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 comercial*:Yakelin\n🩵 *# De teléfono del comercial: 54286609\n\nLa direcciones Georgia 101 entre constitución y coliseo la palma arroyó naranjo\n\nEn el semaforo de la palma cojes la calzada porvenir y subes 2 cuadras hasta llegar a la tienda que hace esquina y dobla mano derecha (en dirección a mantilla) y subes dos cuadras para arriba al frente de un platanar casa en alto",
       "items": [
         {
-          "id": "it-t4gfc9kpz",
-          "producto": "Olla Reina Houslux",
-          "tipoEquipo": "Pequeño",
+          "id": "it-396-1",
+          "producto": "ventilador de pedestal",
           "cantidad": 1,
-          "precioVenta": 47,
+          "tipoEquipo": "Pequeño",
+          "precioVenta": 25,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
         }
       ],
-      "totalVenta": 47,
+      "totalVenta": 25,
       "granComisionCUP": 1500,
       "estadoComision": "PENDIENTE",
       "createdAt": 1794277992141
@@ -23250,26 +23250,17 @@
       "rawTextoWhatsApp": "[5/11 1:28 p. m.] Mamá: 📝𝐅𝐚𝐜𝐭𝐮𝐫𝐚 𝐚 𝐥𝐥𝐞𝐧𝐚𝐫 𝐩𝐨𝐫 𝐥𝐨𝐬 𝐠𝐞𝐬𝐭𝐨𝐫𝐞𝐬(𝑴𝒆𝒏𝒔𝒂𝒋𝒆𝒓í𝒂)\n✨𝐅𝐞𝐜𝐡𝐚: 5noviembre\n✨ 𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 𝐂𝐥𝐢𝐞𝐧𝐭𝐞: Lolita\n✨ CI : \n✨ 𝐓𝐞𝐥é𝐟𝐨𝐧𝐨 𝐝𝐞𝐥 𝐂𝐥𝐢𝐞𝐧𝐭𝐞: +53 5 2530490\n✨ 𝐃𝐢𝐫𝐞𝐜𝐜𝐢ó𝐧 𝐝𝐞𝐥 cliente :Calle 9na entre 4ta y aranguren #2312Casino deportivo Cerro\n✨ 𝐏𝐞𝐝𝐢𝐝𝐨: 1 fogòn Induccion con saltèn y paletas madera\n✨ 𝐂𝐚𝐧𝐭𝐢𝐝𝐚𝐝: 1\n ✨ 𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞𝐥 𝐚𝐫𝐭í𝐜𝐮𝐥𝐨:35USD\n✨ 𝐌é𝐭𝐨𝐝𝐨 𝐝𝐞 𝐩𝐚𝐠𝐨:USD\n✨ 𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞 𝐥𝐚 𝐦𝐞𝐧𝐬𝐚𝐣𝐞𝐫í𝐚: 1800\n✨ 𝐓𝐨𝐭𝐚𝐥 𝐚 𝐑𝐞𝐜𝐨𝐣𝐞𝐫: 35USD+1800MN\n✨ 𝐃𝐢𝐧𝐞𝐫𝐨 𝐚 𝐝𝐞𝐯𝐨𝐥𝐯𝐞𝐫: NO\n✨ 𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 𝐠𝐞𝐬𝐭𝐨𝐫:Yakelin\n ✨ #De teléfono del Gestor:54286609\n✨ 𝐃𝐞𝐬𝐜𝐨𝐧𝐭𝐚𝐫 𝐚𝐥 𝐠𝐞𝐬𝐭𝐨𝐫:",
       "items": [
         {
-          "id": "it-vym4ebwb",
-          "producto": "fogòn Induccion con saltèn",
+          "id": "it-713-1",
+          "producto": "fogón Inducción con sartén y paletas madera",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
           "precioVenta": 35,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
-        },
-        {
-          "id": "it-dt4ptvgw",
-          "producto": "paletas madera",
-          "cantidad": 1,
-          "tipoEquipo": "Pequeño",
-          "precioVenta": 0,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 1500
         }
       ],
       "totalVenta": 35,
-      "granComisionCUP": 3000,
+      "granComisionCUP": 1500,
       "estadoComision": "PENDIENTE",
       "createdAt": 1794277992127
     },
@@ -24088,8 +24079,17 @@
       "rawTextoWhatsApp": "[2/11 12:15 p. m.] Mamá: 📝𝐅𝐚𝐜𝐭𝐮𝐫𝐚 𝐚 𝐥𝐥𝐞𝐧𝐚𝐫 𝐩𝐨𝐫 𝐥𝐨𝐬 𝐠𝐞𝐬𝐭𝐨𝐫𝐞𝐬(𝑴𝒆𝒏𝒔𝒂𝒋𝒆𝒓í𝒂)\n✨𝐅𝐞𝐜𝐡𝐚: 2\n✨ 𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 𝐂𝐥𝐢𝐞𝐧𝐭𝐞: Ida \n✨ CI : \n✨ 𝐓𝐞𝐥é𝐟𝐨𝐧𝐨 𝐝𝐞𝐥 𝐂𝐥𝐢𝐞𝐧𝐭𝐞: +53 5 4252952\n✨ 𝐃𝐢𝐫𝐞𝐜𝐜𝐢ó𝐧 𝐝𝐞𝐥 cliente :Es en perla entre callejón la rosa y avenida la pastora frente a la cartonera en la mipyme analux en la agencia de paqueteria.Arroyo Naranjo Los Pinos\n✨ 𝐏𝐞𝐝𝐢𝐝𝐨: 1 juego sartenes 1 juego micropresion anaranjada \n✨ 𝐂𝐚𝐧𝐭𝐢𝐝𝐚𝐝: 1,1\n ✨ 𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞𝐥 𝐚𝐫𝐭í𝐜𝐮𝐥𝐨:25USD Y 25USD\n✨ 𝐌é𝐭𝐨𝐝𝐨 𝐝𝐞 𝐩𝐚𝐠𝐨:USD\n✨ 𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞 𝐥𝐚 𝐦𝐞𝐧𝐬𝐚𝐣𝐞𝐫í𝐚: 1500\n✨ 𝐓𝐨𝐭𝐚𝐥 𝐚 𝐑𝐞𝐜𝐨𝐣𝐞𝐫: 100USD +1500\n✨ 𝐃𝐢𝐧𝐞𝐫𝐨 𝐚 𝐝𝐞𝐯𝐨𝐥𝐯𝐞𝐫: 50USD\n✨ 𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 𝐠𝐞𝐬𝐭𝐨𝐫:Yakelin\n ✨ #De teléfono del Gestor:54286609\n✨ 𝐃𝐞𝐬𝐜𝐨𝐧𝐭𝐚𝐫 𝐚𝐥 𝐠𝐞𝐬𝐭𝐨𝐫:",
       "items": [
         {
-          "id": "it-h838jbjr",
-          "producto": "juego sartenes 1 juego micropresion anaranjada",
+          "id": "it-786-1",
+          "producto": "juego sartenes",
+          "cantidad": 1,
+          "tipoEquipo": "Pequeño",
+          "precioVenta": 25,
+          "comisionUnitCUP": 1500,
+          "comisionTotalCUP": 1500
+        },
+        {
+          "id": "it-786-2",
+          "producto": "juego micropresion anaranjada",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
           "precioVenta": 25,
@@ -24097,8 +24097,8 @@
           "comisionTotalCUP": 1500
         }
       ],
-      "totalVenta": 25,
-      "granComisionCUP": 1500,
+      "totalVenta": 50,
+      "granComisionCUP": 3000,
       "estadoComision": "PENDIENTE",
       "createdAt": 1793644983387
     },
@@ -25034,8 +25034,8 @@
       "rawTextoWhatsApp": "[28/10 5:51 p. m.] Mamá: 📝𝐅𝐚𝐜𝐭𝐮𝐫𝐚 𝐚 𝐥𝐥𝐞𝐧𝐚𝐫 𝐩𝐨𝐫 𝐥𝐨𝐬 𝐠𝐞𝐬𝐭𝐨𝐫𝐞𝐬(𝑴𝒆𝒏𝒔𝒂𝒋𝒆𝒓í𝒂)\n✨𝐅𝐞𝐜𝐡𝐚: 28\n✨ 𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 𝐂𝐥𝐢𝐞𝐧𝐭𝐞: Dina\n✨ CI : \n✨ 𝐓𝐞𝐥é𝐟𝐨𝐧𝐨 𝐝𝐞𝐥 𝐂𝐥𝐢𝐞𝐧𝐭𝐞: +53 63986387\n✨ 𝐃𝐢𝐫𝐞𝐜𝐜𝐢ó𝐧 𝐝𝐞𝐥 cliente :Graciela No.91 entre San Mariano y Santa Catalina víbora\nA dos cuadras de la Iglesia de San Juan Bosco\nDina Martines o Juan Carlos Martinez\nBiplanta color verde con columnas rojas..10 de Octubre\n✨ 𝐏𝐞𝐝𝐢𝐝𝐨: 1 batidora con trituradora 1 Olla arrocera vaporera 1 juego  4 piezas de saltenes \n✨ 𝐂𝐚𝐧𝐭𝐢𝐝𝐚𝐝: 1,1,1\n ✨ 𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞𝐥 𝐚𝐫𝐭í𝐜𝐮𝐥𝐨:25USD +28USD+25USD\n✨ 𝐌é𝐭𝐨𝐝𝐨 𝐝𝐞 𝐩𝐚𝐠𝐨:USD\n✨ 𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞 𝐥𝐚 𝐦𝐞𝐧𝐬𝐚𝐣𝐞𝐫í𝐚: 1200\n✨ 𝐓𝐨𝐭𝐚𝐥 𝐚 𝐑𝐞𝐜over 100USD Y 12OOMN\n✨ 𝐃𝐢𝐧𝐞𝐫𝐨 𝐚 𝐝𝐞𝐯𝐨𝐥𝐯𝐞𝐫: 22USD\n✨ 𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 𝐠𝐞𝐬𝐭𝐨𝐫:Yakelin\n ✨ #De teléfono del Gestor:54286609\n✨ 𝐃𝐞𝐬𝐜𝐨𝐧𝐭𝐚𝐫 𝐚𝐥 𝐠𝐞𝐬𝐭𝐨𝐫:",
       "items": [
         {
-          "id": "it-7cenyfbt",
-          "producto": "batidora con trituradora 1",
+          "id": "it-162-1",
+          "producto": "batidora con trituradora",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
           "precioVenta": 25,
@@ -25043,17 +25043,26 @@
           "comisionTotalCUP": 1500
         },
         {
-          "id": "it-ub0o099m",
-          "producto": "Olla arrocera vaporera 1 juego  4 piezas de saltenes",
+          "id": "it-162-2",
+          "producto": "Olla arrocera vaporera",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
           "precioVenta": 28,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
+        },
+        {
+          "id": "it-162-3",
+          "producto": "juego 4 piezas de sartenes",
+          "cantidad": 1,
+          "tipoEquipo": "Pequeño",
+          "precioVenta": 25,
+          "comisionUnitCUP": 1500,
+          "comisionTotalCUP": 1500
         }
       ],
-      "totalVenta": 53,
-      "granComisionCUP": 3000,
+      "totalVenta": 78,
+      "granComisionCUP": 4500,
       "estadoComision": "PENDIENTE",
       "createdAt": 1793644784737
     },
