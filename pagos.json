@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798568550308,
+  "timestamp": 1798568580333,
   "valesPagadosIds": [
     "V-1798516662916-0p5jqr",
     "V-1798515291927-z2bee5",
@@ -8,6 +8,7 @@
     "V-1798515291911-wovr6z",
     "V-1797916529182-6b5vtk",
     "V-1797916529177-oqqkxb",
+    "V-1797916529177-ktuf23",
     "V-1797916529176-6rvmuv",
     "V-1797916529175-cxzo0b",
     "V-1797916529175-q2husl",
@@ -1048,6 +1049,13 @@
       "montoPagado": 3000,
       "estado": "PAGADA",
       "fechaPago": "2026-12-29T18:22:28.039Z"
+    },
+    "darlene garcia__2026-W50": {
+      "gestorNombre": "Darlene Garcia",
+      "semana": "2026-W50",
+      "montoPagado": 1500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-29T18:22:58.013Z"
     }
   },
   "compensaciones": {}
