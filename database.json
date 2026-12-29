@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798552274841,
+  "timestamp": 1798552426052,
   "gestores": [
     {
       "id": "G-1",
@@ -691,6 +691,35 @@
     }
   ],
   "vales": [
+    {
+      "id": "V-1798552426052-epxht4",
+      "folio": "VAL-931437",
+      "fecha": "2026-12-24",
+      "semana": "2026-W51",
+      "moneda": "USD",
+      "gestorNombre": "Yany Hernandez",
+      "gestorTelefono": "53466318",
+      "clienteNombre": "lino",
+      "clienteCI": "",
+      "clienteTelefono": "52494041",
+      "direccion": "Mi direccion :",
+      "rawTextoWhatsApp": "📝𝐅𝐚𝐜𝐭𝐮𝐫𝐚 𝐚 𝐥𝐥𝐞𝐧𝐚𝐫 𝐩𝐨𝐫 𝐥𝐨𝐬 𝐠𝐞𝐬𝐭𝐨𝐫𝐞𝐬 (𝐌𝐞𝐧𝐬𝐚𝐣𝐞𝐫í𝐚)\n🚨🚨mensajero yany y javier 🚨🚨\n\n🪀𝐅𝐞𝐜𝐡𝐚: 24 de diciembre \n🪀𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 𝐂𝐥𝐢𝐞𝐧𝐭𝐞: lino \n🪀𝐂𝐈:\n🪀𝐓𝐞𝐥é𝐟𝐨𝐧𝐨 𝐝𝐞𝐥 𝐂𝐥𝐢𝐞𝐧𝐭𝐞:52494041\n🪀𝐃𝐢𝐫𝐞𝐜𝐜𝐢ó𝐧 𝐝𝐞𝐥 𝐂𝐥𝐢𝐞𝐧𝐭𝐞:Mi direccion :\n5 ta F , entre 120 y 146. Numero de la biplanta 12006 \nCalle trasera del paradero de Playa\n🪀𝐏𝐞𝐝𝐢𝐝𝐨:olla reina Estelectric \n🪀𝐂𝐚𝐧𝐭𝐢𝐝𝐚𝐝: 1\n🪀𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞𝐥 𝐚𝐫𝐭í𝐜𝐮𝐥𝐨:50\n🪀𝐌é𝐭𝐨𝐝𝐨 𝐝𝐞 𝐩𝐚𝐠𝐨:usd\n🪀𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞 𝐥𝐚 𝐦𝐞𝐧𝐬𝐚𝐣𝐞𝐫í𝐚:2500\n🪀𝐓𝐨𝐭𝐚𝐥 𝐚 𝐑𝐞𝐜𝐨𝐠𝐞𝐫: 50usd + 2500\n🪀𝐃𝐢𝐧𝐞𝐫𝐨 𝐚 𝐝𝐞𝐯𝐨𝐥𝐯𝐞𝐫:0\n🪀𝐕𝐚𝐥𝐨𝐫 𝐝𝐞𝐥 𝐝ó𝐥𝐚𝐫:\n🪀𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 𝐠𝐞𝐬𝐭𝐨𝐫: yany hdez\n🪀#𝐃𝐞 𝐭𝐞𝐥é𝐟𝐨𝐧𝐨 𝐝𝐞𝐥 𝐠𝐞𝐬𝐭𝐨𝐫: 5 3466318 \n🪀𝐃𝐞𝐬𝐜𝐨𝐧𝐭𝐚𝐫 𝐚𝐥 𝐠𝐞𝐬𝐭𝐨𝐫: 𝐍𝐨",
+      "items": [
+        {
+          "id": "it-zy50wm3d",
+          "producto": "Olla Reina Estelectri",
+          "cantidad": 1,
+          "tipoEquipo": "Pequeño",
+          "precioVenta": 50,
+          "comisionUnitCUP": 1500,
+          "comisionTotalCUP": 1500
+        }
+      ],
+      "totalVenta": 50,
+      "granComisionCUP": 1500,
+      "estadoComision": "PENDIENTE",
+      "createdAt": 1798552426052
+    },
     {
       "id": "V-1798552274841-wfdlj2",
       "folio": "VAL-284549",
