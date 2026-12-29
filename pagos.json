@@ -1,19 +1,22 @@
 {
-  "timestamp": 1798555719970,
+  "timestamp": 1798568165081,
   "valesPagadosIds": [
     "V-1798516662916-0p5jqr",
     "V-1798515291927-z2bee5",
     "V-1798515291924-fpbmjr",
     "V-1798515291911-34n0y9",
     "V-1797916529177-oqqkxb",
+    "V-1797916529176-6rvmuv",
     "V-1797916529175-cxzo0b",
     "V-1797916529175-q2husl",
     "V-1797916529174-tfwrf7",
     "V-1797711944835-nmrjdb",
+    "V-1797711944835-634dt9",
     "V-1797711944835-bkhzxp",
     "V-1797711944835-n6jwlf",
     "V-1797711944835-x0ylxp",
     "V-1797711944834-2g6mpl",
+    "V-1797711944834-5vissm",
     "V-1797711944834-k3wl4z",
     "V-1797711944832-p8awd5",
     "V-1797711944831-dcgpos",
@@ -1013,6 +1016,13 @@
       "montoPagado": 7500,
       "estado": "PAGADA",
       "fechaPago": "2026-12-29T14:48:37.868Z"
+    },
+    "alys garcía__2026-W50": {
+      "gestorNombre": "Alys García",
+      "semana": "2026-W50",
+      "montoPagado": 4500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-29T18:16:01.694Z"
     }
   },
   "compensaciones": {}
