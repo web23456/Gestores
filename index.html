@@ -772,7 +772,7 @@
           "producto": "ventilador de pared",
           "cantidad": 2,
           "tipoEquipo": "Pequeño",
-          "precioVenta": 15,
+          "precioVenta": 30,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 3000
         },
@@ -781,12 +781,12 @@
           "producto": "freidora de aire",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
-          "precioVenta": 15,
+          "precioVenta": 48,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
         }
       ],
-      "totalVenta": 45,
+      "totalVenta": 108,
       "granComisionCUP": 4500,
       "estadoComision": "PENDIENTE",
       "createdAt": 1798552274841
@@ -3558,7 +3558,7 @@
           "producto": "Olla Reina Estelectri",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
-          "precioVenta": 25,
+          "precioVenta": 50,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
         },
@@ -3567,12 +3567,12 @@
           "producto": "Cafetera 6 tasas",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
-          "precioVenta": 25,
+          "precioVenta": 28,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
         }
       ],
-      "totalVenta": 50,
+      "totalVenta": 78,
       "granComisionCUP": 3000,
       "estadoComision": "PENDIENTE",
       "createdAt": 1798515291925
@@ -4524,7 +4524,7 @@
           "producto": "olla Reina RCA",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
-          "precioVenta": 17.67,
+          "precioVenta": 53,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
         },
@@ -4533,7 +4533,7 @@
           "producto": "freidora de aire",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
-          "precioVenta": 17.67,
+          "precioVenta": 48,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
         },
@@ -4542,12 +4542,12 @@
           "producto": "cocina infrarroja",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
-          "precioVenta": 17.67,
+          "precioVenta": 35,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
         }
       ],
-      "totalVenta": 53.010000000000005,
+      "totalVenta": 136,
       "granComisionCUP": 4500,
       "estadoComision": "PENDIENTE",
       "createdAt": 1798515291911
@@ -34005,8 +34005,8 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         if (line.includes('=')) {
           line = line.split('=')[0].trim();
         }
-        // Subdividir por ; \n , + / y
-        let chunks = line.split(/\s*(?:[;\n]|\s*,\s*|\s*\+\s*|\s+y\s+|\s*\/\s*)\s*/i).map(s => s.trim()).filter(Boolean);
+        // Subdividir por ; \n , + / y o punto separador con espacio (ej: "50 . 28", "53 . 48 . 35") sin romper decimales ("17.67")
+        let chunks = line.split(/\s*(?:[;\n]|\s*,\s*|\s*\+\s*|\s+y\s+|\s*\/\s*|\s+\.\s*|\s*\.\s+)\s*/i).map(s => s.trim()).filter(Boolean);
         for (let c = 0; c < chunks.length; c++) {
           let chunk = chunks[c];
           subPrecioLines.push(chunk);
