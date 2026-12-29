@@ -2997,17 +2997,35 @@
       "rawTextoWhatsApp": "[27/12 1:41 p. m.] +53 5 4699967: 📝𝐅𝐚𝐜𝐭𝐮𝐫𝐚 𝐚 𝐥𝐥𝐞𝐧𝐚𝐫 𝐩𝐨𝐫 𝐥𝐨𝐬 𝐠𝐞𝐬𝐭𝐨𝐫𝐞𝐬 (𝐌𝐞𝐧𝐬𝐚𝐣𝐞𝐫í𝐚)\n\n🪀𝐅𝐞𝐜𝐡𝐚:27/12\n🪀𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 𝐂𝐥𝐢𝐞𝐧𝐭𝐞:Yeni Velasquez Reyes\n🪀𝐂𝐈:89070922976\n🪀𝐓𝐞𝐥é𝐟𝐨𝐧𝐨 𝐝𝐞𝐥 𝐂𝐥𝐢𝐞𝐧𝐭𝐞:+53 5 2085503\n🪀𝐃𝐢𝐫𝐞𝐜𝐜𝐢ó𝐧 𝐝𝐞𝐥 𝐂𝐥𝐢𝐞𝐧𝐭𝐞:Padilla 8 entre luz y corrafalso. Guanabacoa \n🪀𝐏𝐞𝐝𝐢𝐝𝐨: Ventilador pared Dawang, Ventilador de pedestal y moledor de especias\n🪀𝐂𝐚𝐧𝐭𝐢𝐝𝐚𝐝:1-1-1\n🪀𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞𝐥 𝐚𝐫𝐭í𝐜𝐮𝐥𝐨:30-24-20 usd\n🪀𝐌é𝐭𝐨𝐝𝐨 𝐝𝐞 𝐩𝐚𝐠𝐨: USD\n🪀𝐏𝐫𝐞𝐜𝐢𝐨 𝐝𝐞 𝐥𝐚 𝐦𝐞𝐧𝐬𝐚𝐣𝐞𝐫í𝐚:2500\n🪀𝐓𝐨𝐭𝐚𝐥 𝐚 𝐑𝐞𝐜𝐨𝐠𝐞𝐫: 74 USD y 2500 de mensajería \n🪀𝐃𝐢𝐧𝐞𝐫𝐨 𝐚 𝐝𝐞𝐯𝐨𝐥𝐯𝐞𝐫:no\n🪀𝐕𝐚𝐥𝐨𝐫 𝐝𝐞𝐥 𝐝ó𝐥𝐚𝐫:980\n🪀𝐍𝐨𝐦𝐛𝐫𝐞 𝐝𝐞𝐥 𝐠𝐞𝐬𝐭𝐨𝐫: Isamary Viera \n🪀#𝐃𝐞 𝐭𝐞𝐥é𝐟𝐨𝐧𝐨 𝐝𝐞𝐥 𝐠𝐞𝐬𝐭𝐨𝐫:54699967\n🪀𝐃𝐞𝐬𝐜𝐨𝐧𝐭𝐚𝐫 𝐚𝐥 𝐠𝐞𝐬𝐭𝐨𝐫: 𝐍𝐨",
       "items": [
         {
-          "id": "it-a7lfhls5",
-          "producto": "Ventilador pared Dawang + Ventilador de pedestal + moledor de especias",
+          "id": "it-isamary-1",
+          "producto": "Ventilador pared Dawang",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
           "precioVenta": 30,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
+        },
+        {
+          "id": "it-isamary-2",
+          "producto": "Ventilador de pedestal",
+          "cantidad": 1,
+          "tipoEquipo": "Pequeño",
+          "precioVenta": 24,
+          "comisionUnitCUP": 1500,
+          "comisionTotalCUP": 1500
+        },
+        {
+          "id": "it-isamary-3",
+          "producto": "moledor de especias",
+          "cantidad": 1,
+          "tipoEquipo": "Pequeño",
+          "precioVenta": 20,
+          "comisionUnitCUP": 1500,
+          "comisionTotalCUP": 1500
         }
       ],
-      "totalVenta": 30,
-      "granComisionCUP": 1500,
+      "totalVenta": 74,
+      "granComisionCUP": 4500,
       "estadoComision": "PENDIENTE",
       "createdAt": 1798515291928
     },
@@ -34021,8 +34039,8 @@ function guardarEnCacheRobusto(omitirSyncBot) {
         if (line.includes('=')) {
           line = line.split('=')[0].trim();
         }
-        // Subdividir por ; \n , + / y
-        let chunks = line.split(/\s*(?:[;\n]|\s*,\s*|\s*\+\s*|\s+y\s+|\s*\/\s*)\s*/i).map(s => s.trim()).filter(Boolean);
+        // Subdividir por ; \n , + / y, guion (-) o punto separador con espacio (ej: "50 . 28", "30-24-20") sin romper decimales ("17.67")
+        let chunks = line.split(/\s*(?:[;\n\-]|\s*,\s*|\s*\+\s*|\s+y\s+|\s*\/\s*|\s+\.\s*|\s*\.\s+)\s*/i).map(s => s.trim()).filter(Boolean);
         for (let c = 0; c < chunks.length; c++) {
           let chunk = chunks[c];
           subPrecioLines.push(chunk);
@@ -34169,7 +34187,7 @@ function guardarEnCacheRobusto(omitirSyncBot) {
       const cantidadFieldVal = getFieldValue([/^cantidad\s*:\s*(.*)/i]);
       let cantidadesRespectivas = [];
       if (cantidadFieldVal) {
-        let partsC = cantidadFieldVal.split(/[,\+\/yY\s]+/i).map(s => s.trim()).filter(Boolean);
+        let partsC = cantidadFieldVal.split(/[,\+\/\-\.yY\s]+/i).map(s => s.trim()).filter(Boolean);
         for (let p of partsC) {
           let m = p.match(/\d+/);
           if (m) cantidadesRespectivas.push(parseInt(m[0], 10));
