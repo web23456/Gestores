@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798552426052,
+  "timestamp": 1798552565536,
   "gestores": [
     {
       "id": "G-1",
@@ -2380,19 +2380,10 @@
       "items": [
         {
           "id": "it-bc5sa18p",
-          "producto": "juego de sartenes",
+          "producto": "juego de sartenes y calderito con tapa",
           "cantidad": 1,
           "tipoEquipo": "Pequeño",
           "precioVenta": 25,
-          "comisionUnitCUP": 1500,
-          "comisionTotalCUP": 1500
-        },
-        {
-          "id": "it-c3k4sl0s",
-          "producto": "calderito con tapa",
-          "cantidad": 1,
-          "tipoEquipo": "Pequeño",
-          "precioVenta": 28,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
         },
@@ -2406,8 +2397,8 @@
           "comisionTotalCUP": 1500
         }
       ],
-      "totalVenta": 81,
-      "granComisionCUP": 4500,
+      "totalVenta": 53,
+      "granComisionCUP": 3000,
       "estadoComision": "PENDIENTE",
       "createdAt": 1798515291934
     },
@@ -6426,7 +6417,7 @@
       ],
       "totalVenta": 28,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1797711944835
     },
     {
@@ -29137,7 +29128,7 @@
       "createdAt": 1792294625637
     }
   ],
-  "semanaActiva": "2026-W51",
+  "semanaActiva": "2026-W50",
   "config": {
     "comisionPequeno": 1500,
     "comisionGrande": 2500,
@@ -29853,6 +29844,13 @@
       "montoPagado": 9000,
       "estado": "PAGADA",
       "fechaPago": "2026-12-09T15:06:15.460Z"
+    },
+    "nilvia delgado núñez__2026-W50": {
+      "gestorNombre": "Nilvia Delgado Núñez",
+      "semana": "2026-W50",
+      "montoPagado": 1500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-29T13:56:05.238Z"
     }
   }
 }
