@@ -1,8 +1,9 @@
 {
-  "timestamp": 1798576041408,
+  "timestamp": 1798576051642,
   "valesPagadosIds": [
     "V-1798516662925-27ip9w",
     "V-1798516662925-c9l34i",
+    "V-1798516662920-dj0ezs",
     "V-1798516662916-0p5jqr",
     "V-1798515291931-ckfoeb",
     "V-1798515291931-i85z0s",
@@ -1093,6 +1094,13 @@
       "montoPagado": 6000,
       "estado": "PAGADA",
       "fechaPago": "2026-12-29T20:27:19.495Z"
+    },
+    "yilian galvez__2026-W51": {
+      "gestorNombre": "Yilian Galvez",
+      "semana": "2026-W51",
+      "montoPagado": 6000,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-29T20:27:29.901Z"
     }
   },
   "compensaciones": {}
