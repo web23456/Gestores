@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798650373099,
+  "timestamp": 1798650531636,
   "valesPagadosIds": [
     "V-1798516662925-27ip9w",
     "V-1798516662925-c9l34i",
@@ -19,6 +19,7 @@
     "V-1798515291925-9lt4hh",
     "V-1798515291924-eaela4",
     "V-1798515291924-fpbmjr",
+    "V-1798515291918-qhrwii",
     "V-1798515291911-34n0y9",
     "V-1798515291911-wovr6z",
     "V-1797916529182-6b5vtk",
@@ -1138,6 +1139,13 @@
       "montoPagado": 4500,
       "estado": "PAGADA",
       "fechaPago": "2026-12-30T17:06:11.371Z"
+    },
+    "daniel alvarez rielo__2026-W51": {
+      "gestorNombre": "Daniel Alvarez Rielo",
+      "semana": "2026-W51",
+      "montoPagado": 1500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-30T17:08:49.131Z"
     }
   },
   "compensaciones": {}
