@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798576050041,
+  "timestamp": 1798665089099,
   "gestores": [
     {
       "id": "G-1",
@@ -715,12 +715,22 @@
           "precioVenta": 50,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
+        },
+        {
+          "id": "it-trz9q9zdq",
+          "producto": "Freido",
+          "cantidad": 1,
+          "tipoEquipo": "Pequeño",
+          "precioVenta": 48,
+          "comisionUnitCUP": 1500,
+          "comisionTotalCUP": 1500
         }
       ],
-      "totalVenta": 50,
-      "granComisionCUP": 1500,
+      "totalVenta": 98,
+      "granComisionCUP": 3000,
       "estadoComision": "PENDIENTE",
-      "createdAt": 1798552426052
+      "createdAt": 1798552426052,
+      "updatedAt": 1798665089098
     },
     {
       "id": "V-1798552274841-wfdlj2",
@@ -1411,7 +1421,7 @@
       ],
       "totalVenta": 25,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1798516662924
     },
     {
@@ -2231,7 +2241,7 @@
       ],
       "totalVenta": 88,
       "granComisionCUP": 3000,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1798516662915
     },
     {
@@ -2318,7 +2328,7 @@
       ],
       "totalVenta": 28,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1798515291934
     },
     {
@@ -2478,7 +2488,7 @@
       ],
       "totalVenta": 25,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1798515291934
     },
     {
@@ -2507,7 +2517,7 @@
       ],
       "totalVenta": 28,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1798515291934
     },
     {
@@ -2880,7 +2890,7 @@
       ],
       "totalVenta": 20,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1798515291930
     },
     {
@@ -2938,7 +2948,7 @@
       ],
       "totalVenta": 25,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1798515291930
     },
     {
@@ -3014,7 +3024,7 @@
       ],
       "totalVenta": 20,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1798515291928
     },
     {
@@ -3043,7 +3053,7 @@
       ],
       "totalVenta": 25,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1798515291928
     },
     {
@@ -3445,7 +3455,7 @@
       ],
       "totalVenta": 25,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1798515291925
     },
     {
@@ -3686,7 +3696,7 @@
       ],
       "totalVenta": 48,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1798515291924
     },
     {
@@ -4181,7 +4191,7 @@
       ],
       "totalVenta": 37,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1798515291919
     },
     {
@@ -4315,7 +4325,7 @@
       ],
       "totalVenta": 35,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1798515291918
     },
     {
@@ -4766,7 +4776,7 @@
       ],
       "totalVenta": 53,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1797916529180
     },
     {
@@ -7296,7 +7306,7 @@
       ],
       "totalVenta": 53,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1797711944831
     },
     {
@@ -9846,7 +9856,7 @@
       ],
       "totalVenta": 23,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1797135534299
     },
     {
@@ -11112,7 +11122,7 @@
       ],
       "totalVenta": 15,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1796696186442
     },
     {
@@ -12759,7 +12769,7 @@
       ],
       "totalVenta": 15,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1796272906262
     },
     {
@@ -29972,6 +29982,90 @@
       "montoPagado": 6000,
       "estado": "PAGADA",
       "fechaPago": "2026-12-29T20:27:29.901Z"
+    },
+    "lourdes borrego lopez__2026-W51": {
+      "gestorNombre": "Lourdes borrego lopez",
+      "semana": "2026-W51",
+      "montoPagado": 4500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-30T15:59:35.975Z"
+    },
+    "karelia carralero reyes__2026-W51": {
+      "gestorNombre": "Karelia Carralero Reyes",
+      "semana": "2026-W51",
+      "montoPagado": 1500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-30T17:03:05.883Z"
+    },
+    "miguel ángel__2026-W51": {
+      "gestorNombre": "Miguel Ángel",
+      "semana": "2026-W51",
+      "montoPagado": 3000,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-30T17:04:00.807Z"
+    },
+    "ivette cristina__2026-W51": {
+      "gestorNombre": "Ivette Cristina",
+      "semana": "2026-W51",
+      "montoPagado": 4500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-30T17:06:11.371Z"
+    },
+    "daniel alvarez rielo__2026-W51": {
+      "gestorNombre": "Daniel Alvarez Rielo",
+      "semana": "2026-W51",
+      "montoPagado": 1500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-30T17:08:49.131Z"
+    },
+    "leidys guevara__2026-W51": {
+      "gestorNombre": "Leidys Guevara",
+      "semana": "2026-W51",
+      "montoPagado": 1500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-30T17:15:05.994Z"
+    },
+    "claudia lopez__2026-W51": {
+      "gestorNombre": "Claudia Lopez",
+      "semana": "2026-W51",
+      "montoPagado": 3000,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-30T17:15:47.838Z"
+    },
+    "claudia lopez__2026-W50": {
+      "gestorNombre": "Claudia Lopez",
+      "semana": "2026-W50",
+      "montoPagado": 1500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-30T17:16:00.382Z"
+    },
+    "glenis reyes__2026-W48": {
+      "gestorNombre": "Glenis Reyes",
+      "semana": "2026-W48",
+      "montoPagado": 3000,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-30T18:47:39.836Z"
+    },
+    "glenis reyes__2026-W49": {
+      "gestorNombre": "Glenis Reyes",
+      "semana": "2026-W49",
+      "montoPagado": 1500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-30T18:48:13.015Z"
+    },
+    "glenis reyes__2026-W50": {
+      "gestorNombre": "Glenis Reyes",
+      "semana": "2026-W50",
+      "montoPagado": 1500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-30T18:48:25.308Z"
+    },
+    "glenis reyes__2026-W51": {
+      "gestorNombre": "Glenis Reyes",
+      "semana": "2026-W51",
+      "montoPagado": 1500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-30T18:48:44.411Z"
     }
   }
 }
