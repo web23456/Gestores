@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798656499925,
+  "timestamp": 1798656507232,
   "valesPagadosIds": [
     "V-1798516662925-27ip9w",
     "V-1798516662925-c9l34i",
@@ -25,6 +25,7 @@
     "V-1798515291911-34n0y9",
     "V-1798515291911-wovr6z",
     "V-1797916529182-6b5vtk",
+    "V-1797916529180-gvr4xd",
     "V-1797916529178-iv6odn",
     "V-1797916529177-oqqkxb",
     "V-1797916529177-ktuf23",
@@ -1187,6 +1188,13 @@
       "montoPagado": 1500,
       "estado": "PAGADA",
       "fechaPago": "2026-12-30T18:48:13.015Z"
+    },
+    "glenis reyes__2026-W50": {
+      "gestorNombre": "Glenis Reyes",
+      "semana": "2026-W50",
+      "montoPagado": 1500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-30T18:48:25.308Z"
     }
   },
   "compensaciones": {}
