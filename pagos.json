@@ -1,13 +1,15 @@
 {
-  "timestamp": 1798650187708,
+  "timestamp": 1798650242719,
   "valesPagadosIds": [
     "V-1798516662925-27ip9w",
     "V-1798516662925-c9l34i",
     "V-1798516662923-ivv2h3",
     "V-1798516662920-dj0ezs",
     "V-1798516662916-0p5jqr",
+    "V-1798515291934-ejulav",
     "V-1798515291931-ckfoeb",
     "V-1798515291931-i85z0s",
+    "V-1798515291930-d12aj5",
     "V-1798515291930-4uuzoc",
     "V-1798515291927-z2bee5",
     "V-1798515291925-kt63rq",
@@ -1119,6 +1121,13 @@
       "montoPagado": 1500,
       "estado": "PAGADA",
       "fechaPago": "2026-12-30T17:03:05.883Z"
+    },
+    "miguel ángel__2026-W51": {
+      "gestorNombre": "Miguel Ángel",
+      "semana": "2026-W51",
+      "montoPagado": 3000,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-30T17:04:00.807Z"
     }
   },
   "compensaciones": {}
