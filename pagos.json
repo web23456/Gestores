@@ -1,11 +1,12 @@
 {
-  "timestamp": 1798650908588,
+  "timestamp": 1798650950445,
   "valesPagadosIds": [
     "V-1798516662925-27ip9w",
     "V-1798516662925-c9l34i",
     "V-1798516662923-ivv2h3",
     "V-1798516662920-dj0ezs",
     "V-1798516662916-0p5jqr",
+    "V-1798516662915-pvupsq",
     "V-1798515291934-9o2mst",
     "V-1798515291934-ejulav",
     "V-1798515291934-2gq9iy",
@@ -1154,6 +1155,13 @@
       "montoPagado": 1500,
       "estado": "PAGADA",
       "fechaPago": "2026-12-30T17:15:05.994Z"
+    },
+    "claudia lopez__2026-W51": {
+      "gestorNombre": "Claudia Lopez",
+      "semana": "2026-W51",
+      "montoPagado": 3000,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-30T17:15:47.838Z"
     }
   },
   "compensaciones": {}
