@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798646378195,
+  "timestamp": 1798650187708,
   "valesPagadosIds": [
     "V-1798516662925-27ip9w",
     "V-1798516662925-c9l34i",
@@ -11,6 +11,7 @@
     "V-1798515291930-4uuzoc",
     "V-1798515291927-z2bee5",
     "V-1798515291925-kt63rq",
+    "V-1798515291925-9lt4hh",
     "V-1798515291924-eaela4",
     "V-1798515291924-fpbmjr",
     "V-1798515291911-34n0y9",
@@ -1111,6 +1112,13 @@
       "montoPagado": 4500,
       "estado": "PAGADA",
       "fechaPago": "2026-12-30T15:59:35.975Z"
+    },
+    "karelia carralero reyes__2026-W51": {
+      "gestorNombre": "Karelia Carralero Reyes",
+      "semana": "2026-W51",
+      "montoPagado": 1500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-30T17:03:05.883Z"
     }
   },
   "compensaciones": {}
