@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798650531636,
+  "timestamp": 1798650908588,
   "valesPagadosIds": [
     "V-1798516662925-27ip9w",
     "V-1798516662925-c9l34i",
@@ -8,6 +8,7 @@
     "V-1798516662916-0p5jqr",
     "V-1798515291934-9o2mst",
     "V-1798515291934-ejulav",
+    "V-1798515291934-2gq9iy",
     "V-1798515291931-ckfoeb",
     "V-1798515291931-i85z0s",
     "V-1798515291930-d12aj5",
@@ -1146,6 +1147,13 @@
       "montoPagado": 1500,
       "estado": "PAGADA",
       "fechaPago": "2026-12-30T17:08:49.131Z"
+    },
+    "leidys guevara__2026-W51": {
+      "gestorNombre": "Leidys Guevara",
+      "semana": "2026-W51",
+      "montoPagado": 1500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-30T17:15:05.994Z"
     }
   },
   "compensaciones": {}
