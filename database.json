@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798665089099,
+  "timestamp": 1798726542323,
   "gestores": [
     {
       "id": "G-1",
@@ -728,7 +728,7 @@
       ],
       "totalVenta": 98,
       "granComisionCUP": 3000,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1798552426052,
       "updatedAt": 1798665089098
     },
@@ -767,7 +767,7 @@
       ],
       "totalVenta": 45,
       "granComisionCUP": 4500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1798552274841
     },
     {
@@ -1497,7 +1497,7 @@
       ],
       "totalVenta": 126,
       "granComisionCUP": 4500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1798516662923
     },
     {
@@ -1814,7 +1814,7 @@
       ],
       "totalVenta": 48,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1798516662916
     },
     {
@@ -2029,7 +2029,7 @@
       ],
       "totalVenta": 50,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1798516662916
     },
     {
@@ -2299,7 +2299,7 @@
       ],
       "totalVenta": 48,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1798515291934
     },
     {
@@ -2542,12 +2542,22 @@
           "precioVenta": 25,
           "comisionUnitCUP": 1500,
           "comisionTotalCUP": 1500
+        },
+        {
+          "id": "it-dzbjoz1nl",
+          "producto": "moledor de especies royar",
+          "cantidad": 1,
+          "tipoEquipo": "Pequeño",
+          "precioVenta": 25,
+          "comisionUnitCUP": 1500,
+          "comisionTotalCUP": 1500
         }
       ],
-      "totalVenta": 25,
-      "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
-      "createdAt": 1798515291933
+      "totalVenta": 50,
+      "granComisionCUP": 3000,
+      "estadoComision": "PAGADA",
+      "createdAt": 1798515291933,
+      "updatedAt": 1798726542323
     },
     {
       "id": "V-1798515291932-3ugpkk",
@@ -3542,7 +3552,7 @@
       ],
       "totalVenta": 30,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1798515291925
     },
     {
@@ -3580,7 +3590,7 @@
       ],
       "totalVenta": 50,
       "granComisionCUP": 3000,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1798515291925
     },
     {
@@ -4421,7 +4431,7 @@
       ],
       "totalVenta": 78,
       "granComisionCUP": 3000,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1798515291917
     },
     {
@@ -4555,7 +4565,7 @@
       ],
       "totalVenta": 53.010000000000005,
       "granComisionCUP": 4500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1798515291911
     },
     {
@@ -4584,7 +4594,7 @@
       ],
       "totalVenta": 28,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1798515291911
     },
     {
@@ -5024,7 +5034,7 @@
       ],
       "totalVenta": 78,
       "granComisionCUP": 3000,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1797916529177
     },
     {
@@ -5297,7 +5307,7 @@
       ],
       "totalVenta": 35,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1797916529176
     },
     {
@@ -5355,7 +5365,7 @@
       ],
       "totalVenta": 50,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1797916529175
     },
     {
@@ -5766,7 +5776,7 @@
       ],
       "totalVenta": 28,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1797916529174
     },
     {
@@ -5936,7 +5946,7 @@
       ],
       "totalVenta": 25,
       "granComisionCUP": 7500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1797916529173
     },
     {
@@ -6157,7 +6167,7 @@
       ],
       "totalVenta": 53,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1797916529165
     },
     {
@@ -6692,7 +6702,7 @@
       ],
       "totalVenta": 30,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1797711944834
     },
     {
@@ -6779,7 +6789,7 @@
       ],
       "totalVenta": 53,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1797711944834
     },
     {
@@ -6875,7 +6885,7 @@
       ],
       "totalVenta": 50,
       "granComisionCUP": 3000,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1797711944832
     },
     {
@@ -7114,7 +7124,7 @@
       ],
       "totalVenta": 48,
       "granComisionCUP": 3000,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1797711944832
     },
     {
@@ -7172,7 +7182,7 @@
       ],
       "totalVenta": 28,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1797711944831
     },
     {
@@ -8368,7 +8378,7 @@
       ],
       "totalVenta": 28,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1797308123422
     },
     {
@@ -10165,7 +10175,7 @@
       ],
       "totalVenta": 30,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1797135534297,
       "updatedAt": 1797360866156
     },
@@ -10374,7 +10384,7 @@
       ],
       "totalVenta": 30,
       "granComisionCUP": 1500,
-      "estadoComision": "PENDIENTE",
+      "estadoComision": "PAGADA",
       "createdAt": 1797135534296
     },
     {
@@ -30066,6 +30076,34 @@
       "montoPagado": 1500,
       "estado": "PAGADA",
       "fechaPago": "2026-12-30T18:48:44.411Z"
+    },
+    "yany hernandez__2026-W51": {
+      "gestorNombre": "Yany Hernandez",
+      "semana": "2026-W51",
+      "montoPagado": 28500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-30T21:14:24.497Z"
+    },
+    "yany hernandez__2026-W50": {
+      "gestorNombre": "Yany Hernandez",
+      "semana": "2026-W50",
+      "montoPagado": 27000,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-30T21:14:37.345Z"
+    },
+    "yany hernandez__2026-W49": {
+      "gestorNombre": "Yany Hernandez",
+      "semana": "2026-W49",
+      "montoPagado": 4500,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-30T21:14:49.197Z"
+    },
+    "raisa__2026-W51": {
+      "gestorNombre": "Raisa",
+      "semana": "2026-W51",
+      "montoPagado": 3000,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-31T14:10:45.051Z"
     }
   }
 }
