@@ -1,5 +1,5 @@
 {
-  "timestamp": 1798665291568,
+  "timestamp": 1798726248222,
   "valesPagadosIds": [
     "V-1798552426052-epxht4",
     "V-1798552274841-wfdlj2",
@@ -12,9 +12,11 @@
     "V-1798516662916-0p5jqr",
     "V-1798516662916-yrugoo",
     "V-1798516662915-pvupsq",
+    "V-1798515291934-3dj55p",
     "V-1798515291934-9o2mst",
     "V-1798515291934-ejulav",
     "V-1798515291934-2gq9iy",
+    "V-1798515291933-zzzja9",
     "V-1798515291931-ckfoeb",
     "V-1798515291931-i85z0s",
     "V-1798515291930-d12aj5",
@@ -1248,6 +1250,13 @@
       "montoPagado": 4500,
       "estado": "PAGADA",
       "fechaPago": "2026-12-30T21:14:49.197Z"
+    },
+    "raisa__2026-W51": {
+      "gestorNombre": "Raisa",
+      "semana": "2026-W51",
+      "montoPagado": 3000,
+      "estado": "PAGADA",
+      "fechaPago": "2026-12-31T14:10:45.051Z"
     }
   },
   "compensaciones": {}
